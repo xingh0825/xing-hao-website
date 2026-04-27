@@ -346,21 +346,31 @@
 						// Hide.
 							$main._hide();
 
-					}
+					// Restore title.
+						if (window.i18n) document.title = window.i18n.getTranslation().title;
 
-				// Otherwise, check for a matching article.
-					else if ($main_articles.filter(location.hash).length > 0) {
+				}
 
-						// Prevent default.
-							event.preventDefault();
-							event.stopPropagation();
+			// Otherwise, check for a matching article.
+				else if ($main_articles.filter(location.hash).length > 0) {
 
-						// Show article.
-							$main._show(location.hash.substr(1));
+					// Prevent default.
+						event.preventDefault();
+						event.stopPropagation();
 
-					}
+					// Show article.
+						$main._show(location.hash.substr(1));
 
-			});
+					// Update document title for the active section.
+						if (window.i18n) {
+							var t = window.i18n.getTranslation();
+							var sectionKey = 'nav_' + location.hash.substr(1);
+							if (t[sectionKey]) document.title = t[sectionKey] + ' \u2013 ' + t.title;
+						}
+
+				}
+
+		});
 
 		// Scroll restoration.
 		// This prevents the page from scrolling back to the top on a hashchange.
