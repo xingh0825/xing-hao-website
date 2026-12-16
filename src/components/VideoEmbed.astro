@@ -1,0 +1,30 @@
+---
+interface Props {
+  bilibiliSrc: string;
+  youtubeUrl?: string;
+  title?: string;
+}
+
+const { bilibiliSrc, youtubeUrl, title = 'Project video' } = Astro.props;
+const normalizedSrc = bilibiliSrc.startsWith('//') ? `https:${bilibiliSrc}` : bilibiliSrc;
+---
+
+<div class="video-container">
+  <iframe
+    src={normalizedSrc}
+    title={title}
+    loading="lazy"
+    allow="fullscreen"
+    allowfullscreen
+  ></iframe>
+</div>
+{
+  youtubeUrl && (
+    <p style="font-size: 0.85rem; opacity: 0.72; margin-top: -1rem; margin-bottom: 1.75rem;">
+      YouTube mirror:{' '}
+      <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+        Watch on YouTube
+      </a>
+    </p>
+  )
+}

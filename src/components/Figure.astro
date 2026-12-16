@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  captionZh?: string;
+}
+
+const { src, alt, caption, captionZh } = Astro.props;
+---
+
+<figure class="figure-block">
+  <Image src={src} alt={alt} loading="lazy" />
+  {
+    caption && !captionZh && <figcaption>{caption}</figcaption>
+  }
+  {
+    caption && captionZh && (
+      <figcaption>
+        <span data-lang-only="en">{caption}</span>
+        <span data-lang-only="zh" style="display:none">{captionZh}</span>
+      </figcaption>
+    )
+  }
+</figure>
