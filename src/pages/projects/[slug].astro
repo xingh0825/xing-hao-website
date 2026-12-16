@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, titleZh, tag, tagZh, collaborators, collaboratorsZh, cover, coverAlt } = project.data;
+---
+
+<DetailLayout
+  title={`Project: ${title}`}
+  description={`${title} — ${tag}`}
+  backHref="/#work"
+  backLabelKey="project_back"
+  backFallback="Back to Projects"
+>
+  <Image src={cover} alt={coverAlt} class="featured-image" loading="eager" />
+
+  <div class="detail-container">
+    <article>
+      <header class="detail-header">
+        <h1>
+          <span data-lang-only="en">{title}</span>
+          <span data-lang-only="zh" style="display:none">{titleZh}</span>
+        </h1>
+        <div class="detail-meta">
+          <span>
+            <span data-lang-only="en">{tag}</span>
+            <span data-lang-only="zh" style="display:none">{tagZh}</span>
+          </span>
+          {
+            collaborators ? (
+              <span>
+                <span data-lang-only="en">Collaborator: {collaborators}</span>
+                <span data-lang-only="zh" style="display:none">
+                  合作成员: {collaboratorsZh || collaborators}
+                </span>
+              </span>
+            ) : (
+              <span data-i18n="project_individual">Individual work</span>
+            )
+          }
+        </div>
+      </header>
+
+      <div class="detail-body">
+        <Content />
+      </div>
+    </article>
+  </div>
+</DetailLayout>

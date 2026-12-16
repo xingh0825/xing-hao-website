@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
+
+function estimateReadMinutes(body: string | undefined): number {
+  if (!body) return 1;
+  const words = body.trim().split(/\s+/).length;
+  const chars = body.replace(/\s+/g, '').length;
+  return Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
+}
+---
+
+<DetailLayout
+  title="Blog – Xing Hao's Website"
+  description="Notes on computational design, generative AI, and engineering."
+  backHref="/"
+  backLabelKey="nav_intro"
+  backFallback="Home"
+  pageTitleKey="blog_title"
+  showBlogLink={false}
+>
+  <div class="detail-container">
+    <article>
+      <header class="detail-header">
+        <h1 data-i18n="blog_heading">Blog</h1>
+        <p style="margin: 0; opacity: 0.78;" data-i18n="blog_subtitle">
+          Notes on computational design, generative AI, and engineering.
+        </p>
+      </header>
+
+      <div class="blog-controls">
+        <div class="blog-filter-group" id="tag-filters">
+          <button type="button" class="tag-pill active" data-tag="all" data-i18n="blog_all">
+            All
+          </button>
+          {
+            allTags.map((tag) => (
+              <button type="button" class="tag-pill" data-tag={tag}>
+                #{tag}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="blog-filter-group" id="lang-filters">
+          <button type="button" class="tag-pill active" data-post-lang="all" data-i18n="blog_all">
+            All
+          </button>
+          <button type="button" class="tag-pill" data-post-lang="zh">中文</button>
+          <button type="button" class="tag-pill" data-post-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="post-list" id="post-list">
+        {
+          posts.map((post) => {
+            const minutes = estimateReadMinutes(post.body);
+            const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+            return (
+              <a
+                href={`/blog/${post.id}`}
+                class="post-card"
+                data-tags={post.data.tags.join(',')}
+                data-lang={post.data.lang}
+              >
+                <h2>{post.data.title}</h2>
+                <div class="detail-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
+                  <span>{post.data.lang.toUpperCase()}</span>
+                  <span>
+                    {minutes} <span data-i18n="blog_min_read">min read</span>
+                  </span>
+                </div>
+                <p>{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <div class="detail-tags">
+                    {post.data.tags.map((t) => (
+                      <span class="tag-pill">#{t}</span>
+                    ))}
+                  </div>
+                )}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <p id="blog-empty" style="display:none; opacity: 0.72;" data-i18n="blog_empty">
+        No posts match the current filter.
+      </p>
+    </article>
+  </div>
+
+  <script>
+    const tagButtons = document.querySelectorAll<HTMLButtonElement>('#tag-filters .tag-pill');
+    const langButtons = document.querySelectorAll<HTMLButtonElement>('#lang-filters .tag-pill');
+    const cards = document.querySelectorAll<HTMLAnchorElement>('#post-list .post-card');
+    const emptyMsg = document.getElementById('blog-empty');
+
+    let activeTag = 'all';
+    let activeLang = 'all';
+
+    function applyFilter() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags || '').split(',').filter(Boolean);
+        const lang = card.dataset.lang || '';
+        const matchTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchLang = activeLang === 'all' || lang === activeLang;
+        const show = matchTag && matchLang;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (emptyMsg) emptyMsg.style.display = visible === 0 ? '' : 'none';
+    }
+
+    tagButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTag = btn.dataset.tag || 'all';
+        tagButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter();
+      });
+    });
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLang = btn.dataset.postLang || 'all';
+        langButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter();
+      });
+    });
+  </script>
+</DetailLayout>

@@ -1,0 +1,44 @@
+---
+title: "Shap-Explorer"
+titleZh: "Shap-Explorer"
+tag: "2024 / Generative AI-aided Design Tool"
+tagZh: "2024 / 生成式AI辅助建模工具"
+year: 2024
+order: 1
+cover: "../../assets/images/projects/project_shap-explorer/project_se_representitive.jpg"
+coverAlt: "Shap-Explorer"
+---
+
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import Figure from '../../components/Figure.astro';
+import { DOCUMENTS } from '../../config/assets';
+import interfaceDiagram from '../../assets/images/projects/project_shap-explorer/project_interface_diagram.jpg';
+import userExamples from '../../assets/images/projects/project_shap-explorer/project_se_examples.png';
+
+<VideoEmbed
+  bilibiliSrc="//player.bilibili.com/player.html?isOutside=true&aid=113067463673709&bvid=BV1RbHCebEfZ&cid=25705449817&p=1"
+  youtubeUrl="https://www.youtube.com/watch?v=5xZhLRX_u_k"
+  title="Shap-Explorer Demo"
+/>
+
+### Introduction
+
+Generative Artificial Intelligence (GAI) technologies are increasingly employed by artists for their capability to rapidly generate intricate designs. While text-to-image (T2I) applications have been explored in art creation with constructive outcomes, the integration of text-to-3D (T23D) methodologies remains underexplored, primarily due to the knowledge gap between users and tool-makers. Developers aim to refine models for speed and accuracy, yet artists lack a steerable front-end tool to guide the 3D generation.
+
+To bridge this gap, this research introduces Shap-Explorer, a tool that streamlines the use of T23D, enabling users to iteratively modify the output models through mesh generator and control the generation through process controller and text deformer. Through a preliminary user study, this research examines the affordance of T23D and the impact of enhanced interactions on the generative system, such as providing design alternatives.
+
+<Figure
+  src={interfaceDiagram}
+  alt="Shap-Explorer interface overview"
+  caption="fig1. Interface overview"
+/>
+
+Insights include, for example, how users can iteratively refine and adjust the generated 3D models to align with their creative vision into the manipulation capabilities of generative AI tools in the design workflow, offering a step forward in the interactive creation of 3D art.
+
+<Figure
+  src={userExamples}
+  alt="Shap-Explorer user works"
+  caption="fig2. Users' works"
+/>
+
+Feel free to read the related Thesis (<a href={DOCUMENTS.thesisDoi} target="_blank" rel="noopener noreferrer">CMU DOI</a> / <a href={DOCUMENTS.thesisPdf} target="_blank" rel="noopener noreferrer">Download PDF</a>).

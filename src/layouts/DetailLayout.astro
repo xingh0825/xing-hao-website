@@ -1,0 +1,54 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/detail-page.css';
+import type { TranslationDict } from '../i18n/translations';
+
+interface Props {
+  title: string;
+  description?: string;
+  backHref?: string;
+  backLabelKey?: keyof TranslationDict;
+  backFallback?: string;
+  pageTitleKey?: keyof TranslationDict;
+  showBlogLink?: boolean;
+}
+
+const {
+  title,
+  description,
+  backHref = '/',
+  backLabelKey = 'project_back',
+  backFallback = 'Home',
+  pageTitleKey,
+  showBlogLink = true,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  bodyClass="detail-page"
+  pageTitleKey={pageTitleKey}
+  showFloatingLangSwitch={false}
+>
+  <header class="detail-topbar">
+    <nav class="detail-topbar-left" aria-label="Secondary navigation">
+      <a href={backHref} data-i18n={backLabelKey}>{backFallback}</a>
+      <a href="/#work" data-i18n="nav_work">Projects</a>
+      {showBlogLink && <a href="/blog" data-i18n="nav_blog">Blog</a>}
+    </nav>
+    <div class="detail-topbar-right">
+      <div id="language-switch">
+        <a href="#" class="fas fa-language" aria-label="Switch language">
+          <span class="label" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer id="footer" style="margin-bottom: 2.5rem;">
+    <p class="copyright" data-i18n="footer_motto">Per aspera ad astra.</p>
+  </footer>
+</BaseLayout>

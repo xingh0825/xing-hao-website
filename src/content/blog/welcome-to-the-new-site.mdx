@@ -1,0 +1,42 @@
+---
+title: "个人网站重构记录：从纯静态模板到 Astro 内容架构"
+description: "记录将个人网站从 HTML5 UP 静态页迁移至 Astro + MDX，支持 Blog、图片自动优化与 GitHub Releases 大文件托管的架构升级。"
+pubDate: 2026-12-16
+tags: ["Architecture", "Astro"]
+lang: "zh"
+draft: false
+---
+
+这是新网站 Blog 栏目的第一篇示例文章，用来验证 Markdown/MDX 写作、目录生成、代码高亮与 RSS 订阅的完整链路。你可以随时修改或删除本文件（`src/content/blog/welcome-to-the-new-site.mdx`）。
+
+## 为什么要重构网站架构
+
+此前的站点基于 HTML5 UP Dimension 模板搭建，所有页面通过手写 HTML 与 `i18n.js` 维护。当需要新增项目或长期更新文章时，会遇到几个明显瓶颈：
+
+- **内容与结构耦合**：项目详情页各自复制一整套 HTML 头部，修改样式或导航需要同步改动多处；
+- **媒体体积过大**：相机原图与大型 PDF 直接提交进 Git，既拖慢首屏加载，也让仓库体积持续膨胀；
+- **缺少文章能力**：手写 HTML 无法高效支撑 Markdown 写作、标签筛选、代码高亮与 RSS。
+
+## 新架构的核心设计
+
+### 1. Astro Content Collections
+
+项目展示与博客文章统一托管在 `src/content/` 下，通过 Zod Schema 校验元数据，本地写完 `.md` / `.mdx` 即可自动生成列表与详情页。
+
+```ts
+// 在 src/content/blog/ 中新增一篇 .mdx 即可发布文章
+export interface BlogPostFrontmatter {
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags: string[];
+  lang: 'en' | 'zh';
+  draft?: boolean;
+}
+```
+
+### 2. 媒体与 PDF 分层管理
+
+- **展示图片**放在 `src/assets/images/`，构建时由 Sharp 自动转换为响应式 WebP；
+- **轻量简历 PDF** 保留在 `public/files/` 下随站点一并发布；
+- **大型作品集与论文 PDF** 托管于 GitHub Releases，通过 `src/config/assets.ts` 集中引用。
