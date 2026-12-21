@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import DetailLayout from '../../layouts/DetailLayout.astro';
 
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, description, pubDate, updatedDate, tags, lang, cover } = post.data;
+const ogCover = cover ? await getImage({ src: cover, width: 1200, format: 'jpeg' }) : undefined;
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const words = (post.body || '').trim().split(/\s+/).length;
@@ -35,6 +36,8 @@ const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
   backLabelKey="blog_back"
   backFallback="Back to Blog"
   showBlogLink={false}
+  ogType="article"
+  ogImage={ogCover?.src}
 >
   {cover && <Image src={cover} alt={title} class="featured-image" loading="eager" />}
 

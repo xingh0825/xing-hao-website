@@ -4,6 +4,7 @@ export interface TranslationDict {
   title: string;
   header_name: string;
   header_tagline: string;
+  nav_home: string;
   nav_intro: string;
   nav_work: string;
   nav_blog: string;
@@ -48,6 +49,7 @@ export const translations: Record<Lang, TranslationDict> = {
     header_name: 'Xing (Zane) Hao',
     header_tagline:
       'The Creative World of <b>Xing (Zane) Hao</b>: <br/><a href="#work">design</a> projects and <a href="/blog">writing</a>.',
+    nav_home: 'Home',
     nav_intro: 'About',
     nav_work: 'Projects',
     nav_blog: 'Blog',
@@ -56,7 +58,7 @@ export const translations: Record<Lang, TranslationDict> = {
     intro_heading: 'XING (ZANE) HAO',
     intro_subheading: 'Computational Designer / Developer',
     intro_p1:
-      'Welcome! I\'m Zane, a passionate creator at the intersection of technology and design. I am a graduate student at CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> \'24). If you\'re intrigued by my unique blend of digital fabrication and architectural design, I invite you to explore my <a href="https://issuu.com/siegfried0825/docs/portfolio_xing_hao">portfolio</a>. For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.',
+      'Welcome! I\'m Zane, a passionate creator at the intersection of technology and design. I earned my master\'s degree from CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> \'24). If you\'re intrigued by my unique blend of digital fabrication and architectural design, I invite you to explore my <a href="https://issuu.com/siegfried0825/docs/portfolio_xing_hao">portfolio</a>. For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.',
     intro_p2:
       'My research interest focuses on the Generative Artificial Intelligence and machine learning applied in design domains. If you are interested in my design work, feel free to reach out and discuss potential collaborations, share insights, or simply explore the fascinating world of computational design together.',
     intro_p3: null,
@@ -92,6 +94,7 @@ export const translations: Record<Lang, TranslationDict> = {
     header_name: '郝行',
     header_tagline:
       'The Creative World of <b>Xing (Zane) Hao</b>: <br/><a href="#work">设计作品</a>与<a href="/blog">文章随笔</a>。',
+    nav_home: '首页',
     nav_intro: '介绍',
     nav_work: '作品',
     nav_blog: '博客',

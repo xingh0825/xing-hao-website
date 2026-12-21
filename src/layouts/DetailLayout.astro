@@ -11,16 +11,20 @@ interface Props {
   backFallback?: string;
   pageTitleKey?: keyof TranslationDict;
   showBlogLink?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
 const {
   title,
   description,
   backHref = '/',
-  backLabelKey = 'project_back',
+  backLabelKey = 'nav_home',
   backFallback = 'Home',
   pageTitleKey,
   showBlogLink = true,
+  ogType,
+  ogImage,
 } = Astro.props;
 ---
 
@@ -30,6 +34,8 @@ const {
   bodyClass="detail-page"
   pageTitleKey={pageTitleKey}
   showFloatingLangSwitch={false}
+  ogType={ogType}
+  ogImage={ogImage}
 >
   <header class="detail-topbar">
     <nav class="detail-topbar-left" aria-label="Secondary navigation">
