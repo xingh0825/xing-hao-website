@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import DetailLayout from '../../layouts/DetailLayout.astro';
 
@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, titleZh, tag, tagZh, collaborators, collaboratorsZh, cover, coverAlt } = project.data;
+const ogCover = await getImage({ src: cover, width: 1200, format: 'jpeg' });
 ---
 
 <DetailLayout
@@ -22,6 +23,8 @@ const { title, titleZh, tag, tagZh, collaborators, collaboratorsZh, cover, cover
   backHref="/#work"
   backLabelKey="project_back"
   backFallback="Back to Projects"
+  ogType="article"
+  ogImage={ogCover.src}
 >
   <Image src={cover} alt={coverAlt} class="featured-image" loading="eager" />
 

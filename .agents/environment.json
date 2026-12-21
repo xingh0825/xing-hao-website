@@ -1,0 +1,9 @@
+{
+  "install": "pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "Astro Dev",
+      "command": "pnpm dev"
+    }
+  ]
+}
