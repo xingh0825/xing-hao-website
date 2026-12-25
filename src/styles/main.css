@@ -1145,6 +1145,7 @@ input, select, textarea {
 		left: 0;
 		width: 100%;
 		height: 100vh;
+		background-color: #000000;
 		overflow: hidden;
 		z-index: 1;
 	}
@@ -1168,7 +1169,7 @@ input, select, textarea {
 			-webkit-transition-delay: 0.75s;
 			-ms-transition-delay: 0.75s;
 			transition-delay: 0.75s;
-			background-image: radial-gradient(ellipse at center, rgba(12, 14, 18, 0.22) 0%, rgba(12, 14, 18, 0.34) 60%, rgba(6, 8, 12, 0.52) 100%), url("/images/overlay.png");
+			background-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.14) 70%, rgba(0, 0, 0, 0.3) 100%), url("/images/overlay.png");
 			background-size: auto,
  256px 256px;
 			background-position: center,
