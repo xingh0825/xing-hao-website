@@ -26,7 +26,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/MaxWebb96/',
+    href: 'https://github.com/xingh0825',
     iconClass: 'icon brands fa-github',
   },
   {

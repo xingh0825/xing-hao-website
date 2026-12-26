@@ -9,7 +9,6 @@ export const DOCUMENTS = {
   resumeEn: '/files/resume-xing-hao-en.pdf',
   resumeZh: '/files/resume-xing-hao-zh.pdf',
   portfolioPdf: releaseUrl('portfolio-xing-hao.pdf'),
-  portfolioOnline: 'https://issuu.com/siegfried0825/docs/portfolio_xing_hao',
   thesisPdf: releaseUrl('thesis-xing-hao-2024.pdf'),
   thesisDoi: 'https://doi.org/10.1184/R1/25976368.v1',
 } as const;
