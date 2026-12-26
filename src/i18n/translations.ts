@@ -8,6 +8,7 @@ export interface TranslationDict {
   nav_intro: string;
   nav_work: string;
   nav_blog: string;
+  nav_resume: string;
   nav_contact: string;
 
   intro_heading: string;
@@ -19,6 +20,7 @@ export interface TranslationDict {
   work_sub: string;
 
   contact_heading: string;
+  contact_resume: string;
   contact_portfolio_download: string;
   footer_motto: string;
 
@@ -38,6 +40,11 @@ export interface TranslationDict {
   blog_next: string;
   blog_empty: string;
   blog_min_read: string;
+
+  resume_title: string;
+  resume_updated: string;
+  resume_download_en: string;
+  resume_download_cn: string;
 }
 
 export const translations: Record<Lang, TranslationDict> = {
@@ -50,6 +57,7 @@ export const translations: Record<Lang, TranslationDict> = {
     nav_intro: 'About',
     nav_work: 'Projects',
     nav_blog: 'Blog',
+    nav_resume: 'Resume',
     nav_contact: 'Contact',
 
     intro_heading: 'XING (ZANE) HAO',
@@ -63,6 +71,7 @@ export const translations: Record<Lang, TranslationDict> = {
     work_sub: "selected design projects ('17 - '24)",
 
     contact_heading: 'Contact',
+    contact_resume: 'Resume (View Online / Download PDF)',
     contact_portfolio_download: 'Portfolio PDF (Digital Fabrication)',
     footer_motto: 'Per aspera ad astra.',
 
@@ -82,6 +91,11 @@ export const translations: Record<Lang, TranslationDict> = {
     blog_next: 'Next',
     blog_empty: 'No posts match the current filter.',
     blog_min_read: 'min read',
+
+    resume_title: "Resume – Xing Hao's Website",
+    resume_updated: 'Updated',
+    resume_download_en: 'Download PDF (EN)',
+    resume_download_cn: 'Chinese PDF',
   },
   zh: {
     title: '郝行的个人网站',
@@ -92,6 +106,7 @@ export const translations: Record<Lang, TranslationDict> = {
     nav_intro: '介绍',
     nav_work: '作品',
     nav_blog: '博客',
+    nav_resume: '简历',
     nav_contact: '相关',
 
     intro_heading: '郝行',
@@ -105,6 +120,7 @@ export const translations: Record<Lang, TranslationDict> = {
     work_sub: "精选设计与开发项目 ('17 - '24)",
 
     contact_heading: '相关链接',
+    contact_resume: '个人简历（在线阅读 / 下载 PDF）',
     contact_portfolio_download: '作品集 PDF（数字设计相关）',
     footer_motto: 'Per aspera ad astra. 「历艰辛，抵群星」',
 
@@ -124,5 +140,10 @@ export const translations: Record<Lang, TranslationDict> = {
     blog_next: '下一篇',
     blog_empty: '当前筛选条件下暂无文章。',
     blog_min_read: '分钟阅读',
+
+    resume_title: '简历 – 郝行的个人网站',
+    resume_updated: '更新于',
+    resume_download_en: '英文版 PDF',
+    resume_download_cn: '下载中文 PDF',
   },
 };

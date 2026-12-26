@@ -37,6 +37,7 @@ const projects = (await getCollection('projects')).sort(
           <li><a href="#intro" data-i18n="nav_intro">About</a></li>
           <li><a href="#work" data-i18n="nav_work">Projects</a></li>
           {FEATURES.blog && <li><a href="/blog" data-i18n="nav_blog">Blog</a></li>}
+          <li><a href="/resume" data-i18n="nav_resume">Resume</a></li>
           <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
@@ -91,6 +92,9 @@ const projects = (await getCollection('projects')).sort(
         <h2 class="major" data-i18n="contact_heading">Contact</h2>
         <ul>
           <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
+          <li>
+            <a href="/resume" data-i18n="contact_resume">Resume (View Online / Download PDF)</a>
+          </li>
           <li>
             <a href={DOCUMENTS.portfolioPdf} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio_download">
               Portfolio PDF (Digital Fabrication)

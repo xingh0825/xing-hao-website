@@ -1,0 +1,253 @@
+/* Native HTML Resume Page Styles (aligned with dark cosmos detail-page aesthetic) */
+
+.resume-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.resume-identity h1 {
+  font-size: 2rem;
+  letter-spacing: 0.14rem;
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+  text-transform: none;
+}
+
+.resume-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 0.6rem;
+}
+
+.resume-sep {
+  opacity: 0.45;
+  user-select: none;
+}
+
+.resume-version-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.05rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  letter-spacing: 0.07rem;
+  text-transform: none;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.9);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.resume-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.resume-btn:focus-visible {
+  outline: 2px solid #9ecbff;
+  outline-offset: 2px;
+}
+
+.resume-btn-primary {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.resume-section {
+  margin-top: 2rem;
+}
+
+.resume-section-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.resume-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.resume-grid-row {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.2rem 1.25rem;
+  align-items: start;
+}
+
+.resume-date {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+.resume-main {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.58;
+  min-width: 0;
+}
+
+.resume-line-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+}
+
+.resume-edu-cn {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.15rem 0.75rem;
+  align-items: baseline;
+}
+
+.resume-degree-link {
+  font-weight: 600;
+}
+
+.resume-right-note {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+}
+
+.resume-inline-note {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.resume-sub {
+  margin-top: 0.2rem;
+  font-size: 0.89rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.resume-citation {
+  overflow-wrap: anywhere;
+}
+
+.resume-narrative p {
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 0.85rem;
+  text-align: justify;
+}
+
+.resume-narrative ul {
+  margin: 0 0 0.95rem 1.35rem;
+  padding: 0;
+  list-style: disc;
+}
+
+.resume-narrative li {
+  font-size: 0.95rem;
+  line-height: 1.74;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.45rem;
+}
+
+.resume-spacer {
+  height: 0.6rem;
+}
+
+.resume-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resume-main a,
+.resume-narrative a,
+.resume-contact-line a {
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.45);
+}
+
+.resume-main a:hover,
+.resume-narrative a:hover,
+.resume-contact-line a:hover {
+  border-bottom-color: #ffffff;
+}
+
+@media screen and (max-width: 680px) {
+  .resume-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .resume-identity h1 {
+    font-size: 1.65rem;
+  }
+
+  .resume-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .resume-date {
+    font-size: 0.8rem;
+    letter-spacing: 0.03rem;
+  }
+
+  .resume-edu-cn {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-narrative p {
+    text-align: left;
+  }
+}

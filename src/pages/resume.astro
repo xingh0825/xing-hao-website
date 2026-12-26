@@ -1,0 +1,460 @@
+---
+import DetailLayout from '../layouts/DetailLayout.astro';
+import '../styles/resume-page.css';
+import rawResume from '../data/resume.json';
+
+interface FileMeta {
+  path: string;
+  size: number;
+  sha256: string;
+}
+
+interface ResumeMeta {
+  version: string;
+  tag: string;
+  updated_at: string;
+  files: {
+    cn: FileMeta;
+    en: FileMeta;
+  };
+}
+
+interface ResumeHeader {
+  name: string;
+  email: string;
+  email_url: string;
+  phone: string;
+  website: string;
+  website_url: string;
+}
+
+interface EducationItem {
+  period: string;
+  school_cn?: string;
+  school_en?: string;
+  school?: string;
+  degree_cn?: string;
+  degree_en?: string;
+  degree?: string;
+  degree_url: string;
+  gpa: string;
+}
+
+interface SkillItem {
+  category: string;
+  value: string;
+}
+
+interface ExperienceItem {
+  period: string;
+  company: string;
+  url: string;
+  location: string;
+  role: string;
+  subtitles?: string[];
+}
+
+interface AwardItem {
+  date: string;
+  name: string;
+  url?: string;
+  inline_note?: string;
+  right_note?: string;
+  subtitle?: string;
+}
+
+interface ActivityItem {
+  date: string;
+  name: string;
+  url: string;
+  suffix?: string;
+  location: string;
+  subtitle?: string;
+}
+
+interface PublicationItem {
+  date: string;
+  citation?: string;
+  authors_prefix?: string;
+  title?: string;
+  url?: string;
+  venue_suffix?: string;
+  subtitle?: string;
+}
+
+interface NarrativeBlock {
+  type: 'paragraph' | 'bullets' | 'spacer';
+  content?: string;
+  marker?: string;
+  items?: string[];
+}
+
+interface NarrativeSection {
+  title: string;
+  blocks: NarrativeBlock[];
+}
+
+interface ResumeLocaleData {
+  header: ResumeHeader;
+  education: { title: string; items: EducationItem[] };
+  skills: { title: string; items: SkillItem[] };
+  experience: { title: string; items: ExperienceItem[] };
+  awards: { title: string; items: AwardItem[] };
+  activities: { title: string; items: ActivityItem[] };
+  publications: { title: string; items: PublicationItem[] };
+  narrative_sections: NarrativeSection[];
+}
+
+interface ResumeJson {
+  meta: ResumeMeta;
+  cn: ResumeLocaleData;
+  en: ResumeLocaleData;
+}
+
+type RichSegment =
+  | { kind: 'text'; text: string }
+  | { kind: 'link'; label: string; href: string }
+  | { kind: 'underline'; text: string };
+
+const resume = rawResume as ResumeJson;
+const updatedDate = resume.meta.updated_at.slice(0, 10);
+
+function stripBrackets(title: string): string {
+  return title.replace(/^\[|\]$/g, '');
+}
+
+function parseRichText(input: string): RichSegment[] {
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|__([^_]+)__/g;
+  const segments: RichSegment[] = [];
+  let cursor = 0;
+
+  for (const match of input.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) {
+      segments.push({ kind: 'text', text: input.slice(cursor, start) });
+    }
+    if (match[1] !== undefined && match[2] !== undefined) {
+      segments.push({ kind: 'link', label: match[1], href: match[2] });
+    } else if (match[3] !== undefined) {
+      segments.push({ kind: 'underline', text: match[3] });
+    }
+    cursor = start + match[0].length;
+  }
+
+  if (cursor < input.length) {
+    segments.push({ kind: 'text', text: input.slice(cursor) });
+  }
+  return segments;
+}
+
+const locales: Array<{
+  lang: 'en' | 'zh';
+  data: ResumeLocaleData;
+  updatedLabel: string;
+  primaryPdf: { href: string; filename: string; label: string };
+  secondaryPdf: { href: string; filename: string; label: string };
+}> = [
+  {
+    lang: 'en',
+    data: resume.en,
+    updatedLabel: 'Updated',
+    primaryPdf: {
+      href: resume.meta.files.en.path,
+      filename: 'Resume_EN_Xing_Hao.pdf',
+      label: 'Download PDF (EN)',
+    },
+    secondaryPdf: {
+      href: resume.meta.files.cn.path,
+      filename: 'Resume_CN_Xing_Hao.pdf',
+      label: 'Chinese PDF',
+    },
+  },
+  {
+    lang: 'zh',
+    data: resume.cn,
+    updatedLabel: '更新于',
+    primaryPdf: {
+      href: resume.meta.files.cn.path,
+      filename: 'Resume_CN_Xing_Hao.pdf',
+      label: '下载中文 PDF',
+    },
+    secondaryPdf: {
+      href: resume.meta.files.en.path,
+      filename: 'Resume_EN_Xing_Hao.pdf',
+      label: '英文版 PDF',
+    },
+  },
+];
+---
+
+<DetailLayout
+  title="Resume – Xing Hao's Website"
+  description="Online resume of Xing (Zane) Hao with on-demand PDF download."
+  backHref="/"
+  backLabelKey="nav_home"
+  backFallback="Home"
+  pageTitleKey="resume_title"
+  showResumeLink={false}
+  noindex={true}
+>
+  <div class="detail-container">
+    <article>
+      {
+        locales.map(({ lang, data, updatedLabel, primaryPdf, secondaryPdf }) => (
+          <div data-lang-only={lang} style={lang === 'zh' ? 'display:none' : undefined}>
+            <header class="resume-header-bar">
+              <div class="resume-identity">
+                <h1>{data.header.name}</h1>
+                <p class="resume-contact-line">
+                  {data.header.email && <span>{data.header.email}</span>}
+                  {data.header.email && data.header.website && (
+                    <span class="resume-sep" aria-hidden="true">|</span>
+                  )}
+                  {data.header.website && (
+                    <a href={data.header.website_url} target="_blank" rel="noopener noreferrer">
+                      {data.header.website}
+                    </a>
+                  )}
+                </p>
+                <span class="resume-version-pill">
+                  v{resume.meta.version} · {updatedLabel} {updatedDate}
+                </span>
+              </div>
+
+              <div class="resume-actions">
+                <a href={primaryPdf.href} download={primaryPdf.filename} class="resume-btn resume-btn-primary">
+                  <span class="fas fa-download" aria-hidden="true" />
+                  <span>{primaryPdf.label}</span>
+                </a>
+                <a href={secondaryPdf.href} download={secondaryPdf.filename} class="resume-btn">
+                  <span class="fas fa-file-pdf" aria-hidden="true" />
+                  <span>{secondaryPdf.label}</span>
+                </a>
+              </div>
+            </header>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.education.title)}</h2>
+              <div class="resume-list">
+                {data.education.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.period}</div>
+                    <div class="resume-main">
+                      {lang === 'zh' ? (
+                        <>
+                          <div class="resume-edu-cn">
+                            <span>{item.school_cn}</span>
+                            <span>{item.school_en}</span>
+                          </div>
+                          <div class="resume-edu-cn">
+                            <span>{item.degree_cn}</span>
+                            <div class="resume-line-top">
+                              <a
+                                href={item.degree_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="resume-degree-link"
+                              >
+                                {item.degree_en}
+                              </a>
+                              <span class="resume-right-note">{item.gpa}</span>
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div>{item.school}</div>
+                          <div class="resume-line-top">
+                            <a
+                              href={item.degree_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="resume-degree-link"
+                            >
+                              {item.degree}
+                            </a>
+                            <span class="resume-right-note">{item.gpa}</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.skills.title)}</h2>
+              <div class="resume-skills-list">
+                {data.skills.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.category}</div>
+                    <div class="resume-main">{item.value}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.experience.title)}</h2>
+              <div class="resume-list">
+                {data.experience.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.period}</div>
+                    <div class="resume-main">
+                      <div>
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                          {item.company}
+                        </a>
+                        {' | '}
+                        {item.location}
+                        {' | '}
+                        {item.role}
+                      </div>
+                      {item.subtitles?.map((sub) => (
+                        <div class="resume-sub">{sub}</div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.awards.title)}</h2>
+              <div class="resume-list">
+                {data.awards.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.date}</div>
+                    <div class="resume-main">
+                      <div class="resume-line-top">
+                        <span>
+                          {item.url ? (
+                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                              {item.name}
+                            </a>
+                          ) : (
+                            item.name
+                          )}
+                          {item.inline_note && (
+                            <>
+                              {' | '}
+                              <span class="resume-inline-note">{item.inline_note}</span>
+                            </>
+                          )}
+                        </span>
+                        {item.right_note && <span class="resume-right-note">{item.right_note}</span>}
+                      </div>
+                      {item.subtitle && <div class="resume-sub">{item.subtitle}</div>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.activities.title)}</h2>
+              <div class="resume-list">
+                {data.activities.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.date}</div>
+                    <div class="resume-main">
+                      <div class="resume-line-top">
+                        <span>
+                          <a href={item.url} target="_blank" rel="noopener noreferrer">
+                            {item.name}
+                          </a>
+                          {item.suffix ?? ''}
+                        </span>
+                        <span class="resume-right-note">{item.location}</span>
+                      </div>
+                      {item.subtitle && <div class="resume-sub">{item.subtitle}</div>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="resume-section">
+              <h2 class="resume-section-title">{stripBrackets(data.publications.title)}</h2>
+              <div class="resume-list">
+                {data.publications.items.map((item) => (
+                  <div class="resume-grid-row">
+                    <div class="resume-date">{item.date}</div>
+                    <div class="resume-main">
+                      <div class="resume-citation">
+                        {item.citation ? (
+                          item.citation
+                        ) : (
+                          <>
+                            {item.authors_prefix ?? ''}
+                            {item.url ? (
+                              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                {item.title}
+                              </a>
+                            ) : (
+                              item.title
+                            )}
+                            {item.venue_suffix ?? ''}
+                          </>
+                        )}
+                      </div>
+                      {item.subtitle && <div class="resume-sub">{item.subtitle}</div>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {data.narrative_sections.map((section) => (
+              <section class="resume-section resume-narrative">
+                <h2 class="resume-section-title">{stripBrackets(section.title)}</h2>
+                {section.blocks.map((blk) => {
+                  if (blk.type === 'paragraph' && blk.content) {
+                    return (
+                      <p>
+                        {parseRichText(blk.content).map((seg) =>
+                          seg.kind === 'link' ? (
+                            <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                              {seg.label}
+                            </a>
+                          ) : seg.kind === 'underline' ? (
+                            <span class="resume-underline">{seg.text}</span>
+                          ) : (
+                            seg.text
+                          )
+                        )}
+                      </p>
+                    );
+                  }
+                  if (blk.type === 'bullets' && blk.items) {
+                    return (
+                      <ul>
+                        {blk.items.map((it) => (
+                          <li>
+                            {parseRichText(it).map((seg) =>
+                              seg.kind === 'link' ? (
+                                <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                                  {seg.label}
+                                </a>
+                              ) : seg.kind === 'underline' ? (
+                                <span class="resume-underline">{seg.text}</span>
+                              ) : (
+                                seg.text
+                              )
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  return <div class="resume-spacer" aria-hidden="true" />;
+                })}
+              </section>
+            ))}
+          </div>
+        ))
+      }
+    </article>
+  </div>
+</DetailLayout>
