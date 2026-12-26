@@ -12,6 +12,7 @@ interface Props {
   showFloatingLangSwitch?: boolean;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   showFloatingLangSwitch = true,
   ogType = 'website',
   ogImage = '/images/bg_cosmos.jpg',
+  noindex = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? SITE_URL;
@@ -36,6 +38,7 @@ const ogImageURL = new URL(ogImage, siteOrigin);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" type="application/rss+xml" title="Xing Hao's Blog" href="/rss.xml" />

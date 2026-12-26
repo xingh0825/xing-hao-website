@@ -32,7 +32,7 @@ const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
 <DetailLayout
   title={`${title} – Blog`}
   description={description}
-  backHref="/blog"
+  backHref="/blog/"
   backLabelKey="blog_back"
   backFallback="Back to Blog"
   showBlogLink={false}
@@ -91,7 +91,7 @@ const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
         (prevPost || nextPost) && (
           <nav class="post-nav" aria-label="Post navigation">
             {prevPost && (
-              <a href={`/blog/${prevPost.id}`}>
+              <a href={`/blog/${prevPost.id}/`}>
                 <span class="post-nav-label" data-i18n="blog_prev">
                   Previous
                 </span>
@@ -99,7 +99,7 @@ const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
               </a>
             )}
             {nextPost && (
-              <a href={`/blog/${nextPost.id}`}>
+              <a href={`/blog/${nextPost.id}/`}>
                 <span class="post-nav-label" data-i18n="blog_next">
                   Next
                 </span>

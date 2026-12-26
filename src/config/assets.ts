@@ -6,6 +6,7 @@ export function releaseUrl(filename: string): string {
 }
 
 export const DOCUMENTS = {
+  resumePage: '/resume/',
   portfolioPdf: releaseUrl('portfolio-xing-hao.pdf'),
   thesisPdf: releaseUrl('thesis-xing-hao-2024.pdf'),
   thesisDoi: 'https://doi.org/10.1184/R1/25976368.v1',

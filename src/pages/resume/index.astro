@@ -1,0 +1,564 @@
+---
+import { z } from 'astro/zod';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import '../../styles/resume-page.css';
+import { translations } from '../../i18n/translations';
+import rawResume from '../../data/resume.json';
+
+const resumeLocaleSchema = z.object({
+  header: z.object({
+    name: z.string(),
+    email: z.string().optional(),
+    email_url: z.string().optional(),
+    phone: z.string().optional(),
+    website: z.string().optional(),
+    website_url: z.string().optional(),
+  }),
+  education: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        period: z.string(),
+        school_cn: z.string().optional(),
+        school_en: z.string().optional(),
+        school: z.string().optional(),
+        degree_cn: z.string().optional(),
+        degree_en: z.string().optional(),
+        degree: z.string().optional(),
+        degree_url: z.string().optional(),
+        gpa: z.string().optional(),
+      })
+    ),
+  }),
+  skills: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        category: z.string(),
+        value: z.string(),
+      })
+    ),
+  }),
+  experience: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        period: z.string(),
+        company: z.string(),
+        url: z.string().optional(),
+        location: z.string(),
+        role: z.string(),
+        subtitles: z.array(z.string()).optional(),
+      })
+    ),
+  }),
+  awards: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        date: z.string(),
+        name: z.string(),
+        url: z.string().optional(),
+        inline_note: z.string().optional(),
+        right_note: z.string().optional(),
+        subtitle: z.string().optional(),
+      })
+    ),
+  }),
+  activities: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        date: z.string(),
+        name: z.string(),
+        url: z.string().optional(),
+        suffix: z.string().optional(),
+        location: z.string(),
+        subtitle: z.string().optional(),
+      })
+    ),
+  }),
+  publications: z.object({
+    title: z.string(),
+    items: z.array(
+      z.object({
+        date: z.string(),
+        citation: z.string().optional(),
+        authors_prefix: z.string().optional(),
+        title: z.string().optional(),
+        url: z.string().optional(),
+        venue_suffix: z.string().optional(),
+        subtitle: z.string().optional(),
+      })
+    ),
+  }),
+  narrative_sections: z.array(
+    z.object({
+      title: z.string(),
+      blocks: z.array(
+        z.object({
+          type: z.enum(['paragraph', 'bullets', 'spacer']),
+          content: z.string().optional(),
+          marker: z.string().optional(),
+          items: z.array(z.string()).optional(),
+        })
+      ),
+    })
+  ),
+});
+
+const resumeSchema = z.object({
+  meta: z.object({
+    version: z.string(),
+    tag: z.string(),
+    updated_at: z.string(),
+  }),
+  cn: resumeLocaleSchema,
+  en: resumeLocaleSchema,
+});
+
+type ResumeLocaleData = z.infer<typeof resumeLocaleSchema>;
+
+type RichSegment =
+  | { kind: 'text'; text: string }
+  | { kind: 'link'; label: string; href: string }
+  | { kind: 'underline'; text: string };
+
+const resume = resumeSchema.parse(rawResume);
+const updatedDate = resume.meta.updated_at.slice(0, 10);
+
+function stripBrackets(title: string): string {
+  return title.replace(/^\[|\]$/g, '');
+}
+
+function safeHttpUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function parseRichText(input: string): RichSegment[] {
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|__([^_]+)__/g;
+  const segments: RichSegment[] = [];
+  let cursor = 0;
+
+  for (const match of input.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) {
+      segments.push({ kind: 'text', text: input.slice(cursor, start) });
+    }
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const href = safeHttpUrl(match[2]);
+      if (href) {
+        segments.push({ kind: 'link', label: match[1], href });
+      } else {
+        segments.push({ kind: 'text', text: match[1] });
+      }
+    } else if (match[3] !== undefined) {
+      segments.push({ kind: 'underline', text: match[3] });
+    }
+    cursor = start + match[0].length;
+  }
+
+  if (cursor < input.length) {
+    segments.push({ kind: 'text', text: input.slice(cursor) });
+  }
+  return segments;
+}
+
+function parseInlineUrls(input: string): RichSegment[] {
+  const pattern = /https?:\/\/[^\s|]+/g;
+  const segments: RichSegment[] = [];
+  let cursor = 0;
+
+  for (const match of input.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) {
+      segments.push({ kind: 'text', text: input.slice(cursor, start) });
+    }
+    const raw = match[0];
+    const cleaned = raw.replace(/[.,;)]+$/, '');
+    const trailing = raw.slice(cleaned.length);
+    const href = safeHttpUrl(cleaned);
+    if (href) {
+      segments.push({ kind: 'link', label: cleaned, href });
+    } else {
+      segments.push({ kind: 'text', text: cleaned });
+    }
+    if (trailing) {
+      segments.push({ kind: 'text', text: trailing });
+    }
+    cursor = start + raw.length;
+  }
+
+  if (cursor < input.length) {
+    segments.push({ kind: 'text', text: input.slice(cursor) });
+  }
+  return segments;
+}
+
+const locales: Array<{
+  lang: 'en' | 'zh';
+  data: ResumeLocaleData;
+  updatedLabel: string;
+}> = [
+  {
+    lang: 'en',
+    data: resume.en,
+    updatedLabel: translations.en.resume_updated,
+  },
+  {
+    lang: 'zh',
+    data: resume.cn,
+    updatedLabel: translations.zh.resume_updated,
+  },
+];
+---
+
+<DetailLayout
+  title="Resume – Xing Hao's Website"
+  description="Online bilingual resume of Xing (Zane) Hao."
+  backHref="/#intro"
+  backLabelKey="resume_back"
+  backFallback="Back to About"
+  pageTitleKey="resume_title"
+  noindex={true}
+>
+  <div class="detail-container">
+    <article>
+      {
+        locales.map(({ lang, data, updatedLabel }) => {
+          const websiteHref = safeHttpUrl(data.header.website_url);
+          return (
+            <div data-lang-only={lang} style={lang === 'zh' ? 'display:none' : undefined}>
+              <header class="resume-header-bar">
+                <div class="resume-identity">
+                  <h1>{data.header.name}</h1>
+                  <p class="resume-contact-line">
+                    {data.header.email && <span>{data.header.email}</span>}
+                    {data.header.email && data.header.website && (
+                      <span class="resume-sep" aria-hidden="true">|</span>
+                    )}
+                    {data.header.website &&
+                      (websiteHref ? (
+                        <a href={websiteHref} target="_blank" rel="noopener noreferrer">
+                          {data.header.website}
+                        </a>
+                      ) : (
+                        <span>{data.header.website}</span>
+                      ))}
+                  </p>
+                </div>
+
+                <span class="resume-version-pill">
+                  v{resume.meta.version} · {updatedLabel} {updatedDate}
+                </span>
+              </header>
+
+              {data.education.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.education.title)}</h2>
+                  <div class="resume-list">
+                    {data.education.items.map((item) => {
+                      const degreeHref = safeHttpUrl(item.degree_url);
+                      return (
+                        <div class="resume-grid-row">
+                          <div class="resume-date">{item.period}</div>
+                          <div class="resume-main">
+                            {lang === 'zh' ? (
+                              <>
+                                <div class="resume-edu-cn">
+                                  <span>{item.school_cn}</span>
+                                  <span>{item.school_en}</span>
+                                </div>
+                                <div class="resume-edu-cn">
+                                  <span>{item.degree_cn}</span>
+                                  <div class="resume-line-top">
+                                    {degreeHref ? (
+                                      <a
+                                        href={degreeHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="resume-degree-link"
+                                      >
+                                        {item.degree_en}
+                                      </a>
+                                    ) : (
+                                      <span class="resume-degree-link">{item.degree_en}</span>
+                                    )}
+                                    {item.gpa && <span class="resume-right-note">{item.gpa}</span>}
+                                  </div>
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <div>{item.school}</div>
+                                <div class="resume-line-top">
+                                  {degreeHref ? (
+                                    <a
+                                      href={degreeHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="resume-degree-link"
+                                    >
+                                      {item.degree}
+                                    </a>
+                                  ) : (
+                                    <span class="resume-degree-link">{item.degree}</span>
+                                  )}
+                                  {item.gpa && <span class="resume-right-note">{item.gpa}</span>}
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {data.skills.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.skills.title)}</h2>
+                  <div class="resume-skills-list">
+                    {data.skills.items.map((item) => (
+                      <div class="resume-grid-row">
+                        <div class="resume-date">{item.category}</div>
+                        <div class="resume-main">{item.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {data.experience.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.experience.title)}</h2>
+                  <div class="resume-list">
+                    {data.experience.items.map((item) => {
+                      const companyHref = safeHttpUrl(item.url);
+                      return (
+                        <div class="resume-grid-row">
+                          <div class="resume-date">{item.period}</div>
+                          <div class="resume-main">
+                            <div>
+                              {companyHref ? (
+                                <a href={companyHref} target="_blank" rel="noopener noreferrer">
+                                  {item.company}
+                                </a>
+                              ) : (
+                                item.company
+                              )}
+                              {' | '}
+                              {item.location}
+                              {' | '}
+                              {item.role}
+                            </div>
+                            {item.subtitles?.map((sub) => (
+                              <div class="resume-sub">{sub}</div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {data.awards.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.awards.title)}</h2>
+                  <div class="resume-list">
+                    {data.awards.items.map((item) => {
+                      const awardHref = safeHttpUrl(item.url);
+                      return (
+                        <div class="resume-grid-row">
+                          <div class="resume-date">{item.date}</div>
+                          <div class="resume-main">
+                            <div class="resume-line-top">
+                              <span>
+                                {awardHref ? (
+                                  <a href={awardHref} target="_blank" rel="noopener noreferrer">
+                                    {item.name}
+                                  </a>
+                                ) : (
+                                  item.name
+                                )}
+                                {item.inline_note && (
+                                  <>
+                                    {' | '}
+                                    <span class="resume-inline-note">{item.inline_note}</span>
+                                  </>
+                                )}
+                              </span>
+                              {item.right_note && (
+                                <span class="resume-right-note">{item.right_note}</span>
+                              )}
+                            </div>
+                            {item.subtitle && <div class="resume-sub">{item.subtitle}</div>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {data.activities.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.activities.title)}</h2>
+                  <div class="resume-list">
+                    {data.activities.items.map((item) => {
+                      const activityHref = safeHttpUrl(item.url);
+                      return (
+                        <div class="resume-grid-row">
+                          <div class="resume-date">{item.date}</div>
+                          <div class="resume-main">
+                            <div class="resume-line-top">
+                              <span>
+                                {activityHref ? (
+                                  <a href={activityHref} target="_blank" rel="noopener noreferrer">
+                                    {item.name}
+                                  </a>
+                                ) : (
+                                  item.name
+                                )}
+                                {item.suffix ?? ''}
+                              </span>
+                              <span class="resume-right-note">{item.location}</span>
+                            </div>
+                            {item.subtitle && <div class="resume-sub">{item.subtitle}</div>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {data.publications.items.length > 0 && (
+                <section class="resume-section">
+                  <h2 class="resume-section-title">{stripBrackets(data.publications.title)}</h2>
+                  <div class="resume-list">
+                    {data.publications.items.map((item) => {
+                      const pubHref = safeHttpUrl(item.url);
+                      return (
+                        <div class="resume-grid-row">
+                          <div class="resume-date">{item.date}</div>
+                          <div class="resume-main">
+                            <div class="resume-citation">
+                              {item.citation ? (
+                                parseInlineUrls(item.citation).map((seg) =>
+                                  seg.kind === 'link' ? (
+                                    <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                                      {seg.label}
+                                    </a>
+                                  ) : (
+                                    seg.text
+                                  )
+                                )
+                              ) : (
+                                <>
+                                  {item.authors_prefix ?? ''}
+                                  {pubHref ? (
+                                    <a href={pubHref} target="_blank" rel="noopener noreferrer">
+                                      {item.title}
+                                    </a>
+                                  ) : (
+                                    item.title
+                                  )}
+                                  {item.venue_suffix ?? ''}
+                                </>
+                              )}
+                            </div>
+                            {item.subtitle && (
+                              <div class="resume-sub">
+                                {parseInlineUrls(item.subtitle).map((seg) =>
+                                  seg.kind === 'link' ? (
+                                    <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                                      {seg.label}
+                                    </a>
+                                  ) : (
+                                    seg.text
+                                  )
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {data.narrative_sections.map(
+                (section) =>
+                  section.blocks.length > 0 && (
+                    <section class="resume-section resume-narrative">
+                      <h2 class="resume-section-title">{stripBrackets(section.title)}</h2>
+                      {section.blocks.map((blk) => {
+                        if (blk.type === 'paragraph' && blk.content) {
+                          return (
+                            <p>
+                              {parseRichText(blk.content).map((seg) =>
+                                seg.kind === 'link' ? (
+                                  <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                                    {seg.label}
+                                  </a>
+                                ) : seg.kind === 'underline' ? (
+                                  <span class="resume-underline">{seg.text}</span>
+                                ) : (
+                                  seg.text
+                                )
+                              )}
+                            </p>
+                          );
+                        }
+                        if (blk.type === 'bullets' && blk.items) {
+                          return (
+                            <ul>
+                              {blk.items.map((it) => (
+                                <li>
+                                  {parseRichText(it).map((seg) =>
+                                    seg.kind === 'link' ? (
+                                      <a href={seg.href} target="_blank" rel="noopener noreferrer">
+                                        {seg.label}
+                                      </a>
+                                    ) : seg.kind === 'underline' ? (
+                                      <span class="resume-underline">{seg.text}</span>
+                                    ) : (
+                                      seg.text
+                                    )
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        return <div class="resume-spacer" aria-hidden="true" />;
+                      })}
+                    </section>
+                  )
+              )}
+            </div>
+          );
+        })
+      }
+
+      <p class="resume-footnote" data-i18n="resume_note">
+        Public web edition. For a PDF copy, feel free to reach out via email.
+      </p>
+    </article>
+  </div>
+</DetailLayout>

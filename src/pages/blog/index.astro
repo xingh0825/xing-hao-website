@@ -64,7 +64,7 @@ function estimateReadMinutes(body: string | undefined): number {
             const dateStr = post.data.pubDate.toISOString().slice(0, 10);
             return (
               <a
-                href={`/blog/${post.id}`}
+                href={`/blog/${post.id}/`}
                 class="post-card"
                 data-tags={post.data.tags.join(',')}
                 data-lang={post.data.lang}
