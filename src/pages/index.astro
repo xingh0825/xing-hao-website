@@ -52,12 +52,11 @@ const projects = (await getCollection('projects')).sort(
           <Image src={gradImg} alt="Xing Hao at CMU graduation" loading="lazy" />
         </span>
         <p data-i18n-html="intro_p1">
-          Welcome! I'm Zane, a passionate creator at the intersection of technology and design. I earned my master's degree from CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> '24). If you're intrigued by my unique blend of digital fabrication and architectural design, I invite you to explore my <a href="https://issuu.com/siegfried0825/docs/portfolio_xing_hao">portfolio</a>. For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.
+          Welcome! I'm Zane, a passionate creator at the intersection of technology and design. I earned my master's degree from CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> '24). For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.
         </p>
         <p data-i18n-html="intro_p2">
           My research interest focuses on the Generative Artificial Intelligence and machine learning applied in design domains. If you are interested in my design work, feel free to reach out and discuss potential collaborations, share insights, or simply explore the fascinating world of computational design together.
         </p>
-        <p data-lang-only="zh" data-i18n-html="intro_p3" style="display:none"></p>
       </article>
 
       <!-- Projects -->
@@ -92,17 +91,6 @@ const projects = (await getCollection('projects')).sort(
         <h2 class="major" data-i18n="contact_heading">Contact</h2>
         <ul>
           <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
-          <li data-lang-only="en">
-            <a href={DOCUMENTS.resumeEn} target="_blank" rel="noopener noreferrer" data-i18n="contact_resume">Resume</a>
-          </li>
-          <li data-lang-only="zh" style="display:none">
-            <a href={DOCUMENTS.resumeZh} target="_blank" rel="noopener noreferrer" data-i18n="contact_resume">简历</a>
-          </li>
-          <li>
-            <a href={DOCUMENTS.portfolioOnline} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio">
-              Portfolio (Online)
-            </a>
-          </li>
           <li>
             <a href={DOCUMENTS.portfolioPdf} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio_download">
               Portfolio PDF (Digital Fabrication)
