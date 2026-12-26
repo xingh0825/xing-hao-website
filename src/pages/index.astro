@@ -91,12 +91,6 @@ const projects = (await getCollection('projects')).sort(
         <h2 class="major" data-i18n="contact_heading">Contact</h2>
         <ul>
           <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
-          <li data-lang-only="en">
-            <a href={DOCUMENTS.resumeEn} target="_blank" rel="noopener noreferrer" data-i18n="contact_resume">Resume</a>
-          </li>
-          <li data-lang-only="zh" style="display:none">
-            <a href={DOCUMENTS.resumeZh} target="_blank" rel="noopener noreferrer" data-i18n="contact_resume">简历</a>
-          </li>
           <li>
             <a href={DOCUMENTS.portfolioPdf} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio_download">
               Portfolio PDF (Digital Fabrication)

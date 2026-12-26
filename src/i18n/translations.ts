@@ -19,7 +19,6 @@ export interface TranslationDict {
   work_sub: string;
 
   contact_heading: string;
-  contact_resume: string;
   contact_portfolio_download: string;
   footer_motto: string;
 
@@ -64,7 +63,6 @@ export const translations: Record<Lang, TranslationDict> = {
     work_sub: "selected design projects ('17 - '24)",
 
     contact_heading: 'Contact',
-    contact_resume: 'Resume',
     contact_portfolio_download: 'Portfolio PDF (Digital Fabrication)',
     footer_motto: 'Per aspera ad astra.',
 
@@ -107,7 +105,6 @@ export const translations: Record<Lang, TranslationDict> = {
     work_sub: "精选设计与开发项目 ('17 - '24)",
 
     contact_heading: '相关链接',
-    contact_resume: '简历',
     contact_portfolio_download: '作品集 PDF（数字设计相关）',
     footer_motto: 'Per aspera ad astra. 「历艰辛，抵群星」',
 
