@@ -1,17 +1,17 @@
 {
-  "version": "26.12.26.2",
-  "tag": "v26.12.26.2",
-  "updated_at": "2026-12-26T11:42:46Z",
+  "version": "26.12.26.3",
+  "tag": "v26.12.26.3",
+  "updated_at": "2026-12-26T11:57:51Z",
   "files": {
     "cn": {
       "path": "/files/Resume_CN.pdf",
       "size": 146737,
-      "sha256": "1fbd6fbfd76379a12a7f2431b2a1cd4ef41a242e7b190a8cfd237cef66a283ef"
+      "sha256": "12ff08c57f37077c0203d27beb6fb255cb7ef609d9fbc287ff417da4cec31f4b"
     },
     "en": {
       "path": "/files/Resume_EN.pdf",
       "size": 80315,
-      "sha256": "5222cb5299306785645c6b0fedb43733432a34816abc5f8c76eecf5d151843c1"
+      "sha256": "72b947d547c28c717ca0f53796c62c393c28c60a6385a0b6a3e7fadefdd00b84"
     }
   }
 }

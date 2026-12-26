@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "version": "26.12.26.3",
+    "tag": "v26.12.26.3",
+    "updated_at": "2026-12-26T11:57:51Z",
+    "files": {
+      "cn": {
+        "path": "/files/Resume_CN.pdf",
+        "size": 146737,
+        "sha256": "12ff08c57f37077c0203d27beb6fb255cb7ef609d9fbc287ff417da4cec31f4b"
+      },
+      "en": {
+        "path": "/files/Resume_EN.pdf",
+        "size": 80315,
+        "sha256": "72b947d547c28c717ca0f53796c62c393c28c60a6385a0b6a3e7fadefdd00b84"
+      }
+    }
+  },
+  "cn": {
+    "header": {
+      "name": "郝行",
+      "email": "xingh0825 [at] icloud [dot] com",
+      "email_url": "",
+      "phone": "",
+      "website": "https://www.xinghao.me",
+      "website_url": "https://www.xinghao.me"
+    },
+    "education": {
+      "title": "[教育背景]",
+      "items": [
+        {
+          "period": "2022.08 - 2024.05",
+          "school_cn": "卡内基梅隆大学",
+          "school_en": "Carnegie Mellon University, Pittsburgh, PA, US",
+          "degree_cn": "计算设计硕士",
+          "degree_en": "Master of Science, Computational Design",
+          "degree_url": "https://soa.cmu.edu/computational-design",
+          "gpa": "GPA:3.36/4.0"
+        },
+        {
+          "period": "2015.09 - 2020.06",
+          "school_cn": "同济大学",
+          "school_en": "Tongji University, Shanghai, CN",
+          "degree_cn": "建筑学学士",
+          "degree_en": "Bachelor of Architecture, Architecture",
+          "degree_url": "https://caup.tongji.edu.cn/main.htm",
+          "gpa": "GPA:3.44/4.0"
+        }
+      ]
+    },
+    "skills": {
+      "title": "[软件技能]",
+      "items": [
+        {
+          "category": "编程",
+          "value": "Python, Java, C#, RAPID"
+        },
+        {
+          "category": "AI/算法",
+          "value": "LangGragh, OpenCode, Dify"
+        },
+        {
+          "category": "UI/UX",
+          "value": "Figma, Adobe Suite"
+        },
+        {
+          "category": "2D/3D",
+          "value": "Rhino, Maya, AutoCAD"
+        }
+      ]
+    },
+    "experience": {
+      "title": "[工作经历]",
+      "items": [
+        {
+          "period": "2024.10 - Present",
+          "company": "品览（杭州）科技有限公司",
+          "url": "https://pinlandata.com/ljwm",
+          "location": "上海",
+          "role": "算法工程师",
+          "subtitles": [
+            "CAD自动化系统开发，Agent工作流设计、开发；项目管理；专利撰写"
+          ]
+        },
+        {
+          "period": "2020.11 - 2022.06",
+          "company": "上海一造科技有限公司Fab-Union",
+          "url": "http://www.fab-union.com/en/",
+          "location": "上海",
+          "role": "研发工程师",
+          "subtitles": [
+            "建筑机器人工艺研发（3D打印、参数化砌砖、碳纤维编织），工作流设计、开发、效能测试等；专利撰写（已获专利号：CN112746386B）"
+          ]
+        }
+      ]
+    },
+    "awards": {
+      "title": "[奖项]",
+      "items": [
+        {
+          "date": "2020.10",
+          "name": "中国人居环境设计学年奖",
+          "url": "http://www.xuenianjiang.com/apply/opus_lists?year=2020",
+          "right_note": "金奖",
+          "subtitle": "第六届2020 | 城市设计 |《无界张园》"
+        },
+        {
+          "date": "2015 - 2018",
+          "name": "同济大学优秀奖学金-三等",
+          "inline_note": "年级前23%"
+        },
+        {
+          "date": "2015.09",
+          "name": "同济大学新生奖学金",
+          "inline_note": "前 1%"
+        }
+      ]
+    },
+    "activities": {
+      "title": "[活动]",
+      "items": [
+        {
+          "date": "2019.07",
+          "name": "Digital FUTURES 2019 工作营",
+          "url": "https://digitalfutures.international/workshops-2011-2019/",
+          "location": "上海"
+        },
+        {
+          "date": "2018.08",
+          "name": "意大利卢卡国际纸艺术双年展",
+          "url": "https://www.luccabiennalecartasia.com/",
+          "location": "卢卡",
+          "subtitle": "中意丝绸之路文化交流合作项目 | 纸板建筑-灿"
+        }
+      ]
+    },
+    "publications": {
+      "title": "[出版物]",
+      "items": [
+        {
+          "date": "2024.07",
+          "citation": "Hao, Xing (2024). Shap-Explorer: Introducing Manipulable Text-to-3D Generation Into 3D Art Creation. Carnegie Mellon University. Thesis. https://doi.org/10.1184/R1/25976368.v1",
+          "subtitle": "硕士论文 | https://doi.org/10.1184/R1/25976368.v1"
+        },
+        {
+          "date": "2020.04",
+          "authors_prefix": "王祥,常琦,郝行,等.",
+          "title": "正向BIM设计技术在复杂幕墙设计施工中的应用——以青岛万达东方影都大剧院及秀场项目为例",
+          "url": "https://kns.cnki.net/kcms2/article/abstract?v=nTS8fe6ew4p__kDRsxGzTjh0UNLL2yBxA677z8l2Keecl2-ezg7jGxhB3mckryyvEDHA-I045CXMRxDgWgjfn7OtB2OwSa4bYsfzHKXKZAiqKse6KlFD5_4oiSQd6bBgmehwsD7yss-Gwga7V0GKg10A-AsGEynTsvHtTP9w1euQlWnrWy0RfA==&uniplatform=NZKPT&languag",
+          "venue_suffix": "[J].华中建筑,2021,39(9):36-41.DOI:10.13942/j.cnki.hzjz.2021.09.008."
+        }
+      ]
+    },
+    "narrative_sections": [
+      {
+        "title": "[工作经历详述]",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": "我在[品览（杭州）科技有限公司](https://pinlandata.com/ljwm)的工作包括CAD自动化系统开发，Agent工作流设计、开发以及项目管理。具有代表性的项目包括："
+          },
+          {
+            "type": "bullets",
+            "marker": "·",
+            "items": [
+              "某大型连锁酒店系统MEP（水暖电）专业图纸自动化生成：负责系统架构设计与核心算法编写，打通了数据层与 CAD 自动化工程接口；",
+              "某日本建筑事务所AI 交互式平面设计智能助手：将复杂的日本建筑法规及空间拓扑逻辑转化为Agent的可控约束条件。利用大模型作为控制器，结合前端交互，打通了从自然语言输入到空间布局方案智能生成的全流程；",
+              "某环境工程集团十万字级技术文档/可研报告自动化生成系统：针对长文本、高专业门槛的工业级可研报告，基于 LangGraph 与 Dify 设计并开发了多 Agent 协同工作流，攻克了复杂业务逻辑下的状态流转与高精度长文本生成难题"
+            ]
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "paragraph",
+            "content": "我的本科高年级阶段与[上海一造科技有限公司Fab-Union](http://www.fab-union.com/en/)工作经历都聚焦于__参数化设计__和__机械臂智能建造__领域，在这个阶段我的工作内容为具身制造与机械臂控制算法研发：深入钻研机器人空间运动控制与建造工艺优化，熟练编写 ABB RAPID 控制程序。上述经历最终整理为[作品集](https://docs.qq.com/pdf/DVUpRd29hYW5jbkdY)。此作品集主要集合了本科高年级及工作期间的智能建造作品，包括机械臂金属打印+碳纤维编织桥、3D塑料打印椅、纤维编织树、工作期间研发的机器人砌砖工艺方案以及其他参数化设计成果。"
+          }
+        ]
+      },
+      {
+        "title": "[论文研究详述]",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": "在我硕士入学的2022年末，ChatGPT的发布所引发的LLM工具应用成为学术领域的研究热点。我的研究兴趣是探索全新的AI 3D 创作工具的交互范式。在导师[Daragh Byrne](http://daraghbyrne.me)的指导下，我的[硕士论文](https://docs.qq.com/pdf/DVVpVa1NIVG9hZUti)主要研究Text-to-3D （一种生成式AI，可基于文本输入生成3D模型）在3D模型创作领域的应用。此研究的核心是利用前端设计、LLM参数调整以及特殊交互方式，使用户能够打破“纯盲盒式生成”，实现对 3D 模型局部细节的高精度控制与精细化二次创作。此论文提出了一种名为[Shap-Explorer](https://www.bilibili.com/video/BV1RbHCebEfZ/)的界面（基于OpenAI 发布的Shap-E模型），可帮助使用者迅速理解并使用AI进行3D模型的精细化创作和修改。"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "header": {
+      "name": "Xing HAO",
+      "email": "xingh0825 [at] icloud [dot] com",
+      "email_url": "",
+      "phone": "",
+      "website": "https://www.xinghao.me",
+      "website_url": "https://www.xinghao.me"
+    },
+    "education": {
+      "title": "[Educational Background]",
+      "items": [
+        {
+          "period": "2022.08 - 2024.05",
+          "school": "Carnegie Mellon University, Pittsburgh, PA, US",
+          "degree": "Master of Science, Computational Design",
+          "degree_url": "https://soa.cmu.edu/computational-design",
+          "gpa": "GPA:3.36/4.0"
+        },
+        {
+          "period": "2015.09 - 2020.06",
+          "school": "Tongji University, Shanghai, CN",
+          "degree": "Bachelor of Architecture, Architecture",
+          "degree_url": "https://caup.tongji.edu.cn/main.htm",
+          "gpa": "GPA:3.44/4.0"
+        }
+      ]
+    },
+    "skills": {
+      "title": "[Skills]",
+      "items": [
+        {
+          "category": "Programming",
+          "value": "Python, Java, C#, RAPID"
+        },
+        {
+          "category": "AI/Algorithm",
+          "value": "LangGraph, OpenCode, Dify"
+        },
+        {
+          "category": "UI/UX",
+          "value": "Figma, Adobe Suite"
+        },
+        {
+          "category": "2D/3D",
+          "value": "Rhino, Maya, AutoCAD"
+        },
+        {
+          "category": "Language",
+          "value": "English, Chinese (Mandarin)"
+        }
+      ]
+    },
+    "experience": {
+      "title": "[Professional Experience]",
+      "items": [
+        {
+          "period": "2024.10 - Present",
+          "company": "Pinlan Technology",
+          "url": "https://pinlandata.com/ljwm",
+          "location": "Shanghai",
+          "role": "Algorithm Engineer",
+          "subtitles": [
+            "CAD automation system development; Agent workflow design and development; Project management; Patent writing"
+          ]
+        },
+        {
+          "period": "2020.11 - 2022.06",
+          "company": "Fab-Union",
+          "url": "http://www.fab-union.com/en/",
+          "location": "Shanghai",
+          "role": "R&D Engineer",
+          "subtitles": [
+            "Robotic construction craft R&D (3D printing, parametric brick-laying, carbon fiber winding), workflow design, development, and performance testing; Patent writing (Patent No.: CN112746386B)"
+          ]
+        }
+      ]
+    },
+    "awards": {
+      "title": "[Awards]",
+      "items": [
+        {
+          "date": "2020.10",
+          "name": "Chinese Environmental Design Award",
+          "url": "http://www.xuenianjiang.com/apply/opus_lists?year=2020",
+          "right_note": "Golden Prize",
+          "subtitle": "6th Edition 2020 | Urban Design | Boundless Zhangyuan"
+        },
+        {
+          "date": "2015 - 2018",
+          "name": "Tongji University Scholarship of Excellence - Third Prize",
+          "inline_note": "top 23%"
+        },
+        {
+          "date": "2015.09",
+          "name": "Tongji University Entrance Scholarship",
+          "inline_note": "top 1%"
+        }
+      ]
+    },
+    "activities": {
+      "title": "[Activities]",
+      "items": [
+        {
+          "date": "2019.07",
+          "name": "Digital FUTURES 2019 Workshop",
+          "url": "https://digitalfutures.international/workshops-2011-2019/",
+          "location": "Shanghai"
+        },
+        {
+          "date": "2018.08",
+          "name": "Lucca Biennale (Cartasia)",
+          "url": "https://www.luccabiennalecartasia.com/",
+          "location": "Lucca",
+          "subtitle": "Sino-Italian Silk Road Cultural Exchange Project | Cardboard Construction - Can"
+        }
+      ]
+    },
+    "publications": {
+      "title": "[Publication]",
+      "items": [
+        {
+          "date": "2024.07",
+          "citation": "Hao, Xing (2024). Shap-Explorer: Introducing Manipulable Text-to-3D Generation Into 3D Art Creation. Carnegie Mellon University. Thesis. https://doi.org/10.1184/R1/25976368.v1",
+          "subtitle": "Master's Thesis | https://doi.org/10.1184/R1/25976368.v1"
+        },
+        {
+          "date": "2020.04",
+          "authors_prefix": "Wang, X., Chang, Q., Hao, X., et al. ",
+          "title": "Application of Forward BIM Design Techniques in Complex Façade and Structure Construction: A Case Study with the Theater and Show Center of Qingdao Oriental Movie Center",
+          "url": "https://kns.cnki.net/kcms2/article/abstract?v=nTS8fe6ew4p__kDRsxGzTjh0UNLL2yBxA677z8l2Keecl2-ezg7jGxhB3mckryyvEDHA-I045CXMRxDgWgjfn7OtB2OwSa4bYsfzHKXKZAiqKse6KlFD5_4oiSQd6bBgmehwsD7yss-Gwga7V0GKg10A-AsGEynTsvHtTP9w1euQlWnrWy0RfA==&uniplatform=NZKPT&languag",
+          "venue_suffix": "",
+          "subtitle": "Co-author | Huazhong Architecture, 2021, 39(9): 36-41 | 10.13942/j.cnki.hzjz.2021.09.008"
+        }
+      ]
+    },
+    "narrative_sections": [
+      {
+        "title": "[Work Experience Details]",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": "My work at [Pinlan Technology (Hangzhou)](https://pinlandata.com/ljwm) covers CAD automation system development, Agent workflow design and development, and project management. Representative projects include:"
+          },
+          {
+            "type": "bullets",
+            "marker": "· ",
+            "items": [
+              "Automated MEP Drawing Generation for a Major Hotel Chain: Led system architecture design and core algorithm implementation, bridging the data layer with automated CAD engineering interfaces;",
+              "Interactive AI Floor Plan Design Assistant for a Japanese Architectural Firm: Translated complex Japanese building codes and spatial topology logic into controllable constraints for AI Agents. Using LLMs as controllers combined with frontend interaction, built an end-to-end workflow from natural language input to intelligent spatial layout generation;",
+              "100k-Word Technical Documentation & Feasibility Report Generation System for an Environmental Engineering Group: Built multi-Agent collaborative workflows with LangGraph and Dify for long-form, domain-intensive industrial feasibility reports, overcoming state-transition complexity and high-precision long-text generation challenges."
+            ]
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "paragraph",
+            "content": "Both my senior undergraduate studies and my tenure at [Fab-Union Technology (Shanghai)](http://www.fab-union.com/en/) focused on __parametric design__ and __robotic intelligent construction__. During this period, I specialized in embodied fabrication and robotic arm control algorithm R&D—deepening expertise in robotic spatial motion control and fabrication process optimization, and proficiently programming in ABB RAPID. These works were compiled into my [Portfolio](https://docs.qq.com/pdf/DVUpRd29hYW5jbkdY), featuring a robotic metal 3D printing + carbon fiber winding bridge, 3D-printed plastic chair, fiber-wound tree, robotic brick-laying craft solutions developed at work, and other parametric design outcomes."
+          }
+        ]
+      },
+      {
+        "title": "[Thesis Research]",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": "When I began my master's studies in late 2022, the release of ChatGPT sparked widespread academic interest in LLM-powered tools. My research focuses on exploring new interaction paradigms for AI-assisted 3D creation tools. Supervised by Prof. [Daragh Byrne](http://daraghbyrne.me), my [Master's Thesis](https://docs.qq.com/pdf/DVVpVa1NIVG9hZUti) investigates the application of Text-to-3D (generative AI that generates 3D models from text prompts) in 3D art creation. The core of this research leverages frontend interface design, LLM parameter tuning, and specialized interaction mechanisms to move beyond \"blind-box generation,\" enabling users to achieve high-precision control over local 3D details and refined iterative editing. The thesis introduces [Shap-Explorer](https://www.bilibili.com/video/BV1RbHCebEfZ/) (built on OpenAI's Shap-E model), an interface that helps users quickly understand and use AI for fine-grained 3D model creation and modification."
+          }
+        ]
+      }
+    ]
+  }
+}
