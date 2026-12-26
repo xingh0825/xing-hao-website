@@ -5,10 +5,10 @@ Personal portfolio and blog of **Xing (Zane) Hao** (`https://www.xinghao.me`).
 ## Stack
 
 - **Framework**: Astro + TypeScript + MDX
-- **Deployment**: Vercel (`pnpm build` -> `dist/`)
+- **Deployment**: Cloudflare Workers Static Assets (`pnpm build` -> `dist/`, configured via `wrangler.jsonc`, `public/_redirects`, `public/_headers`)
 - **Media & Assets**:
   - Images in `src/assets/images/` are automatically optimized by Sharp into WebP/AVIF at build time.
-  - Lightweight resumes live in `public/files/`.
+  - Sanitized public resume data (`src/data/resume.json`) and PDFs (`public/files/Resume_EN.pdf`, `public/files/Resume_CN.pdf`, `public/files/resume-meta.json`) are synced automatically from a private Typst repository; `/resume/` is rendered natively as static bilingual HTML (marked `noindex`, online reading only).
   - Large PDFs (portfolio & thesis) are hosted via GitHub Releases (`assets-v1`) and referenced in `src/config/assets.ts`.
 
 ## Commands

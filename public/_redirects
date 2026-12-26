@@ -1,7 +1,7 @@
 /index_zh.html /?lang=zh 301
-/pages/project-shap-explorer.html /projects/shap-explorer 301
-/pages/project-bridge.html /projects/hybrid-crafts-bridge 301
-/pages/project-bridge_zh.html /projects/hybrid-crafts-bridge?lang=zh 301
-/pages/project-maze-game.html /projects/space-maze 301
-/pages/project-chair.html /projects/3d-printing-chair 301
-/pages/project-python-game.html /projects/doomsday-battle 301
+/pages/project-shap-explorer.html /projects/shap-explorer/ 301
+/pages/project-bridge.html /projects/hybrid-crafts-bridge/ 301
+/pages/project-bridge_zh.html /projects/hybrid-crafts-bridge/?lang=zh 301
+/pages/project-maze-game.html /projects/space-maze/ 301
+/pages/project-chair.html /projects/3d-printing-chair/ 301
+/pages/project-python-game.html /projects/doomsday-battle/ 301

@@ -4,7 +4,13 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://www.xinghao.me',
-  integrations: [mdx(), sitemap()],
+  trailingSlash: 'always',
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.endsWith('/resume/') && !page.endsWith('/resume'),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: 'github-dark-dimmed',

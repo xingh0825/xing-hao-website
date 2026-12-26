@@ -27,7 +27,7 @@ const projects = (await getCollection('projects')).sort(
           <h1 data-i18n="header_name">{AUTHOR.nameEn}</h1>
           <p data-i18n-html="header_tagline">
             The Creative World of <b>Xing (Zane) Hao</b>: <br />
-            <a href="#work">design</a> projects and <a href="/blog">writing</a>.
+            <a href="#work">design</a> projects and <a href="/blog/">writing</a>.
           </p>
         </div>
       </div>
@@ -36,7 +36,7 @@ const projects = (await getCollection('projects')).sort(
         <ul>
           <li><a href="#intro" data-i18n="nav_intro">About</a></li>
           <li><a href="#work" data-i18n="nav_work">Projects</a></li>
-          {FEATURES.blog && <li><a href="/blog" data-i18n="nav_blog">Blog</a></li>}
+          {FEATURES.blog && <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>}
           <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
@@ -57,6 +57,21 @@ const projects = (await getCollection('projects')).sort(
         <p data-i18n-html="intro_p2">
           My research interest focuses on the Generative Artificial Intelligence and machine learning applied in design domains. If you are interested in my design work, feel free to reach out and discuss potential collaborations, share insights, or simply explore the fascinating world of computational design together.
         </p>
+        <a class="intro-resume-card" href={DOCUMENTS.resumePage}>
+          <span class="intro-resume-icon" aria-hidden="true">
+            <span class="far fa-file-alt"></span>
+          </span>
+          <span class="intro-resume-copy">
+            <span class="intro-resume-title" data-i18n="intro_resume_title">Online Resume</span>
+            <span class="intro-resume-desc" data-i18n="intro_resume_desc">
+              Education, engineering experience, publications &amp; research
+            </span>
+          </span>
+          <span class="intro-resume-cta">
+            <span data-i18n="intro_resume_cta">View</span>
+            <span class="fas fa-arrow-right" aria-hidden="true"></span>
+          </span>
+        </a>
       </article>
 
       <!-- Projects -->
@@ -68,7 +83,7 @@ const projects = (await getCollection('projects')).sort(
         <div class="project-grid">
           {
             projects.map((project) => (
-              <a href={`/projects/${project.id}`}>
+              <a href={`/projects/${project.id}/`}>
                 <div class="project">
                   <Image src={project.data.cover} alt={project.data.coverAlt} loading="lazy" />
                   <h3>

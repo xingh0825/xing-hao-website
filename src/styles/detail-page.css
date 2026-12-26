@@ -104,25 +104,37 @@ img.featured,
   margin-top: 1rem;
 }
 
-.tag-pill {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.75rem;
+.tag-pill,
+button.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  line-height: 1.35;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 400;
   letter-spacing: 0.06rem;
+  text-transform: none;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .tag-pill:hover,
-.tag-pill.active {
-  background: rgba(255, 255, 255, 0.18);
+button.tag-pill:hover,
+.tag-pill.active,
+button.tag-pill.active {
+  background-color: rgba(255, 255, 255, 0.18);
   border-color: #ffffff;
-  color: #ffffff;
+  color: #ffffff !important;
+  box-shadow: none;
 }
 
 .detail-body h2 {
@@ -349,6 +361,31 @@ img.featured,
   text-transform: uppercase;
   opacity: 0.6;
   margin-bottom: 0.25rem;
+}
+
+/* 404 Page */
+.not-found-card {
+  text-align: center;
+}
+
+.not-found-desc {
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.not-found-actions a.tag-pill {
+  padding: 0.45rem 1.15rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
 }
 
 @media screen and (max-width: 736px) {
