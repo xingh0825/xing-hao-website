@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+function estimateReadMinutes(body: string | undefined): number {
+  if (!body) return 1;
+  const words = body.trim().split(/\s+/).length;
+  const chars = body.replace(/\s+/g, '').length;
+  return Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
+}
+
+const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }> = {
+  tech: { en: 'Tech', zh: '技术' },
+  essay: { en: 'Essays', zh: '思考' },
+  poetry: { en: 'Poetry', zh: '诗歌' },
+};
+---
+
+<DetailLayout
+  title="Writing — Xing (Zane) Hao"
+  description="A quiet study for engineering notes, reflections on technology and society, and poetry."
+  activeNav="writing"
+  pageTitleKey="writing_title"
+>
+  <div class="detail-container">
+    <div class="detail-surface">
+      <header class="detail-header">
+        <h1 data-i18n="writing_heading">Writing</h1>
+        <p style="color: var(--text-secondary); line-height: 1.65;" data-i18n="writing_subtitle">
+          A quiet study for engineering notes, reflections on technology and society, and poetry.
+        </p>
+      </header>
+
+      <search aria-label="Filter writing">
+        <div class="writing-controls">
+          <div class="channel-tabs" id="cat-filters" role="group" aria-label="Filter by channel">
+            <button type="button" class="tag-pill" data-cat="all" aria-pressed="true" data-i18n="writing_all">
+              All
+            </button>
+            <button type="button" class="tag-pill" data-cat="tech" aria-pressed="false" data-i18n="writing_cat_tech">
+              Tech
+            </button>
+            <button type="button" class="tag-pill" data-cat="essay" aria-pressed="false" data-i18n="writing_cat_essay">
+              Essays
+            </button>
+            <button type="button" class="tag-pill" data-cat="poetry" aria-pressed="false" data-i18n="writing_cat_poetry">
+              Poetry
+            </button>
+          </div>
+
+          <div class="lang-filter-group" id="lang-filters" role="group" aria-label="Filter by language">
+            <button type="button" class="tag-pill" data-post-lang="all" aria-pressed="true" data-i18n="writing_all">
+              All
+            </button>
+            <button type="button" class="tag-pill" data-post-lang="zh" aria-pressed="false">中文</button>
+            <button type="button" class="tag-pill" data-post-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </search>
+
+      <p id="writing-filter-status" class="visually-hidden" aria-live="polite"></p>
+
+      <div class="writing-list" id="writing-list">
+        {
+          posts.map((post) => {
+            const minutes = estimateReadMinutes(post.body);
+            const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+            const label = catLabels[post.data.category];
+            return (
+              <a
+                href={`/writing/${post.id}/`}
+                class="writing-item"
+                data-category={post.data.category}
+                data-lang={post.data.lang}
+              >
+                <div class="writing-item-header">
+                  <time class="writing-preview-date" datetime={post.data.pubDate.toISOString()}>
+                    {dateStr}
+                  </time>
+                  <span class="cat-badge" data-cat={post.data.category}>
+                    <span data-lang-only="en">{label.en}</span>
+                    <span data-lang-only="zh" style="display:none">{label.zh}</span>
+                  </span>
+                  <span class="case-period">{post.data.lang.toUpperCase()}</span>
+                  {post.data.category !== 'poetry' && (
+                    <span class="case-period">
+                      {minutes} <span data-i18n="writing_min_read">min read</span>
+                    </span>
+                  )}
+                </div>
+                <h2>{post.data.title}</h2>
+                {post.data.description && <p>{post.data.description}</p>}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <p id="writing-empty" class="writing-empty" hidden data-i18n="writing_empty_all">
+        No entries match the current filters yet.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    import { getTranslation } from '../../scripts/i18n';
+
+    const catButtons = document.querySelectorAll<HTMLButtonElement>('#cat-filters .tag-pill');
+    const langButtons = document.querySelectorAll<HTMLButtonElement>('#lang-filters .tag-pill');
+    const items = document.querySelectorAll<HTMLAnchorElement>('#writing-list .writing-item');
+    const emptyMsg = document.getElementById('writing-empty');
+    const statusEl = document.getElementById('writing-filter-status');
+
+    let activeCat = 'all';
+    let activeLang = 'all';
+
+    const params = new URLSearchParams(window.location.search);
+    const paramCat = params.get('cat');
+    if (paramCat === 'tech' || paramCat === 'essay' || paramCat === 'poetry') {
+      activeCat = paramCat;
+    }
+
+    function updateEmptyText() {
+      if (!emptyMsg) return;
+      const t = getTranslation();
+      const map: Record<string, { key: string; text: string }> = {
+        all: { key: 'writing_empty_all', text: t.writing_empty_all },
+        tech: { key: 'writing_empty_tech', text: t.writing_empty_tech },
+        essay: { key: 'writing_empty_essay', text: t.writing_empty_essay },
+        poetry: { key: 'writing_empty_poetry', text: t.writing_empty_poetry },
+      };
+      const entry = map[activeCat] ?? map.all;
+      emptyMsg.dataset.i18n = entry.key;
+      emptyMsg.textContent = entry.text;
+    }
+
+    function applyFilter(announce = false) {
+      let visible = 0;
+      items.forEach((item) => {
+        const cat = item.dataset.category || '';
+        const lang = item.dataset.lang || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchLang = activeLang === 'all' || lang === activeLang;
+        const show = matchCat && matchLang;
+        item.hidden = !show;
+        if (show) visible++;
+      });
+
+      catButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String((btn.dataset.cat || 'all') === activeCat));
+      });
+      langButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String((btn.dataset.postLang || 'all') === activeLang));
+      });
+
+      if (emptyMsg) {
+        updateEmptyText();
+        emptyMsg.hidden = visible !== 0;
+      }
+
+      if (announce && statusEl) {
+        statusEl.textContent = `${visible} entries shown`;
+      }
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        const url = new URL(window.location.href);
+        if (activeCat === 'all') {
+          url.searchParams.delete('cat');
+        } else {
+          url.searchParams.set('cat', activeCat);
+        }
+        history.replaceState(null, '', url.pathname + url.search);
+        applyFilter(true);
+      });
+    });
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLang = btn.dataset.postLang || 'all';
+        applyFilter(true);
+      });
+    });
+
+    window.addEventListener('langchange', () => updateEmptyText());
+    applyFilter(false);
+  </script>
+</DetailLayout>

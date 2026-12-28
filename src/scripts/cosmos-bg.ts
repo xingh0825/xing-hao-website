@@ -349,8 +349,8 @@ export function initCosmosBackground(): void {
   function renderFrame(dt: number): void {
     if (!ctx) return;
 
-    const modalVisible = document.body.classList.contains('is-article-visible');
-    const targetSpeed = modalVisible ? 0.32 : 1.0;
+    const scrolledDeep = window.scrollY > 240;
+    const targetSpeed = scrolledDeep ? 0.35 : 1.0;
     currentSpeedScale += (targetSpeed - currentSpeedScale) * Math.min(1, dt * 3.5);
 
     const motionDt = reducedMotion ? 0 : dt * currentSpeedScale;

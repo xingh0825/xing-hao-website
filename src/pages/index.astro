@@ -2,149 +2,243 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR, FEATURES, SOCIAL_LINKS } from '../config/site';
-import { DOCUMENTS } from '../config/assets';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import profileImg from '../assets/images/figures/XH_profile04.jpg';
-import gradImg from '../assets/images/figures/XH_CMU_Grad.jpg';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const researchProjects = (
+  await getCollection('projects', ({ data }) => data.listed && data.tier === 'research')
+).sort((a, b) => a.data.order - b.data.order);
+const primaryResearch = researchProjects[0];
+
+const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }> = {
+  tech: { en: 'Tech', zh: '技术' },
+  essay: { en: 'Essays', zh: '思考' },
+  poetry: { en: 'Poetry', zh: '诗歌' },
+};
 ---
 
-<BaseLayout bodyClass="is-preload" pageTitleKey="title">
-  <div id="wrapper">
-    <!-- Header -->
-    <header id="header">
-      <div class="logo">
-        <span class="image main">
-          <Image class="logo-image" src={profileImg} alt="Xing Hao profile" loading="eager" />
-        </span>
-      </div>
+<BaseLayout bodyClass="home-page" pageTitleKey="title">
+  <div id="bg" aria-hidden="true">
+    <canvas id="cosmos-canvas"></canvas>
+    <div class="home-scrim"></div>
+  </div>
 
-      <div class="content">
-        <div class="inner">
-          <h1 data-i18n="header_name">{AUTHOR.nameEn}</h1>
-          <p data-i18n-html="header_tagline">
-            The Creative World of <b>Xing (Zane) Hao</b>: <br />
-            <a href="#work">design</a> projects and <a href="/blog/">writing</a>.
-          </p>
+  <SiteHeader activeNav="home" />
+
+  <main id="main-content" tabindex="-1">
+    <div class="site-container">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero_eyebrow">Shanghai · Bilingual (EN / ZH)</p>
+            <h1 id="hero-name" class="hero-name" data-i18n="hero_name">Xing (Zane) Hao</h1>
+            <p class="hero-role" data-i18n="hero_role">
+              AI Solutions Architect &amp; Systems Engineer
+            </p>
+            <p class="hero-bio" data-i18n="hero_bio">
+              Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.
+            </p>
+            <p class="trajectory-strip" data-i18n="hero_trajectory">
+              Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems
+            </p>
+            <div class="hero-actions">
+              <a href="/work/" class="btn btn-primary" data-i18n="hero_cta_work">Selected Work</a>
+              <a href="/writing/" class="btn btn-secondary" data-i18n="hero_cta_writing">Writing</a>
+              <a href="/about/" class="btn btn-ghost" data-i18n="hero_cta_about">About &amp; Resume</a>
+            </div>
+          </div>
+
+          <div class="hero-avatar-wrap">
+            <Image
+              src={profileImg}
+              alt="Xing (Zane) Hao portrait"
+              class="hero-avatar"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#intro" data-i18n="nav_intro">About</a></li>
-          <li><a href="#work" data-i18n="nav_work">Projects</a></li>
-          {FEATURES.blog && <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>}
-          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+      <!-- Core Focus -->
+      <section class="home-section" aria-labelledby="focus-heading">
+        <div class="section-header">
+          <h2 id="focus-heading" class="section-heading" data-i18n="focus_heading">Core Focus</h2>
+        </div>
 
-    <!-- Main Modals -->
-    <div id="main">
-      <!-- About / Intro -->
-      <article id="intro">
-        <h2 class="major" data-i18n="intro_heading">XING (ZANE) HAO</h2>
-        <h3 data-i18n="intro_subheading">Computational Designer / Developer</h3>
-        <span class="image main">
-          <Image src={gradImg} alt="Xing Hao at CMU graduation" loading="lazy" />
-        </span>
-        <p data-i18n-html="intro_p1">
-          Welcome! I'm Zane, a passionate creator at the intersection of technology and design. I earned my master's degree from CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> '24). For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.
-        </p>
-        <p data-i18n-html="intro_p2">
-          My research interest focuses on the Generative Artificial Intelligence and machine learning applied in design domains. If you are interested in my design work, feel free to reach out and discuss potential collaborations, share insights, or simply explore the fascinating world of computational design together.
-        </p>
-        <a class="intro-resume-card" href={DOCUMENTS.resumePage}>
-          <span class="intro-resume-icon" aria-hidden="true">
-            <span class="far fa-file-alt"></span>
-          </span>
-          <span class="intro-resume-copy">
-            <span class="intro-resume-title" data-i18n="intro_resume_title">Online Resume</span>
-            <span class="intro-resume-desc" data-i18n="intro_resume_desc">
-              Education, engineering experience, publications &amp; research
-            </span>
-          </span>
-          <span class="intro-resume-cta">
-            <span data-i18n="intro_resume_cta">View</span>
+        <div class="focus-grid">
+          <div class="focus-card">
+            <span class="focus-index">01</span>
+            <h3 data-i18n="focus_1_title">Problem Framing &amp; End-to-End Delivery</h3>
+            <p data-i18n="focus_1_desc">
+              Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.
+            </p>
+          </div>
+          <div class="focus-card">
+            <span class="focus-index">02</span>
+            <h3 data-i18n="focus_2_title">Constraint-Grounded AI &amp; Multi-Agent Systems</h3>
+            <p data-i18n="focus_2_desc">
+              Pairing probabilistic LLM orchestration with deterministic engineering interfaces, building codes, spatial topology, and stateful validation gates.
+            </p>
+          </div>
+          <div class="focus-card">
+            <span class="focus-index">03</span>
+            <h3 data-i18n="focus_3_title">Controllable Human-AI Interaction</h3>
+            <p data-i18n="focus_3_desc">
+              Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work -->
+      <section class="home-section" aria-labelledby="selected-work-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="selected-work-heading" class="section-heading" data-i18n="selected_work_heading">
+              Selected Work
+            </h2>
+            <p class="section-sub" data-i18n="selected_work_sub">
+              Anonymized industrial AI architectures and controllable design research.
+            </p>
+          </div>
+          <a href="/work/" class="section-link">
+            <span data-i18n="selected_work_all">Explore all work &amp; foundations</span>
             <span class="fas fa-arrow-right" aria-hidden="true"></span>
-          </span>
-        </a>
-      </article>
+          </a>
+        </div>
 
-      <!-- Projects -->
-      <article id="work">
-        <h2 class="major" data-i18n="work_heading">Design Projects</h2>
-        <h3 data-i18n="work_sub">selected design projects ('17 - '24)</h3>
-        <h3></h3>
-
-        <div class="project-grid">
+        <div class="cases-grid">
           {
-            projects.map((project) => (
-              <a href={`/projects/${project.id}/`}>
-                <div class="project">
-                  <Image src={project.data.cover} alt={project.data.coverAlt} loading="lazy" />
-                  <h3>
-                    <span data-lang-only="en">{project.data.title}</span>
-                    <span data-lang-only="zh" style="display:none">{project.data.titleZh}</span>
+            cases.map((item) => (
+              <a href={`/work/${item.id}/`} class="case-card">
+                <div>
+                  <div class="case-card-top">
+                    <span class="case-period">
+                      <span data-lang-only="en">{item.data.period}</span>
+                      <span data-lang-only="zh" style="display:none">{item.data.periodZh}</span>
+                    </span>
+                    <span class="badge-anonymized" data-i18n="work_case_badge">
+                      Industry Case · Anonymized
+                    </span>
+                  </div>
+                  <h3 style="margin-block-start: 0.85rem;">
+                    <span data-lang-only="en">{item.data.title}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.titleZh}</span>
                   </h3>
-                  <h4>
-                    <span data-lang-only="en">{project.data.tag}</span>
-                    <span data-lang-only="zh" style="display:none">{project.data.tagZh}</span>
-                  </h4>
+                  <p style="margin-block-start: 0.5rem;">
+                    <span data-lang-only="en">{item.data.summary}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.summaryZh}</span>
+                  </p>
                 </div>
+
+                <ul class="stack-tags">
+                  {item.data.stack.map((tech) => (
+                    <li class="stack-tag">{tech}</li>
+                  ))}
+                </ul>
               </a>
             ))
           }
-        </div>
-      </article>
 
-      <!-- Contact -->
-      <article id="contact">
-        <h2 class="major" data-i18n="contact_heading">Contact</h2>
-        <ul>
-          <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
-          <li>
-            <a href={DOCUMENTS.portfolioPdf} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio_download">
-              Portfolio PDF (Digital Fabrication)
-            </a>
-          </li>
-        </ul>
-
-        <div id="icon-container">
           {
-            SOCIAL_LINKS.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={link.iconClass}
-                data-lang-only={link.langOnly}
-                style={link.langOnly === 'zh' ? 'display:none' : undefined}
-              >
-                <span class="label">{link.label}</span>
+            primaryResearch && (
+              <a href={`/projects/${primaryResearch.id}/`} class="case-card">
+                <div>
+                  <div class="case-card-top">
+                    <span class="case-period">{primaryResearch.data.year}</span>
+                    <span class="cat-badge" data-cat="tech">
+                      <span data-lang-only="en">CMU Thesis</span>
+                      <span data-lang-only="zh" style="display:none">CMU 硕士论文</span>
+                    </span>
+                  </div>
+                  <h3 style="margin-block-start: 0.85rem;">
+                    <span data-lang-only="en">{primaryResearch.data.title}</span>
+                    <span data-lang-only="zh" style="display:none">{primaryResearch.data.titleZh}</span>
+                  </h3>
+                  <p style="margin-block-start: 0.5rem;">
+                    <span data-lang-only="en">{primaryResearch.data.summary}</span>
+                    <span data-lang-only="zh" style="display:none">{primaryResearch.data.summaryZh}</span>
+                  </p>
+                </div>
+
+                <Image
+                  src={primaryResearch.data.cover}
+                  alt={primaryResearch.data.coverAlt}
+                  class="case-card-visual"
+                  loading="lazy"
+                />
               </a>
-            ))
+            )
           }
         </div>
-      </article>
+      </section>
+
+      <!-- Recent Writing -->
+      <section class="home-section" aria-labelledby="recent-writing-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="recent-writing-heading" class="section-heading" data-i18n="recent_writing_heading">
+              Recent Writing
+            </h2>
+            <p class="section-sub" data-i18n="recent_writing_sub">
+              Technical notes, reflections on technology and society, and occasional poetry.
+            </p>
+          </div>
+          <a href="/writing/" class="section-link">
+            <span data-i18n="recent_writing_all">Browse all writing</span>
+            <span class="fas fa-arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="writing-preview-list">
+          {
+            recentPosts.map((post) => {
+              const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+              const label = catLabels[post.data.category];
+              return (
+                <a href={`/writing/${post.id}/`} class="writing-preview-row">
+                  <time class="writing-preview-date" datetime={post.data.pubDate.toISOString()}>
+                    {dateStr}
+                  </time>
+                  <span class="cat-badge" data-cat={post.data.category}>
+                    <span data-lang-only="en">{label.en}</span>
+                    <span data-lang-only="zh" style="display:none">{label.zh}</span>
+                  </span>
+                  <span class="writing-preview-title">{post.data.title}</span>
+                </a>
+              );
+            })
+          }
+        </div>
+
+        <div class="writing-channels-bar">
+          <a href="/writing/?cat=tech" class="tag-pill" data-i18n="writing_cat_tech">Tech</a>
+          <a href="/writing/?cat=essay" class="tag-pill" data-i18n="writing_cat_essay">Essays</a>
+          <a href="/writing/?cat=poetry" class="tag-pill" data-i18n="writing_cat_poetry">Poetry</a>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <!-- Footer -->
-    <footer id="footer">
-      <p class="copyright" data-i18n="footer_motto">Per aspera ad astra.</p>
-    </footer>
-  </div>
-
-  <!-- Cosmos Background -->
-  <div id="bg">
-    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
-  </div>
+  <SiteFooter />
 
   <script>
-    import '../scripts/dimension-modal';
     import '../scripts/cosmos-bg';
+
+    // Progressive-enhancement redirects for legacy #hash modal links
+    const hash = window.location.hash.toLowerCase();
+    if (hash === '#work') {
+      window.location.replace('/work/');
+    } else if (hash === '#intro' || hash === '#contact') {
+      window.location.replace('/about/');
+    }
   </script>
 </BaseLayout>

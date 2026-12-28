@@ -1,0 +1,143 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, category, pubDate, updatedDate, tags, lang, location, cover } = post.data;
+const ogCover = cover ? await getImage({ src: cover, width: 1200, format: 'jpeg' }) : undefined;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const isTech = category === 'tech';
+const isPoetry = category === 'poetry';
+
+const words = (post.body || '').trim().split(/\s+/).length;
+const chars = (post.body || '').replace(/\s+/g, '').length;
+const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
+
+const dateStr = pubDate.toISOString().slice(0, 10);
+const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }> = {
+  tech: { en: 'Tech', zh: '技术' },
+  essay: { en: 'Essays', zh: '思考' },
+  poetry: { en: 'Poetry', zh: '诗歌' },
+};
+const catLabel = catLabels[category];
+
+const surfaceClass = isPoetry ? 'detail-surface surface-poetry' : 'detail-surface';
+const bodyClass = isPoetry
+  ? 'detail-body prose-poetry'
+  : category === 'essay'
+    ? 'detail-body prose-essay'
+    : 'detail-body prose-tech';
+---
+
+<DetailLayout
+  title={`${title} — Writing`}
+  description={description || title}
+  activeNav="writing"
+  backHref="/writing/"
+  backLabelKey="writing_back"
+  backFallback="Back to Writing"
+  ogType="article"
+  ogImage={ogCover?.src}
+>
+  <div class="detail-container" style="margin-block-start: 0.5rem;">
+    <article class={surfaceClass} lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+      {cover && <Image src={cover} alt={title} class="featured-image" loading="eager" />}
+
+      <header class="detail-header">
+        <h1>{title}</h1>
+        <div class="detail-meta">
+          <span class="cat-badge" data-cat={category}>
+            <span data-lang-only="en">{catLabel.en}</span>
+            <span data-lang-only="zh" style="display:none">{catLabel.zh}</span>
+          </span>
+          {!isPoetry && (
+            <>
+              <time datetime={pubDate.toISOString()}>{dateStr}</time>
+              {updatedDate && (
+                <span>Updated: {updatedDate.toISOString().slice(0, 10)}</span>
+              )}
+              <span>{lang.toUpperCase()}</span>
+              <span>
+                {minutes} <span data-i18n="writing_min_read">min read</span>
+              </span>
+            </>
+          )}
+        </div>
+        {
+          !isPoetry && tags.length > 0 && (
+            <div class="detail-tags">
+              {tags.map((t) => (
+                <span class="tag-pill">#{t}</span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      {
+        isTech && tocHeadings.length >= 2 && (
+          <details class="toc-box" open>
+            <summary data-i18n="writing_toc">Contents</summary>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
+
+      <div class={bodyClass}>
+        <Content />
+      </div>
+
+      {
+        isPoetry && (
+          <footer class="poetry-colophon">
+            <time datetime={pubDate.toISOString()}>{dateStr}</time>
+            {location && <span>{location}</span>}
+          </footer>
+        )
+      }
+
+      {
+        (prevPost || nextPost) && (
+          <nav class="post-nav" aria-label="Writing navigation">
+            {prevPost && (
+              <a href={`/writing/${prevPost.id}/`}>
+                <span class="post-nav-label" data-i18n="writing_prev">Previous</span>
+                <span class="post-nav-title">{prevPost.data.title}</span>
+              </a>
+            )}
+            {nextPost && (
+              <a href={`/writing/${nextPost.id}/`}>
+                <span class="post-nav-label" data-i18n="writing_next">Next</span>
+                <span class="post-nav-title">{nextPost.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+  </div>
+</DetailLayout>

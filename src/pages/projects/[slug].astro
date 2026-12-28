@@ -13,23 +13,33 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, titleZh, tag, tagZh, collaborators, collaboratorsZh, cover, coverAlt } = project.data;
+const { title, titleZh, tag, tagZh, collaborators, collaboratorsZh, cover, coverAlt, listed } = project.data;
 const ogCover = await getImage({ src: cover, width: 1200, format: 'jpeg' });
 ---
 
 <DetailLayout
-  title={`Project: ${title}`}
+  title={`Project: ${title} — Xing (Zane) Hao`}
   description={`${title} — ${tag}`}
-  backHref="/#work"
-  backLabelKey="project_back"
-  backFallback="Back to Projects"
+  activeNav="work"
+  backHref="/work/"
+  backLabelKey="work_back"
+  backFallback="Back to Work"
   ogType="article"
   ogImage={ogCover.src}
+  noindex={!listed}
 >
-  <Image src={cover} alt={coverAlt} class="featured-image" loading="eager" />
+  <div class="detail-container" style="margin-block-start: 0.5rem;">
+    <article class="detail-surface">
+      <Image src={cover} alt={coverAlt} class="featured-image" loading="eager" />
 
-  <div class="detail-container">
-    <article>
+      {
+        !listed && (
+          <p class="notice-box notice-muted" data-i18n="project_archived_note">
+            Archived coursework retained at its original link for continuity. It is no longer featured in the main work index.
+          </p>
+        )
+      }
+
       <header class="detail-header">
         <h1>
           <span data-lang-only="en">{title}</span>

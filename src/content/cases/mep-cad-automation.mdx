@@ -1,0 +1,72 @@
+---
+title: "Automated MEP Engineering Drawing Pipeline"
+titleZh: "大型连锁商业空间 MEP 图纸自动化生成系统"
+summary: "System architecture and core algorithms connecting structured space data to deterministic CAD automation interfaces for standardized MEP drawing sets."
+summaryZh: "负责系统架构设计与核心算法编写，打通结构化空间数据层与确定性 CAD 自动化工程接口，服务多门店标准化水暖电图纸生成。"
+period: "2024 – 2025"
+periodZh: "2024 – 2025"
+domain: "CAD Automation · Hospitality MEP"
+domainZh: "CAD 自动化 · 商业空间水暖电"
+role: "Architecture & Core Algorithms"
+roleZh: "系统架构设计与核心算法"
+stack: ["Python", "CAD API", "Rule Engine", "Spatial Topology"]
+diagramKey: "mep-pipeline"
+order: 1
+anonymized: true
+---
+
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+
+<ArchitectureDiagram diagramKey="mep-pipeline" />
+
+<div data-lang-only="en">
+  <h2>Problem Class</h2>
+  <p>
+    Multi-site hospitality rollouts require producing consistent Mechanical, Electrical, and Plumbing (MEP) construction drawings across hundreds of spaces that share brand standards yet differ in exact floor geometry. Manual drafting repeats predictable engineering logic while leaving room for costly cross-sheet discrepancies.
+  </p>
+
+  <h2>Core Engineering Challenges</h2>
+  <ul>
+    <li><strong>Bridging messy input geometry and strict standards</strong>: Real-world architectural layouts rarely conform to idealized templates; room boundaries, shafts, and structural constraints carry edge cases that break brittle rule scripts.</li>
+    <li><strong>Zero tolerance for hallucination</strong>: Engineering deliverables demand deterministic placement, standard layer naming, and compliant annotations—making unconstrained generative outputs unsuitable for direct drawing production.</li>
+    <li><strong>Maintainability across evolving specs</strong>: When brand or regional engineering standards change, updating hard-coded CAD macros across multiple disciplines quickly becomes unmanageable.</li>
+  </ul>
+
+  <h2>Architecture &amp; Key Decisions</h2>
+  <ul>
+    <li><strong>Data-to-rule decoupling</strong>: Separated raw floor geometry and room metadata into an intermediate spatial abstraction layer before applying discipline-specific MEP logic, keeping routing and fixture algorithms cleanly testable.</li>
+    <li><strong>Deterministic CAD bridge</strong>: Encapsulated layer semantics, block definitions, and drawing primitives behind a stable automation interface so core engineering algorithms remain independent of low-level CAD command quirks.</li>
+    <li><strong>Built-in validation loop</strong>: Surfaced conflict and boundary-case flags before finalizing sheets, shifting engineer effort from repetitive drafting toward reviewing genuine spatial exceptions.</li>
+  </ul>
+
+  <h2>Delivery &amp; Takeaways</h2>
+  <p>
+    Working through production delivery reinforced a foundational principle I carry into AI systems: automate every deterministic invariant in code first, formalize domain rules cleanly, and reserve probabilistic models strictly for ambiguity resolution and intent translation.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <h2>问题类型</h2>
+  <p>
+    大型连锁酒店等商业空间在标准化扩张中，需要针对大量平面几何各异、但工艺与品牌规范高度统一的项目，持续产出水暖电（MEP）施工图。人工绘图重复度极高，且在多专业协同过程中容易引入跨图纸不一致的风险。
+  </p>
+
+  <h2>核心工程难点</h2>
+  <ul>
+    <li><strong>非理想输入几何与强规范之间的鸿沟</strong>：真实建筑底图往往包含异形边界、管井遮挡与各类局部例外，简单的硬编码脚本极易在边界场景下失效。</li>
+    <li><strong>零容错的工程交付要求</strong>：施工图纸要求精确的定位、统一的图层命名与规范标注，无法容忍纯概率式生成带来的不确定性。</li>
+    <li><strong>规范演进带来的维护成本</strong>：当企业或地区工程标准调整时，耦合在底层 CAD 宏里的零散逻辑难以扩展和复用。</li>
+  </ul>
+
+  <h2>架构设计与关键权衡</h2>
+  <ul>
+    <li><strong>数据层与规则层解耦</strong>：在进入水暖电专业排布逻辑之前，先将建筑几何与功能标签抽象为统一的空间中间表示，使管线路由与末端点位算法可以独立演进和测试。</li>
+    <li><strong>确定性 CAD 工程接口封装</strong>：将图层语义、图块映射与出图原语收口到稳定的自动化接口层，让核心算法不再直接耦合于底层 CAD 操作细节。</li>
+    <li><strong>前置冲突与边界回溯</strong>：在出图前自动暴露无法通过常规规则消解的冲突点位，让专业工程师的精力从机械重复绘图中释放出来，聚焦于真正需要人工判断的例外场景。</li>
+  </ul>
+
+  <h2>交付复盘与可迁移经验</h2>
+  <p>
+    这一生产级交付经历确立了我后来构建 AI 系统的基本原则：先把所有可确定的工程不变量固化在代码与接口层，把专业规范形式化；把概率性推理严格限定在语义理解与模糊意图处理的边界之内。
+  </p>
+</div>
