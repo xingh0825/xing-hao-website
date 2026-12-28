@@ -201,6 +201,10 @@ main:focus {
   margin-inline: auto;
 }
 
+body.home-page {
+  --container-max: 880px;
+}
+
 main#main-content {
   flex: 1 0 auto;
   position: relative;
@@ -212,8 +216,13 @@ main#main-content {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.82);
-  border-block-end: 1px solid var(--border-subtle);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.68) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  border-block-end: 0;
 }
 
 .site-header-inner {
@@ -315,9 +324,9 @@ main#main-content {
 .site-footer {
   position: relative;
   z-index: 2;
-  border-block-start: 1px solid var(--border-subtle);
+  border-block-start: 0;
   background: transparent;
-  margin-block-start: 4rem;
+  margin-block-start: clamp(3.5rem, 7vw, 5.25rem);
 }
 
 .site-footer-inner {
@@ -440,7 +449,7 @@ html:lang(zh-CN) .site-footer-motto {
   gap: 0.4rem;
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-secondary);
   min-block-size: 2.25rem;
 }
 
@@ -459,7 +468,7 @@ html:lang(zh-CN) .site-footer-motto {
 
 /* Homepage Hero */
 .hero {
-  padding-block: clamp(3.25rem, 8vw, 5.5rem) clamp(2.5rem, 5vw, 3.75rem);
+  padding-block: clamp(3.5rem, 8.5vw, 6rem) clamp(2.75rem, 6vw, 4.5rem);
 }
 
 .hero-layout {
@@ -505,8 +514,8 @@ html:lang(zh-CN) .hero-name {
 
 .trajectory-strip {
   margin-block-start: 1.4rem;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: 0.25rem;
+  border-block-start: 0;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.6;
@@ -545,8 +554,8 @@ html:lang(zh-CN) .hero-name {
 
 /* Home Sections */
 .home-section {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  border-block-start: 1px solid var(--border-subtle);
+  padding-block: clamp(2.75rem, 6vw, 4.25rem);
+  border-block-start: 0;
 }
 
 .section-header {
@@ -556,6 +565,10 @@ html:lang(zh-CN) .hero-name {
   justify-content: space-between;
   gap: 0.65rem 1.5rem;
   margin-block-end: 1.75rem;
+}
+
+body.home-page .section-header {
+  margin-block-end: 1.15rem;
 }
 
 .section-heading {
@@ -1149,29 +1162,55 @@ html:lang(zh-CN) .page-title {
 
 .hero-reveal .trajectory-strip {
   margin-block-start: 0;
-  padding-block-start: 0.75rem;
+  padding-block-start: 0.15rem;
 }
 
 /* Unified Minimal Monochrome List (Selected Work & Recent Writing) */
 .minimal-list {
   display: flex;
   flex-direction: column;
-  border-block-start: 1px solid var(--border-subtle);
+  gap: 0.25rem;
+  border-block-start: 0;
 }
 
 .minimal-row {
+  position: relative;
   display: block;
-  padding-block: 1.15rem;
-  padding-inline: 0.25rem;
-  border-block-end: 1px solid var(--border-subtle);
+  padding-block: 0.9rem;
+  padding-inline: 0;
+  border-block-end: 0;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-  transition: background-color 0.18s ease, padding-inline 0.18s ease;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.minimal-row::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.85rem;
+  inset-block: 0.85rem;
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--text-primary);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transition: opacity 0.2s ease, transform 0.22s ease;
 }
 
 .minimal-row:hover,
 .minimal-row:focus-visible {
-  background: rgba(255, 255, 255, 0.03);
-  padding-inline: 0.65rem;
+  background: transparent;
+  padding-inline: 0;
+}
+
+.minimal-row:hover::before,
+.minimal-row:focus-visible::before {
+  opacity: 0.85;
+  transform: scaleY(1);
+}
+
+.minimal-row:hover .minimal-row-date,
+.minimal-row:focus-visible .minimal-row-date {
+  color: var(--text-secondary);
 }
 
 .minimal-row-head {
@@ -1205,6 +1244,10 @@ html:lang(zh-CN) .page-title {
 }
 
 @media (max-width: 640px) {
+  .minimal-row::before {
+    inset-inline-start: -0.55rem;
+  }
+
   .minimal-row-head {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem 0.75rem;
@@ -1223,7 +1266,7 @@ html:lang(zh-CN) .page-title {
 
 /* Unified Monochrome Channel Buttons Bar (Selected Work & Recent Writing) */
 .channel-buttons-bar {
-  margin-block-start: 1.35rem;
+  margin-block-start: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
@@ -1239,7 +1282,7 @@ html:lang(zh-CN) .page-title {
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.82);
   background: transparent;
