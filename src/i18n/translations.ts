@@ -46,6 +46,9 @@ export interface TranslationDict {
   work_research_heading: string;
   work_foundations_heading: string;
   work_foundations_sub: string;
+  work_cat_systems: string;
+  work_cat_research: string;
+  work_cat_foundations: string;
   work_portfolio_link: string;
   work_back: string;
   case_period: string;
@@ -107,7 +110,7 @@ export interface TranslationDict {
 
 export const translations: Record<Lang, TranslationDict> = {
   en: {
-    title: 'Xing (Zane) Hao — AI Solutions Architect & Systems Engineer',
+    title: 'Xing (Zane) Hao — AI Solutions Architect & Product Engineer',
     skip_to_content: 'Skip to main content',
     lang_toggle_label: '中文',
     lang_toggle_aria: 'Switch language to Chinese',
@@ -120,7 +123,7 @@ export const translations: Record<Lang, TranslationDict> = {
 
     hero_eyebrow: 'Shanghai · Bilingual (EN / ZH)',
     hero_name: 'Xing (Zane) Hao',
-    hero_role: 'AI Solutions Architect & Systems Engineer',
+    hero_role: 'AI Solutions Architect & Product Engineer',
     hero_bio:
       'Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.',
     hero_trajectory:
@@ -159,6 +162,9 @@ export const translations: Record<Lang, TranslationDict> = {
     work_research_heading: 'Research Anchor',
     work_foundations_heading: 'Earlier Foundations',
     work_foundations_sub: 'Computational design & robotic fabrication (2018 – 2022).',
+    work_cat_systems: 'AI Systems',
+    work_cat_research: 'Research',
+    work_cat_foundations: 'Foundations',
     work_portfolio_link: 'Digital Fabrication Portfolio (PDF)',
     work_back: 'Back to Work',
     case_period: 'Period',
@@ -194,7 +200,7 @@ export const translations: Record<Lang, TranslationDict> = {
 
     about_title: 'About — Xing (Zane) Hao',
     about_heading: 'About',
-    about_subtitle: 'AI Solutions Architect · Systems Engineer · Writer',
+    about_subtitle: 'AI Solutions Architect · Product Engineer · Writer',
     about_now_heading: 'Now',
     about_now_p1:
       'I currently work as an Algorithm Engineer at Pinlan Technology in Shanghai, focusing on CAD automation architecture, multi-agent workflow design, project delivery, and patent writing across AEC, commercial interiors, and industrial engineering.',
@@ -224,7 +230,7 @@ export const translations: Record<Lang, TranslationDict> = {
     footer_motto: 'Per aspera ad astra.',
   },
   zh: {
-    title: '郝行 — AI 解决方案架构师 · 系统工程师',
+    title: '郝行 — AI 解决方案架构师 · 产品工程师',
     skip_to_content: '跳至正文',
     lang_toggle_label: 'EN',
     lang_toggle_aria: 'Switch language to English',
@@ -237,7 +243,7 @@ export const translations: Record<Lang, TranslationDict> = {
 
     hero_eyebrow: '上海 · 中英双语',
     hero_name: '郝行',
-    hero_role: 'AI 解决方案架构师 · 系统工程师',
+    hero_role: 'AI 解决方案架构师 · 产品工程师',
     hero_bio:
       '将高复杂度、强约束的专业领域问题，转化为可靠、人机可控的 AI 系统与工程自动化工作流。',
     hero_trajectory:
@@ -276,6 +282,9 @@ export const translations: Record<Lang, TranslationDict> = {
     work_research_heading: '研究锚点',
     work_foundations_heading: '早期基石',
     work_foundations_sub: '计算设计与机械臂智能建造（2018 – 2022）。',
+    work_cat_systems: '工业 AI 架构',
+    work_cat_research: '研究锚点',
+    work_cat_foundations: '早期基石',
     work_portfolio_link: '数字建造作品集（PDF）',
     work_back: '返回实践列表',
     case_period: '周期',
@@ -310,7 +319,7 @@ export const translations: Record<Lang, TranslationDict> = {
 
     about_title: '关于 — 郝行',
     about_heading: '关于',
-    about_subtitle: 'AI 解决方案架构师 · 系统工程师 · 写作者',
+    about_subtitle: 'AI 解决方案架构师 · 产品工程师 · 写作者',
     about_now_heading: '当下',
     about_now_p1:
       '目前在上海的品览科技担任算法工程师，核心工作涵盖 CAD 自动化系统架构、多 Agent 工作流设计与开发、跨行业项目管理以及专利撰写，服务于建筑设计、连锁商业空间与工业工程等领域。',

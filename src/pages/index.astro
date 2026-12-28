@@ -15,12 +15,6 @@ const primaryResearch = researchProjects[0];
 const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-
-const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }> = {
-  tech: { en: 'Tech', zh: '技术' },
-  essay: { en: 'Essays', zh: '思考' },
-  poetry: { en: 'Poetry', zh: '诗歌' },
-};
 ---
 
 <BaseLayout bodyClass="home-page" pageTitleKey="title">
@@ -32,17 +26,42 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
       <section class="hero" aria-labelledby="hero-name">
         <div class="hero-layout">
           <div class="hero-copy">
-            <p class="eyebrow" data-i18n="hero_eyebrow">Shanghai · Bilingual (EN / ZH)</p>
             <h1 id="hero-name" class="hero-name" data-i18n="hero_name">Xing (Zane) Hao</h1>
-            <p class="hero-role" data-i18n="hero_role">
-              AI Solutions Architect &amp; Systems Engineer
-            </p>
-            <p class="hero-bio" data-i18n="hero_bio">
-              Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.
-            </p>
-            <p class="trajectory-strip" data-i18n="hero_trajectory">
-              Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems
-            </p>
+
+            <div class="reveal-item hero-reveal">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span class="hero-role" data-i18n="hero_role">
+                  AI Solutions Architect &amp; Product Engineer
+                </span>
+                <svg
+                  class="reveal-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div class="reveal-panel">
+                <div class="reveal-panel-inner">
+                  <p class="eyebrow" data-i18n="hero_eyebrow">Shanghai · Bilingual (EN / ZH)</p>
+                  <p class="hero-bio" data-i18n="hero_bio">
+                    Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.
+                  </p>
+                  <p class="trajectory-strip" data-i18n="hero_trajectory">
+                    Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div class="hero-actions">
               <a href="/work/" class="btn btn-primary" data-i18n="hero_cta_work">Selected Work</a>
               <a href="/writing/" class="btn btn-secondary" data-i18n="hero_cta_writing">Writing</a>
@@ -69,26 +88,79 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
         </div>
 
         <div class="focus-grid">
-          <div class="focus-card">
+          <div class="focus-card reveal-item">
             <span class="focus-index">01</span>
-            <h3 data-i18n="focus_1_title">Problem Framing &amp; End-to-End Delivery</h3>
-            <p data-i18n="focus_1_desc">
-              Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.
-            </p>
+            <h3>
+              <button type="button" class="reveal-trigger" aria-expanded="false">
+                <span data-i18n="focus_1_title">Problem Framing &amp; End-to-End Delivery</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </h3>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p data-i18n="focus_1_desc">
+                  Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="focus-card">
+
+          <div class="focus-card reveal-item">
             <span class="focus-index">02</span>
-            <h3 data-i18n="focus_2_title">Constraint-Grounded AI &amp; Multi-Agent Systems</h3>
-            <p data-i18n="focus_2_desc">
-              Pairing probabilistic LLM orchestration with deterministic engineering interfaces, building codes, spatial topology, and stateful validation gates.
-            </p>
+            <h3>
+              <button type="button" class="reveal-trigger" aria-expanded="false">
+                <span data-i18n="focus_2_title">Constraint-Grounded AI &amp; Multi-Agent Systems</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </h3>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p data-i18n="focus_2_desc">
+                  Pairing probabilistic LLM orchestration with deterministic engineering interfaces, building codes, spatial topology, and stateful validation gates.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="focus-card">
+
+          <div class="focus-card reveal-item">
             <span class="focus-index">03</span>
-            <h3 data-i18n="focus_3_title">Controllable Human-AI Interaction</h3>
-            <p data-i18n="focus_3_desc">
-              Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.
-            </p>
+            <h3>
+              <button type="button" class="reveal-trigger" aria-expanded="false">
+                <span data-i18n="focus_3_title">Controllable Human-AI Interaction</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </h3>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p data-i18n="focus_3_desc">
+                  Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -96,13 +168,28 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
       <!-- Selected Work -->
       <section class="home-section" aria-labelledby="selected-work-heading">
         <div class="section-header">
-          <div>
-            <h2 id="selected-work-heading" class="section-heading" data-i18n="selected_work_heading">
-              Selected Work
+          <div class="reveal-item section-header-reveal">
+            <h2 id="selected-work-heading" class="section-heading">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span data-i18n="selected_work_heading">Selected Work</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
             </h2>
-            <p class="section-sub" data-i18n="selected_work_sub">
-              Anonymized industrial AI architectures and controllable design research.
-            </p>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p class="section-sub" data-i18n="selected_work_sub">
+                  Anonymized industrial AI architectures and controllable design research.
+                </p>
+              </div>
+            </div>
           </div>
           <a href="/work/" class="section-link">
             <span data-i18n="selected_work_all">Explore all work &amp; foundations</span>
@@ -110,82 +197,105 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
           </a>
         </div>
 
-        <div class="cases-grid">
+        <div class="minimal-list">
           {
             cases.map((item) => (
-              <a href={`/work/${item.id}/`} class="case-card">
-                <div>
-                  <div class="case-card-top">
-                    <span class="case-period">
-                      <span data-lang-only="en">{item.data.period}</span>
-                      <span data-lang-only="zh" style="display:none">{item.data.periodZh}</span>
-                    </span>
-                    <span class="badge-anonymized" data-i18n="work_case_badge">
-                      Industry Case · Anonymized
-                    </span>
-                  </div>
-                  <h3 style="margin-block-start: 0.85rem;">
+              <a href={`/work/${item.id}/`} class="minimal-row">
+                <div class="minimal-row-head">
+                  <span class="minimal-row-date">
+                    <span data-lang-only="en">{item.data.period}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.periodZh}</span>
+                  </span>
+                  <span class="minimal-row-title">
                     <span data-lang-only="en">{item.data.title}</span>
                     <span data-lang-only="zh" style="display:none">{item.data.titleZh}</span>
-                  </h3>
-                  <p style="margin-block-start: 0.5rem;">
-                    <span data-lang-only="en">{item.data.summary}</span>
-                    <span data-lang-only="zh" style="display:none">{item.data.summaryZh}</span>
-                  </p>
+                  </span>
+                  <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M6 3.5L10.5 8L6 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
                 </div>
-
-                <ul class="stack-tags">
-                  {item.data.stack.map((tech) => (
-                    <li class="stack-tag">{tech}</li>
-                  ))}
-                </ul>
+                <div class="reveal-panel">
+                  <div class="reveal-panel-inner">
+                    <p class="minimal-row-desc">
+                      <span data-lang-only="en">{item.data.summary}</span>
+                      <span data-lang-only="zh" style="display:none">{item.data.summaryZh}</span>
+                    </p>
+                  </div>
+                </div>
               </a>
             ))
           }
 
           {
             primaryResearch && (
-              <a href={`/projects/${primaryResearch.id}/`} class="case-card">
-                <div>
-                  <div class="case-card-top">
-                    <span class="case-period">{primaryResearch.data.year}</span>
-                    <span class="cat-badge" data-cat="tech">
-                      <span data-lang-only="en">CMU Thesis</span>
-                      <span data-lang-only="zh" style="display:none">CMU 硕士论文</span>
-                    </span>
-                  </div>
-                  <h3 style="margin-block-start: 0.85rem;">
+              <a href={`/projects/${primaryResearch.id}/`} class="minimal-row">
+                <div class="minimal-row-head">
+                  <span class="minimal-row-date">{primaryResearch.data.year}</span>
+                  <span class="minimal-row-title">
                     <span data-lang-only="en">{primaryResearch.data.title}</span>
                     <span data-lang-only="zh" style="display:none">{primaryResearch.data.titleZh}</span>
-                  </h3>
-                  <p style="margin-block-start: 0.5rem;">
-                    <span data-lang-only="en">{primaryResearch.data.summary}</span>
-                    <span data-lang-only="zh" style="display:none">{primaryResearch.data.summaryZh}</span>
-                  </p>
+                  </span>
+                  <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M6 3.5L10.5 8L6 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
                 </div>
-
-                <Image
-                  src={primaryResearch.data.cover}
-                  alt={primaryResearch.data.coverAlt}
-                  class="case-card-visual"
-                  loading="lazy"
-                />
+                <div class="reveal-panel">
+                  <div class="reveal-panel-inner">
+                    <p class="minimal-row-desc">
+                      <span data-lang-only="en">{primaryResearch.data.summary}</span>
+                      <span data-lang-only="zh" style="display:none">{primaryResearch.data.summaryZh}</span>
+                    </p>
+                  </div>
+                </div>
               </a>
             )
           }
+        </div>
+
+        <div class="channel-buttons-bar">
+          <a href="/work/#cases" class="tag-pill" data-i18n="work_cat_systems">AI Systems</a>
+          <a href="/work/#research" class="tag-pill" data-i18n="work_cat_research">Research</a>
+          <a href="/work/#foundations" class="tag-pill" data-i18n="work_cat_foundations">Foundations</a>
         </div>
       </section>
 
       <!-- Recent Writing -->
       <section class="home-section" aria-labelledby="recent-writing-heading">
         <div class="section-header">
-          <div>
-            <h2 id="recent-writing-heading" class="section-heading" data-i18n="recent_writing_heading">
-              Recent Writing
+          <div class="reveal-item section-header-reveal">
+            <h2 id="recent-writing-heading" class="section-heading">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span data-i18n="recent_writing_heading">Recent Writing</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
             </h2>
-            <p class="section-sub" data-i18n="recent_writing_sub">
-              Technical notes, reflections on technology and society, and occasional poetry.
-            </p>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p class="section-sub" data-i18n="recent_writing_sub">
+                  Technical notes, reflections on technology and society, and occasional poetry.
+                </p>
+              </div>
+            </div>
           </div>
           <a href="/writing/" class="section-link">
             <span data-i18n="recent_writing_all">Browse all writing</span>
@@ -193,28 +303,41 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
           </a>
         </div>
 
-        <div class="writing-preview-list">
+        <div class="minimal-list">
           {
             recentPosts.map((post) => {
               const dateStr = post.data.pubDate.toISOString().slice(0, 10);
-              const label = catLabels[post.data.category];
               return (
-                <a href={`/writing/${post.id}/`} class="writing-preview-row">
-                  <time class="writing-preview-date" datetime={post.data.pubDate.toISOString()}>
-                    {dateStr}
-                  </time>
-                  <span class="cat-badge" data-cat={post.data.category}>
-                    <span data-lang-only="en">{label.en}</span>
-                    <span data-lang-only="zh" style="display:none">{label.zh}</span>
-                  </span>
-                  <span class="writing-preview-title">{post.data.title}</span>
+                <a href={`/writing/${post.id}/`} class="minimal-row">
+                  <div class="minimal-row-head">
+                    <time class="minimal-row-date" datetime={post.data.pubDate.toISOString()}>
+                      {dateStr}
+                    </time>
+                    <span class="minimal-row-title">{post.data.title}</span>
+                    <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M6 3.5L10.5 8L6 12.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  {post.data.description && (
+                    <div class="reveal-panel">
+                      <div class="reveal-panel-inner">
+                        <p class="minimal-row-desc">{post.data.description}</p>
+                      </div>
+                    </div>
+                  )}
                 </a>
               );
             })
           }
         </div>
 
-        <div class="writing-channels-bar">
+        <div class="channel-buttons-bar">
           <a href="/writing/?cat=tech" class="tag-pill" data-i18n="writing_cat_tech">Tech</a>
           <a href="/writing/?cat=essay" class="tag-pill" data-i18n="writing_cat_essay">Essays</a>
           <a href="/writing/?cat=poetry" class="tag-pill" data-i18n="writing_cat_poetry">Poetry</a>
@@ -233,5 +356,15 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
     } else if (hash === '#intro' || hash === '#contact') {
       window.location.replace('/about/');
     }
+
+    // Toggle disclosure panels on click/tap for keyboard and touch users
+    document.querySelectorAll<HTMLButtonElement>('.reveal-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.reveal-item');
+        if (!item) return;
+        const open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
   </script>
 </BaseLayout>

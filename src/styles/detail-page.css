@@ -106,9 +106,9 @@ button.tag-pill:hover,
 .tag-pill.active,
 button.tag-pill.active,
 button.tag-pill[aria-pressed='true'] {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--text-primary);
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .cat-badge {
@@ -119,27 +119,20 @@ button.tag-pill[aria-pressed='true'] {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.82);
+  background: transparent;
 }
 
-.cat-badge[data-cat='tech'] {
-  color: var(--accent);
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-}
-
-.cat-badge[data-cat='essay'] {
-  color: #e6d7b9;
-  border-color: rgba(230, 215, 185, 0.34);
-  background: rgba(230, 215, 185, 0.08);
+.cat-badge[data-cat='tech'],
+.cat-badge[data-cat='essay'],
+.cat-badge[data-cat='poetry'] {
+  color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: transparent;
 }
 
 .cat-badge[data-cat='poetry'] {
-  color: #d8e2ec;
-  border-color: rgba(216, 226, 236, 0.32);
-  background: rgba(216, 226, 236, 0.08);
   font-family: var(--font-serif);
   font-style: italic;
 }
