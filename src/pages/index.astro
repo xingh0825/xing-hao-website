@@ -61,12 +61,6 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
                 </div>
               </div>
             </div>
-
-            <div class="hero-actions">
-              <a href="/work/" class="btn btn-primary" data-i18n="hero_cta_work">Selected Work</a>
-              <a href="/writing/" class="btn btn-secondary" data-i18n="hero_cta_writing">Writing</a>
-              <a href="/about/" class="btn btn-ghost" data-i18n="hero_cta_about">About &amp; Resume</a>
-            </div>
           </div>
 
           <div class="hero-avatar-wrap">
@@ -82,11 +76,7 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
       </section>
 
       <!-- Core Focus -->
-      <section class="home-section" aria-labelledby="focus-heading">
-        <div class="section-header">
-          <h2 id="focus-heading" class="section-heading" data-i18n="focus_heading">Core Focus</h2>
-        </div>
-
+      <section class="home-section" aria-label="Core Focus">
         <div class="focus-grid">
           <div class="focus-card reveal-item">
             <span class="focus-index">01</span>
@@ -171,7 +161,7 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
           <div class="reveal-item section-header-reveal">
             <h2 id="selected-work-heading" class="section-heading">
               <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
-                <span data-i18n="selected_work_heading">Selected Work</span>
+                <span data-i18n="selected_work_heading">Work</span>
                 <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
                     d="M6 3.5L10.5 8L6 12.5"
@@ -277,7 +267,7 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
           <div class="reveal-item section-header-reveal">
             <h2 id="recent-writing-heading" class="section-heading">
               <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
-                <span data-i18n="recent_writing_heading">Recent Writing</span>
+                <span data-i18n="recent_writing_heading">Writing</span>
                 <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
                     d="M6 3.5L10.5 8L6 12.5"

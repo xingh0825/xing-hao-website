@@ -17,11 +17,7 @@ export interface TranslationDict {
   hero_role: string;
   hero_bio: string;
   hero_trajectory: string;
-  hero_cta_work: string;
-  hero_cta_writing: string;
-  hero_cta_about: string;
 
-  focus_heading: string;
   focus_1_title: string;
   focus_1_desc: string;
   focus_2_title: string;
@@ -128,11 +124,7 @@ export const translations: Record<Lang, TranslationDict> = {
       'Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.',
     hero_trajectory:
       'Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems',
-    hero_cta_work: 'Selected Work',
-    hero_cta_writing: 'Writing',
-    hero_cta_about: 'About & Resume',
 
-    focus_heading: 'Core Focus',
     focus_1_title: 'Problem Framing & End-to-End Delivery',
     focus_1_desc:
       'Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.',
@@ -143,11 +135,11 @@ export const translations: Record<Lang, TranslationDict> = {
     focus_3_desc:
       'Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.',
 
-    selected_work_heading: 'Selected Work',
+    selected_work_heading: 'Work',
     selected_work_sub: 'Anonymized industrial AI architectures and controllable design research.',
     selected_work_all: 'Explore all work & foundations',
 
-    recent_writing_heading: 'Recent Writing',
+    recent_writing_heading: 'Writing',
     recent_writing_sub: 'Technical notes, reflections on technology and society, and occasional poetry.',
     recent_writing_all: 'Browse all writing',
 
@@ -248,11 +240,7 @@ export const translations: Record<Lang, TranslationDict> = {
       '将高复杂度、强约束的专业领域问题，转化为可靠、人机可控的 AI 系统与工程自动化工作流。',
     hero_trajectory:
       '同济建筑学 → 一造科技机械臂建造 → CMU 计算设计 → 工业级 AI 系统',
-    hero_cta_work: '查看实践',
-    hero_cta_writing: '阅读写作',
-    hero_cta_about: '关于与简历',
 
-    focus_heading: '核心聚焦',
     focus_1_title: '问题定义与端到端交付',
     focus_1_desc:
       '面对模糊复杂的企业业务需求，连接行业专家、产品逻辑与工程架构，主导从原型验证到跨行业生产落地的全链路交付。',
@@ -263,11 +251,11 @@ export const translations: Record<Lang, TranslationDict> = {
     focus_3_desc:
       '超越对话框与“盲盒生成”，为专业领域用户设计可约束、可干预、可精细迭代的智能工具与协作体验。',
 
-    selected_work_heading: '精选实践',
+    selected_work_heading: '实践',
     selected_work_sub: '脱敏后的工业级 AI 架构复盘与可控 AI 交互研究。',
     selected_work_all: '查看全部实践与早期基础',
 
-    recent_writing_heading: '近期写作',
+    recent_writing_heading: '写作',
     recent_writing_sub: '记录技术实践、社会思考与日常诗歌。',
     recent_writing_all: '浏览全部写作',
 
