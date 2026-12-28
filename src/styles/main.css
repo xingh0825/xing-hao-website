@@ -4,12 +4,12 @@
   color-scheme: dark;
   scrollbar-gutter: stable;
 
-  --bg-base: #0b0e13;
-  --bg-elevated: rgba(16, 21, 28, 0.84);
-  --bg-card: rgba(20, 26, 34, 0.72);
-  --bg-card-hover: rgba(28, 36, 48, 0.86);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  --bg-base: #000000;
+  --bg-elevated: rgba(0, 0, 0, 0.28);
+  --bg-card: transparent;
+  --bg-card-hover: rgba(255, 255, 255, 0.035);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.32);
 
   --text-primary: #f1f4f8;
   --text-secondary: rgba(232, 238, 245, 0.76);
@@ -212,9 +212,7 @@ main#main-content {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  background: rgba(11, 14, 19, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(0, 0, 0, 0.82);
   border-block-end: 1px solid var(--border-subtle);
 }
 
@@ -298,7 +296,7 @@ main#main-content {
   padding: 0.3rem 0.72rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -318,7 +316,7 @@ main#main-content {
   position: relative;
   z-index: 2;
   border-block-start: 1px solid var(--border-subtle);
-  background: rgba(11, 14, 19, 0.65);
+  background: transparent;
   margin-block-start: 4rem;
 }
 
@@ -358,13 +356,13 @@ html:lang(zh-CN) .site-footer-motto {
   color: var(--text-primary);
 }
 
-/* Deep-space Canvas Background (Homepage) */
+/* Deep-space Canvas Background (Global) */
 #bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #05070a;
+  background-color: #000000;
 }
 
 #cosmos-canvas {
@@ -377,15 +375,7 @@ html:lang(zh-CN) .site-footer-motto {
 }
 
 #bg.is-cosmos-ready #cosmos-canvas {
-  opacity: 0.86;
-}
-
-.home-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 18%, rgba(11, 14, 19, 0.22), rgba(11, 14, 19, 0.72) 72%, rgba(11, 14, 19, 0.9)),
-    linear-gradient(to bottom, rgba(11, 14, 19, 0.35) 0%, rgba(11, 14, 19, 0.62) 48%, rgba(11, 14, 19, 0.88) 100%);
+  opacity: 1;
 }
 
 /* Subtle Eyebrow & Buttons */
@@ -427,7 +417,7 @@ html:lang(zh-CN) .site-footer-motto {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
+  background: transparent;
   color: var(--text-primary);
   border-color: var(--border-strong);
 }
@@ -488,6 +478,7 @@ html:lang(zh-CN) .site-footer-motto {
 
 .hero-copy {
   max-inline-size: 42rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 
 .hero-name {
@@ -617,8 +608,7 @@ html:lang(zh-CN) .section-heading {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -665,8 +655,7 @@ html:lang(zh-CN) .section-heading {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -730,13 +719,14 @@ html:lang(zh-CN) .section-heading {
   padding: 0.18rem 0.55rem;
   border-radius: 4px;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.045);
+  background: transparent;
   border: 1px solid var(--border-subtle);
 }
 
 .case-card-visual {
   aspect-ratio: 16 / 9;
   inline-size: 100%;
+  block-size: auto;
   object-fit: cover;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -756,6 +746,7 @@ html:lang(zh-CN) .section-heading {
   gap: 0.35rem 1.1rem;
   padding-block: 1.1rem;
   border-block-end: 1px solid var(--border-subtle);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   transition: background-color 0.18s ease, padding-inline 0.18s ease;
 }
 
@@ -986,6 +977,7 @@ html:lang(zh-CN) .page-title {
   font-size: 1rem;
   line-height: 1.78;
   color: var(--text-secondary);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 
 .timeline {
@@ -1123,7 +1115,7 @@ html:lang(zh-CN) .page-title {
   color: var(--text-primary);
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: transparent;
   border: 1px solid var(--border-subtle);
   overflow-wrap: anywhere;
 }
@@ -1151,7 +1143,7 @@ html:lang(zh-CN) .page-title {
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
   font-size: 0.88rem;
   color: var(--text-secondary);
 }

@@ -96,7 +96,7 @@ button.tag-pill {
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   color: var(--text-secondary);
-  background-color: rgba(255, 255, 255, 0.035);
+  background-color: transparent;
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -152,7 +152,7 @@ button.tag-pill[aria-pressed='true'] {
   padding: 1.15rem 1.25rem;
   margin-block-end: 1.75rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.025);
+  background: transparent;
   border: 1px solid var(--border-subtle);
 }
 
@@ -185,7 +185,7 @@ button.tag-pill[aria-pressed='true'] {
 
 .notice-box.notice-muted {
   border-color: var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
 }
 
 /* Architecture Diagram Figure */
@@ -193,7 +193,7 @@ button.tag-pill[aria-pressed='true'] {
   margin-block: 2rem;
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  background: rgba(9, 12, 17, 0.92);
+  background: rgba(0, 0, 0, 0.55);
   border: 1px solid var(--border-subtle);
 }
 
@@ -356,7 +356,7 @@ button.tag-pill[aria-pressed='true'] {
 
 /* Writing Mode: Poetry (Quiet Anthology Typography) */
 .detail-surface.surface-poetry {
-  background: rgba(14, 17, 23, 0.78);
+  background: transparent;
   padding-block: clamp(2.5rem, 6vw, 4.25rem);
   padding-inline: clamp(1.5rem, 5vw, 3.5rem);
 }
@@ -414,7 +414,7 @@ button.tag-pill[aria-pressed='true'] {
 
 /* TOC */
 .toc-box {
-  background: rgba(255, 255, 255, 0.025);
+  background: transparent;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0.95rem 1.15rem;
@@ -542,7 +542,7 @@ button.tag-pill[aria-pressed='true'] {
   padding: 0.95rem 1.05rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: transparent;
 }
 
 .post-nav a:hover {

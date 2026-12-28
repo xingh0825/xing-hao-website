@@ -179,8 +179,8 @@ export function initCosmosBackground(): void {
         z,
         maxZ,
         minZ,
-        baseSize: 0.36 + rng() * 0.42,
-        brightness: 0.16 + rng() * 0.34,
+        baseSize: 0.42 + rng() * 0.48,
+        brightness: 0.24 + rng() * 0.28,
         speedMul: 0.3 + rng() * 0.2,
         twinkleSpeed: 0.4 + rng() * 1.1,
         twinklePhase: rng() * Math.PI * 2,
@@ -202,8 +202,8 @@ export function initCosmosBackground(): void {
         z,
         maxZ,
         minZ,
-        baseSize: 0.42 + rng() * 0.5,
-        brightness: 0.24 + rng() * 0.48,
+        baseSize: 0.48 + rng() * 0.58,
+        brightness: 0.34 + rng() * 0.34,
         speedMul: 0.38 + rng() * 0.22,
         twinkleSpeed: 0.45 + rng() * 1.25,
         twinklePhase: rng() * Math.PI * 2,
@@ -225,8 +225,8 @@ export function initCosmosBackground(): void {
         z,
         maxZ,
         minZ,
-        baseSize: 0.5 + rng() * 0.6,
-        brightness: 0.42 + rng() * 0.5,
+        baseSize: 0.58 + rng() * 0.69,
+        brightness: 0.56 + rng() * 0.39,
         speedMul: 0.82 + rng() * 0.34,
         twinkleSpeed: 0.55 + rng() * 1.35,
         twinklePhase: rng() * Math.PI * 2,
@@ -248,8 +248,8 @@ export function initCosmosBackground(): void {
       z,
       maxZ,
       minZ,
-      baseSize: 0.82 + rng() * 0.62,
-      brightness: 0.74 + rng() * 0.26,
+      baseSize: 0.94 + rng() * 0.71,
+      brightness: 0.85 + rng() * 0.15,
       speedMul: 0.88 + rng() * 0.3,
       twinkleSpeed: 0.38 + rng() * 0.85,
       twinklePhase: rng() * Math.PI * 2,
@@ -349,8 +349,8 @@ export function initCosmosBackground(): void {
   function renderFrame(dt: number): void {
     if (!ctx) return;
 
-    const scrolledDeep = window.scrollY > 240;
-    const targetSpeed = scrolledDeep ? 0.35 : 1.0;
+    const isDetailPage = document.body.classList.contains('detail-page');
+    const targetSpeed = isDetailPage ? 0.72 : 1.0;
     currentSpeedScale += (targetSpeed - currentSpeedScale) * Math.min(1, dt * 3.5);
 
     const motionDt = reducedMotion ? 0 : dt * currentSpeedScale;

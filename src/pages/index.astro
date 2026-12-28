@@ -24,11 +24,6 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
 ---
 
 <BaseLayout bodyClass="home-page" pageTitleKey="title">
-  <div id="bg" aria-hidden="true">
-    <canvas id="cosmos-canvas"></canvas>
-    <div class="home-scrim"></div>
-  </div>
-
   <SiteHeader activeNav="home" />
 
   <main id="main-content" tabindex="-1">
@@ -231,8 +226,6 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
   <SiteFooter />
 
   <script>
-    import '../scripts/cosmos-bg';
-
     // Progressive-enhancement redirects for legacy #hash modal links
     const hash = window.location.hash.toLowerCase();
     if (hash === '#work') {
