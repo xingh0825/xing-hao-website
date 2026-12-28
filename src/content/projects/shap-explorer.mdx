@@ -1,12 +1,17 @@
 ---
 title: "Shap-Explorer"
 titleZh: "Shap-Explorer"
-tag: "2024 / Generative AI-aided Design Tool"
-tagZh: "2024 / 生成式AI辅助建模工具"
+tag: "2024 / Human-AI Interaction · CMU Thesis"
+tagZh: "2024 / 人机可控 AI 交互 · CMU 硕士论文"
+summary: "Moving Text-to-3D beyond blind-box prompting via steerable process controls, LLM-assisted parameter tuning, and iterative local refinement."
+summaryZh: "打破 Text-to-3D 的“纯盲盒式生成”，通过前端界面设计、LLM 参数调控与过程干预机制，探索可精细迭代的 AI 3D 创作交互范式。"
 year: 2024
 order: 1
+tier: "research"
+listed: true
 cover: "../../assets/images/projects/project_shap-explorer/project_se_representitive.jpg"
 coverAlt: "Shap-Explorer"
+bilingual: true
 ---
 
 import VideoEmbed from '../../components/VideoEmbed.astro';
@@ -21,24 +26,60 @@ import userExamples from '../../assets/images/projects/project_shap-explorer/pro
   title="Shap-Explorer Demo"
 />
 
-### Introduction
+<div data-lang-only="en">
+  <h2>Beyond Blind-Box Generation</h2>
+  <p>
+    Generative models are increasingly adopted for rapid concepting, yet text-to-3D workflows often trap creators in "blind-box generation"—developers optimize models for speed and fidelity, while artists and designers lack steerable interfaces to guide geometry iteratively.
+  </p>
+  <p>
+    Supervised by Prof. <a href="http://daraghbyrne.me" target="_blank" rel="noopener noreferrer">Daragh Byrne</a> at Carnegie Mellon University, this thesis introduces <strong>Shap-Explorer</strong> (built on OpenAI's Shap-E model). By combining a structured mesh generator, a process controller, LLM-assisted parameter tuning, and a text deformer, the interface lets users inspect intermediate states, intervene during generation, and refine local 3D details without starting from scratch.
+  </p>
+</div>
 
-Generative Artificial Intelligence (GAI) technologies are increasingly employed by artists for their capability to rapidly generate intricate designs. While text-to-image (T2I) applications have been explored in art creation with constructive outcomes, the integration of text-to-3D (T23D) methodologies remains underexplored, primarily due to the knowledge gap between users and tool-makers. Developers aim to refine models for speed and accuracy, yet artists lack a steerable front-end tool to guide the 3D generation.
-
-To bridge this gap, this research introduces Shap-Explorer, a tool that streamlines the use of T23D, enabling users to iteratively modify the output models through mesh generator and control the generation through process controller and text deformer. Through a preliminary user study, this research examines the affordance of T23D and the impact of enhanced interactions on the generative system, such as providing design alternatives.
+<div data-lang-only="zh" style="display:none">
+  <h2>超越“纯盲盒式生成”</h2>
+  <p>
+    生成式 AI 已广泛进入概念创作领域，但 Text-to-3D 工作流往往让创作者困在“抽盲盒”的体验中：模型研发者专注提升速度与生成质量，而设计师却缺乏可干预、可微调的前端交互工具去掌控局部三维细节。
+  </p>
+  <p>
+    本硕士论文在卡内基梅隆大学 <a href="http://daraghbyrne.me" target="_blank" rel="noopener noreferrer">Daragh Byrne</a> 教授指导下完成，提出了基于 OpenAI Shap-E 的 <strong>Shap-Explorer</strong> 交互界面。系统整合了网格生成器、过程控制器、LLM 参数调控与文本形变模块，使用户能够观察中间状态、中途介入调控，并对 3D 模型进行精细化的二次迭代。
+  </p>
+</div>
 
 <Figure
   src={interfaceDiagram}
   alt="Shap-Explorer interface overview"
-  caption="fig1. Interface overview"
+  caption="Fig. 1 — Interface overview: mesh generator, process controller, and text deformer."
+  captionZh="图一 — 界面总览：网格生成器、过程控制器与文本形变模块。"
 />
 
-Insights include, for example, how users can iteratively refine and adjust the generated 3D models to align with their creative vision into the manipulation capabilities of generative AI tools in the design workflow, offering a step forward in the interactive creation of 3D art.
+<div data-lang-only="en">
+  <p>
+    Through a preliminary user study, this research examines the affordances of controllable text-to-3D tools and how offering structured design alternatives builds creative trust. Even as underlying 3D foundation models evolve rapidly, the interaction paradigm—<em>exposing controllable handles instead of hiding everything behind a single prompt</em>—remains central to how I architect enterprise AI systems today.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <p>
+    通过初步用户研究，论文验证了可控 Text-to-3D 工具的交互可用性，以及提供结构化备选方案如何增强创作者对 AI 系统的信任。即便底层 3D 生成模型迭代迅速，这一核心范式——<strong>暴露可控的调节手柄，而非把一切藏在单句 Prompt 背后</strong>——依然深深影响着我当下设计企业级 AI 系统的方式。
+  </p>
+</div>
 
 <Figure
   src={userExamples}
   alt="Shap-Explorer user works"
-  caption="fig2. Users' works"
+  caption="Fig. 2 — Iterative outcomes created during the preliminary user study."
+  captionZh="图二 — 初步用户研究中的迭代创作成果。"
 />
 
-Feel free to read the related Thesis (<a href={DOCUMENTS.thesisDoi} target="_blank" rel="noopener noreferrer">CMU DOI</a> / <a href={DOCUMENTS.thesisPdf} target="_blank" rel="noopener noreferrer">Download PDF</a>).
+<div data-lang-only="en">
+  <p>
+    Read the full thesis: <a href={DOCUMENTS.thesisDoi} target="_blank" rel="noopener noreferrer">CMU DOI</a> / <a href={DOCUMENTS.thesisPdf} target="_blank" rel="noopener noreferrer">Download PDF</a>.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <p>
+    阅读完整硕士论文：<a href={DOCUMENTS.thesisDoi} target="_blank" rel="noopener noreferrer">CMU DOI</a> / <a href={DOCUMENTS.thesisPdf} target="_blank" rel="noopener noreferrer">下载 PDF</a>。
+  </p>
+</div>

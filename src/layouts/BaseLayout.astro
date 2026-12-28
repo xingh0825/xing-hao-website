@@ -9,18 +9,16 @@ interface Props {
   description?: string;
   bodyClass?: string;
   pageTitleKey?: keyof TranslationDict;
-  showFloatingLangSwitch?: boolean;
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
 }
 
 const {
-  title = "Xing Hao's Website",
-  description = 'The creative world of Xing (Zane) Hao: computational design, generative AI, and engineering projects.',
+  title = 'Xing (Zane) Hao — AI Solutions Architect & Product Engineer',
+  description = 'AI Solutions Architect and Product Engineer translating complex domain constraints into reliable, human-controllable AI systems, plus essays and poetry.',
   bodyClass = '',
   pageTitleKey,
-  showFloatingLangSwitch = true,
   ogType = 'website',
   ogImage = '/images/bg_cosmos.jpg',
   noindex = false,
@@ -35,15 +33,16 @@ const ogImageURL = new URL(ogImage, siteOrigin);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" type="application/rss+xml" title="Xing Hao's Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Xing Hao – Writing" href="/rss.xml" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Xing Hao's Website" />
+    <meta property="og:site_name" content="Xing (Zane) Hao" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -56,23 +55,19 @@ const ogImageURL = new URL(ogImage, siteOrigin);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&family=Source+Sans+Pro:ital,wght@0,300;0,600;1,300;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
     />
     <slot name="head" />
   </head>
   <body class={bodyClass} data-page-title-key={pageTitleKey}>
-    {
-      showFloatingLangSwitch && (
-        <div id="language-switch">
-          <a href="#" class="fas fa-language" aria-label="Switch language">
-            <span class="label" />
-          </a>
-        </div>
-      )
-    }
+    <div id="bg" aria-hidden="true">
+      <canvas id="cosmos-canvas"></canvas>
+    </div>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to main content</a>
     <slot />
     <script>
       import '../scripts/i18n';
+      import '../scripts/cosmos-bg';
     </script>
   </body>
 </html>

@@ -225,16 +225,17 @@ const locales: Array<{
 ---
 
 <DetailLayout
-  title="Resume – Xing Hao's Website"
+  title="Resume — Xing (Zane) Hao"
   description="Online bilingual resume of Xing (Zane) Hao."
-  backHref="/#intro"
+  activeNav="about"
+  backHref="/about/"
   backLabelKey="resume_back"
   backFallback="Back to About"
   pageTitleKey="resume_title"
   noindex={true}
 >
-  <div class="detail-container">
-    <article>
+  <div class="detail-container" style="margin-block-start: 0.5rem;">
+    <article class="detail-surface">
       {
         locales.map(({ lang, data, updatedLabel }) => {
           const websiteHref = safeHttpUrl(data.header.website_url);

@@ -1,0 +1,56 @@
+---
+interface Props {
+  activeNav?: 'home' | 'work' | 'writing' | 'about';
+}
+
+const { activeNav } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/" data-i18n="hero_name">Xing (Zane) Hao</a>
+
+    <div class="site-header-controls">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+            <a
+              href="/work/"
+              aria-current={activeNav === 'work' ? 'page' : undefined}
+              data-i18n="nav_work"
+            >
+              Work
+            </a>
+          </li>
+          <li>
+            <a
+              href="/writing/"
+              aria-current={activeNav === 'writing' ? 'page' : undefined}
+              data-i18n="nav_writing"
+            >
+              Writing
+            </a>
+          </li>
+          <li>
+            <a
+              href="/about/"
+              aria-current={activeNav === 'about' ? 'page' : undefined}
+              data-i18n="nav_about"
+            >
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        id="lang-toggle"
+        class="lang-toggle"
+        aria-label="Switch language to Chinese"
+      >
+        中文
+      </button>
+    </div>
+  </div>
+</header>

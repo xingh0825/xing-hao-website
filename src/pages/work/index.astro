@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import { DOCUMENTS } from '../../config/assets';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const researchProjects = (
+  await getCollection('projects', ({ data }) => data.listed && data.tier === 'research')
+).sort((a, b) => a.data.order - b.data.order);
+const foundationProjects = (
+  await getCollection('projects', ({ data }) => data.listed && data.tier === 'foundation')
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<DetailLayout
+  title="Work — Xing (Zane) Hao"
+  description="Anonymized industrial AI architecture case studies, human-controllable AI research, and computational design foundations."
+  activeNav="work"
+  pageTitleKey="work_title"
+  wide={true}
+>
+  <div class="site-container">
+    <header class="page-header-block">
+      <h1 class="page-title" data-i18n="work_heading">Work</h1>
+      <p class="page-intro" data-i18n="work_intro">
+        From deterministic engineering automation and multi-agent workflows to human-controllable AI research and robotic fabrication roots.
+      </p>
+    </header>
+
+    <!-- Tier 1: Industrial AI Systems & Architecture -->
+    <section id="cases" class="work-tier" aria-labelledby="cases-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="cases-heading" class="section-heading" data-i18n="work_cases_heading">
+            Industrial AI Systems &amp; Architecture
+          </h2>
+          <p class="section-sub" data-i18n="work_cases_sub">
+            Anonymized architecture retrospectives from enterprise delivery (2024 – Present). No client names, proprietary data, or internal screenshots are disclosed.
+          </p>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        {
+          cases.map((item) => (
+            <a href={`/work/${item.id}/`} class="case-card">
+              <div>
+                <div class="case-card-top">
+                  <span class="case-period">
+                    <span data-lang-only="en">{item.data.period}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.periodZh}</span>
+                  </span>
+                  <span class="badge-anonymized" data-i18n="work_case_badge">
+                    Industry Case · Anonymized
+                  </span>
+                </div>
+                <h3 style="margin-block-start: 0.85rem;">
+                  <span data-lang-only="en">{item.data.title}</span>
+                  <span data-lang-only="zh" style="display:none">{item.data.titleZh}</span>
+                </h3>
+                <p style="margin-block-start: 0.5rem;">
+                  <span data-lang-only="en">{item.data.summary}</span>
+                  <span data-lang-only="zh" style="display:none">{item.data.summaryZh}</span>
+                </p>
+              </div>
+              <ul class="stack-tags">
+                {item.data.stack.map((tech) => (
+                  <li class="stack-tag">{tech}</li>
+                ))}
+              </ul>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Tier 2: Research Anchor -->
+    {
+      researchProjects.length > 0 && (
+        <section id="research" class="work-tier" aria-labelledby="research-heading">
+          <div class="section-header">
+            <h2 id="research-heading" class="section-heading" data-i18n="work_research_heading">
+              Research
+            </h2>
+          </div>
+
+          {researchProjects.map((project) => (
+            <a href={`/projects/${project.id}/`} class="research-feature-card">
+              <Image src={project.data.cover} alt={project.data.coverAlt} loading="lazy" />
+              <div class="research-feature-copy">
+                <div class="case-period">
+                  <span data-lang-only="en">{project.data.tag}</span>
+                  <span data-lang-only="zh" style="display:none">{project.data.tagZh}</span>
+                </div>
+                <h3>
+                  <span data-lang-only="en">{project.data.title}</span>
+                  <span data-lang-only="zh" style="display:none">{project.data.titleZh}</span>
+                </h3>
+                <p>
+                  <span data-lang-only="en">{project.data.summary}</span>
+                  <span data-lang-only="zh" style="display:none">{project.data.summaryZh}</span>
+                </p>
+              </div>
+            </a>
+          ))}
+        </section>
+      )
+    }
+
+    <!-- Tier 3: Earlier Foundations -->
+    <section id="foundations" class="work-tier" aria-labelledby="foundations-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="foundations-heading" class="section-heading" data-i18n="work_foundations_heading">
+            Foundations
+          </h2>
+          <p class="section-sub" data-i18n="work_foundations_sub">
+            Computational design &amp; robotic fabrication (2018 – 2022).
+          </p>
+        </div>
+      </div>
+
+      <div class="foundations-grid">
+        {
+          foundationProjects.map((project) => (
+            <a href={`/projects/${project.id}/`} class="foundation-card">
+              <Image src={project.data.cover} alt={project.data.coverAlt} loading="lazy" />
+              <div class="foundation-card-body">
+                <span class="case-period">
+                  <span data-lang-only="en">{project.data.tag}</span>
+                  <span data-lang-only="zh" style="display:none">{project.data.tagZh}</span>
+                </span>
+                <h3>
+                  <span data-lang-only="en">{project.data.title}</span>
+                  <span data-lang-only="zh" style="display:none">{project.data.titleZh}</span>
+                </h3>
+                {project.data.summary && (
+                  <p>
+                    <span data-lang-only="en">{project.data.summary}</span>
+                    <span data-lang-only="zh" style="display:none">
+                      {project.data.summaryZh || project.data.summary}
+                    </span>
+                  </p>
+                )}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="tier-action-row">
+        <a
+          href={DOCUMENTS.portfolioPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <span class="far fa-file-pdf" aria-hidden="true"></span>
+          <span data-i18n="work_portfolio_link">Digital Fabrication Portfolio (PDF)</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</DetailLayout>

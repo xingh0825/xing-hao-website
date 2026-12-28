@@ -1,0 +1,72 @@
+---
+title: "Feasibility Report Multi-Agent System"
+titleZh: "可研报告多 Agent 协同系统"
+summary: "LangGraph and Dify multi-agent workflows engineered for stateful orchestration and 100k-word precision across domain-intensive industrial feasibility reports."
+summaryZh: "面向十万字级工业环保可研报告，基于 LangGraph 与 Dify 构建多 Agent 协同工作流，攻克复杂业务逻辑下的状态流转与高精度长文本生成难题。"
+period: "2025 – 2026"
+periodZh: "2025 – 2026"
+domain: "Enterprise Multi-Agent · Long-Form Docs"
+domainZh: "企业级多 Agent · 工业长文档工程"
+role: "Workflow Architecture & Project Delivery"
+roleZh: "工作流架构设计、开发与项目统筹"
+stack: ["Python", "LangGraph", "Dify", "Stateful Orchestration"]
+diagramKey: "feasibility-multi-agent"
+order: 2
+anonymized: true
+---
+
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+
+<ArchitectureDiagram diagramKey="feasibility-multi-agent" />
+
+<div data-lang-only="en">
+  <h2>Problem Class</h2>
+  <p>
+    For an environmental engineering group, industrial feasibility reports routinely reach the 100k-word scale—weaving together technical processes, regulatory standards, risk assessments, structured tables, and executive summaries. Single-pass prompting collapses under context drift, terminology inconsistencies, and fragile orchestration.
+  </p>
+
+  <h2>Core Engineering Challenges</h2>
+  <ul>
+    <li><strong>Complex stateful business logic</strong>: Downstream chapters depend strictly on upstream engineering assumptions and baseline parameters; changing one early assumption invalidates sections dozens of pages later.</li>
+    <li><strong>High-precision long-form stability</strong>: At 100k words, minor formatting errors, broken references, or tone drift compound rapidly unless each node operates against typed state and explicit schemas.</li>
+    <li><strong>Pragmatic delivery &amp; human review</strong>: Enterprise teams must inspect, revise, and approve sections incrementally rather than regenerating an entire report from scratch when a single parameter shifts.</li>
+  </ul>
+
+  <h2>Architecture &amp; Key Decisions</h2>
+  <ul>
+    <li><strong>Dependency-graph orchestration</strong>: Modeled report generation as an explicit directed state graph using LangGraph alongside Dify workflows, isolating specialist agents (technical process, compliance, synthesis) with scoped context and clear contracts.</li>
+    <li><strong>Shared state &amp; selective retry</strong>: Persisted key parameters and terminology inside shared graph state so consistency failures trigger targeted node repair rather than costly full-document regeneration.</li>
+    <li><strong>Cross-section validation gateways</strong>: Inserted verification gates between parallel generation branches and final export to catch parameter mismatches, structural gaps, and terminology drift before human review.</li>
+  </ul>
+
+  <h2>Delivery &amp; Takeaways</h2>
+  <p>
+    Scaling agent workflows from impressive demos to 100k-word industrial artifacts is fundamentally a software engineering and project management discipline: explicit state transitions, narrow agent responsibilities, inspectable checkpoints, and tight alignment with how domain reviewers actually work.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <h2>问题类型</h2>
+  <p>
+    在某环境工程集团的实际业务中，一份工业级可行性研究报告往往达到十万字量级，横跨工艺方案、法规标准引用、风险评估、结构化表格与综合摘要等多个强耦合板块。单次长文本 Prompt 极易出现上下文漂移、前后参数矛盾以及流程不可控等问题。
+  </p>
+
+  <h2>核心工程难点</h2>
+  <ul>
+    <li><strong>复杂业务逻辑下的状态流转</strong>：后序章节强依赖于前序工程假设与基准指标；一旦前置条件变化，后续数十页内容都必须保持逻辑联动。</li>
+    <li><strong>超长文本的高精度与一致性</strong>：在十万字尺度上，术语偏移、结构缺失和格式崩坏会被成倍放大，必须依靠显式 Schema 和分层校验来约束。</li>
+    <li><strong>可审校、可局部返工的企业交付</strong>：现实中的工程团队不可能因为一个局部指标修改就重新跑完整篇报告，系统必须支持分节点审校与定向重生成。</li>
+  </ul>
+
+  <h2>架构设计与关键权衡</h2>
+  <ul>
+    <li><strong>基于依赖图的多 Agent 编排</strong>：结合 LangGraph 与 Dify 将生成流程拆解为显式状态图，让专业技术、规范合规与汇总校验等角色各司其职、拥有清晰且受控的上下文边界。</li>
+    <li><strong>共享状态存储与局部回滚</strong>：将核心工程参数与术语约束沉淀在共享状态中，校验未通过时仅触发受影响节点的定向修复与重试，显著提升整体稳定性。</li>
+    <li><strong>跨章节一致性校验网关</strong>：在并行分支汇合与最终导出之间设置校验门，提前拦截跨章参数冲突与结构遗漏，将高质量初稿交接给人类专家终审。</li>
+  </ul>
+
+  <h2>交付复盘与可迁移经验</h2>
+  <p>
+    把 Agent 工作流从“演示 Demo”推进到十万字级工业交付，本质上是一场软件工程与项目管理的实践：显式的状态机设计、克制的 Agent 职责划分、可观测的检查点，以及对行业真实审校习惯的尊重，往往比追求复杂的自主提示词更决定成败。
+  </p>
+</div>

@@ -11,7 +11,9 @@ export function getLang(): Lang {
       // ignore storage failure
     }
     if (history.replaceState) {
-      history.replaceState(null, '', window.location.pathname + window.location.hash);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
     }
     return urlParam;
   }
@@ -34,30 +36,34 @@ export function applyLang(lang: Lang): void {
   const t = getTranslation(lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 
-  const titleEl = document.body.dataset.pageTitleKey as keyof TranslationDict | undefined;
-  if (titleEl && t[titleEl]) {
-    document.title = t[titleEl] as string;
+  const titleKey = document.body.dataset.pageTitleKey as keyof TranslationDict | undefined;
+  if (titleKey && t[titleKey]) {
+    document.title = t[titleKey];
   }
 
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n as keyof TranslationDict | undefined;
     if (key && key in t) {
-      const val = t[key];
-      el.textContent = val === null ? '' : val;
+      el.textContent = t[key];
     }
   });
 
   document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((el) => {
     const key = el.dataset.i18nHtml as keyof TranslationDict | undefined;
     if (key && key in t) {
-      const val = t[key];
-      el.innerHTML = val === null ? '' : val;
+      el.innerHTML = t[key];
     }
   });
 
   document.querySelectorAll<HTMLElement>('[data-lang-only]').forEach((el) => {
     el.style.display = el.dataset.langOnly === lang ? '' : 'none';
   });
+
+  const toggleBtn = document.getElementById('lang-toggle');
+  if (toggleBtn) {
+    toggleBtn.textContent = t.lang_toggle_label;
+    toggleBtn.setAttribute('aria-label', t.lang_toggle_aria);
+  }
 
   window.dispatchEvent(new CustomEvent<Lang>('langchange', { detail: lang }));
 }
@@ -72,10 +78,9 @@ export function setLang(lang: Lang): void {
 }
 
 export function initI18n(): void {
-  const toggleBtn = document.querySelector<HTMLAnchorElement>('#language-switch a');
+  const toggleBtn = document.getElementById('lang-toggle');
   if (toggleBtn) {
-    toggleBtn.addEventListener('click', (e) => {
-      e.preventDefault();
+    toggleBtn.addEventListener('click', () => {
       setLang(getLang() === 'en' ? 'zh' : 'en');
     });
   }

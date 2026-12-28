@@ -3,12 +3,13 @@ export const SITE_URL = 'https://www.xinghao.me';
 export const AUTHOR = {
   nameEn: 'Xing (Zane) Hao',
   nameZh: '郝行',
-  email: 'xingh0825@icloud.com',
+  emailUser: 'xingh0825',
+  emailDomain: 'icloud.com',
+  emailDisplay: 'xingh0825 [at] icloud [dot] com',
 } as const;
 
 export const FEATURES = {
-  interests: false,
-  blog: true,
+  writing: true,
 } as const;
 
 export interface SocialLink {

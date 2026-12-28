@@ -1,32 +1,36 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/detail-page.css';
 import type { TranslationDict } from '../i18n/translations';
 
 interface Props {
   title: string;
   description?: string;
+  activeNav?: 'home' | 'work' | 'writing' | 'about';
   backHref?: string;
   backLabelKey?: keyof TranslationDict;
   backFallback?: string;
   pageTitleKey?: keyof TranslationDict;
-  showBlogLink?: boolean;
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
+  wide?: boolean;
 }
 
 const {
   title,
   description,
-  backHref = '/',
-  backLabelKey = 'nav_home',
-  backFallback = 'Home',
+  activeNav,
+  backHref,
+  backLabelKey,
+  backFallback,
   pageTitleKey,
-  showBlogLink = true,
   ogType,
   ogImage,
   noindex,
+  wide = false,
 } = Astro.props;
 ---
 
@@ -35,29 +39,27 @@ const {
   description={description}
   bodyClass="detail-page"
   pageTitleKey={pageTitleKey}
-  showFloatingLangSwitch={false}
   ogType={ogType}
   ogImage={ogImage}
   noindex={noindex}
 >
-  <header class="detail-topbar">
-    <nav class="detail-topbar-left" aria-label="Secondary navigation">
-      <a href={backHref} data-i18n={backLabelKey}>{backFallback}</a>
-      <a href="/#work" data-i18n="nav_work">Projects</a>
-      {showBlogLink && <a href="/blog/" data-i18n="nav_blog">Blog</a>}
-    </nav>
-    <div class="detail-topbar-right">
-      <div id="language-switch">
-        <a href="#" class="fas fa-language" aria-label="Switch language">
-          <span class="label" />
-        </a>
-      </div>
-    </div>
-  </header>
+  <SiteHeader activeNav={activeNav} />
 
-  <slot />
+  <main id="main-content" tabindex="-1">
+    {
+      backHref && backLabelKey && (
+        <div class={wide ? 'detail-container detail-wide' : 'detail-container'} style="margin-block-end: 0;">
+          <div class="detail-back-bar">
+            <a href={backHref} class="detail-back-link">
+              <span aria-hidden="true">←</span>
+              <span data-i18n={backLabelKey}>{backFallback ?? 'Back'}</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+    <slot />
+  </main>
 
-  <footer id="footer" style="margin-bottom: 2.5rem;">
-    <p class="copyright" data-i18n="footer_motto">Per aspera ad astra.</p>
-  </footer>
+  <SiteFooter />
 </BaseLayout>

@@ -2,149 +2,273 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR, FEATURES, SOCIAL_LINKS } from '../config/site';
-import { DOCUMENTS } from '../config/assets';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import profileImg from '../assets/images/figures/XH_profile04.jpg';
-import gradImg from '../assets/images/figures/XH_CMU_Grad.jpg';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const researchProjects = (
+  await getCollection('projects', ({ data }) => data.listed && data.tier === 'research')
+).sort((a, b) => a.data.order - b.data.order);
+const primaryResearch = researchProjects[0];
+
+const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
-<BaseLayout bodyClass="is-preload" pageTitleKey="title">
-  <div id="wrapper">
-    <!-- Header -->
-    <header id="header">
-      <div class="logo">
-        <span class="image main">
-          <Image class="logo-image" src={profileImg} alt="Xing Hao profile" loading="eager" />
-        </span>
-      </div>
+<BaseLayout bodyClass="home-page" pageTitleKey="title">
+  <SiteHeader activeNav="home" />
 
-      <div class="content">
-        <div class="inner">
-          <h1 data-i18n="header_name">{AUTHOR.nameEn}</h1>
-          <p data-i18n-html="header_tagline">
-            The Creative World of <b>Xing (Zane) Hao</b>: <br />
-            <a href="#work">design</a> projects and <a href="/blog/">writing</a>.
-          </p>
+  <main id="main-content" tabindex="-1">
+    <div class="site-container">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <h1 id="hero-name" class="hero-name" data-i18n="hero_name">Xing (Zane) Hao</h1>
+
+            <div class="reveal-item hero-reveal">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span class="hero-role" data-i18n="hero_role">
+                  AI Solutions Architect &amp; Product Engineer
+                </span>
+                <svg
+                  class="reveal-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div class="reveal-panel">
+                <div class="reveal-panel-inner">
+                  <p class="hero-bio" data-i18n="hero_bio">
+                    For high-complexity, rule-bound domains, I pair LLM orchestration with deterministic engineering interfaces—moving beyond blind-box generation to deliver reliable, human-controllable AI systems and automation workflows end to end.
+                  </p>
+                  <p class="trajectory-strip" data-i18n="hero_trajectory">
+                    Tongji B.Arch → Robotic Fabrication → CMU Computational Design → Industrial AI Systems
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-avatar-wrap">
+            <Image
+              src={profileImg}
+              alt="Xing (Zane) Hao portrait"
+              class="hero-avatar"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#intro" data-i18n="nav_intro">About</a></li>
-          <li><a href="#work" data-i18n="nav_work">Projects</a></li>
-          {FEATURES.blog && <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>}
-          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <!-- Main Modals -->
-    <div id="main">
-      <!-- About / Intro -->
-      <article id="intro">
-        <h2 class="major" data-i18n="intro_heading">XING (ZANE) HAO</h2>
-        <h3 data-i18n="intro_subheading">Computational Designer / Developer</h3>
-        <span class="image main">
-          <Image src={gradImg} alt="Xing Hao at CMU graduation" loading="lazy" />
-        </span>
-        <p data-i18n-html="intro_p1">
-          Welcome! I'm Zane, a passionate creator at the intersection of technology and design. I earned my master's degree from CMU (<a href="https://soa.cmu.edu/mscd">Master of Science in Computational Design</a> '24). For a deeper dive into my diverse projects and creative endeavors, please visit my <a href="#work">design work</a>.
-        </p>
-        <p data-i18n-html="intro_p2">
-          My research interest focuses on the Generative Artificial Intelligence and machine learning applied in design domains. If you are interested in my design work, feel free to reach out and discuss potential collaborations, share insights, or simply explore the fascinating world of computational design together.
-        </p>
-        <a class="intro-resume-card" href={DOCUMENTS.resumePage}>
-          <span class="intro-resume-icon" aria-hidden="true">
-            <span class="far fa-file-alt"></span>
-          </span>
-          <span class="intro-resume-copy">
-            <span class="intro-resume-title" data-i18n="intro_resume_title">Online Resume</span>
-            <span class="intro-resume-desc" data-i18n="intro_resume_desc">
-              Education, engineering experience, publications &amp; research
-            </span>
-          </span>
-          <span class="intro-resume-cta">
-            <span data-i18n="intro_resume_cta">View</span>
+      <!-- Selected Work -->
+      <section class="home-section" aria-labelledby="selected-work-heading">
+        <div class="section-header">
+          <div class="reveal-item section-header-reveal">
+            <h2 id="selected-work-heading" class="section-heading">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span data-i18n="selected_work_heading">Work</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </h2>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p class="section-sub" data-i18n="selected_work_sub">
+                  Industrial AI architectures and controllable design research.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a href="/work/" class="section-link">
+            <span data-i18n="selected_work_all">View all</span>
             <span class="fas fa-arrow-right" aria-hidden="true"></span>
-          </span>
-        </a>
-      </article>
+          </a>
+        </div>
 
-      <!-- Projects -->
-      <article id="work">
-        <h2 class="major" data-i18n="work_heading">Design Projects</h2>
-        <h3 data-i18n="work_sub">selected design projects ('17 - '24)</h3>
-        <h3></h3>
-
-        <div class="project-grid">
+        <div class="minimal-list">
           {
-            projects.map((project) => (
-              <a href={`/projects/${project.id}/`}>
-                <div class="project">
-                  <Image src={project.data.cover} alt={project.data.coverAlt} loading="lazy" />
-                  <h3>
-                    <span data-lang-only="en">{project.data.title}</span>
-                    <span data-lang-only="zh" style="display:none">{project.data.titleZh}</span>
-                  </h3>
-                  <h4>
-                    <span data-lang-only="en">{project.data.tag}</span>
-                    <span data-lang-only="zh" style="display:none">{project.data.tagZh}</span>
-                  </h4>
+            cases.map((item) => (
+              <a href={`/work/${item.id}/`} class="minimal-row">
+                <div class="minimal-row-head">
+                  <span class="minimal-row-date">
+                    <span data-lang-only="en">{item.data.period}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.periodZh}</span>
+                  </span>
+                  <span class="minimal-row-title">
+                    <span data-lang-only="en">{item.data.title}</span>
+                    <span data-lang-only="zh" style="display:none">{item.data.titleZh}</span>
+                  </span>
+                  <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M6 3.5L10.5 8L6 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="reveal-panel">
+                  <div class="reveal-panel-inner">
+                    <p class="minimal-row-desc">
+                      <span data-lang-only="en">{item.data.summary}</span>
+                      <span data-lang-only="zh" style="display:none">{item.data.summaryZh}</span>
+                    </p>
+                  </div>
                 </div>
               </a>
             ))
           }
-        </div>
-      </article>
 
-      <!-- Contact -->
-      <article id="contact">
-        <h2 class="major" data-i18n="contact_heading">Contact</h2>
-        <ul>
-          <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
-          <li>
-            <a href={DOCUMENTS.portfolioPdf} target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio_download">
-              Portfolio PDF (Digital Fabrication)
-            </a>
-          </li>
-        </ul>
-
-        <div id="icon-container">
           {
-            SOCIAL_LINKS.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={link.iconClass}
-                data-lang-only={link.langOnly}
-                style={link.langOnly === 'zh' ? 'display:none' : undefined}
-              >
-                <span class="label">{link.label}</span>
+            primaryResearch && (
+              <a href={`/projects/${primaryResearch.id}/`} class="minimal-row">
+                <div class="minimal-row-head">
+                  <span class="minimal-row-date">{primaryResearch.data.year}</span>
+                  <span class="minimal-row-title">
+                    <span data-lang-only="en">{primaryResearch.data.title}</span>
+                    <span data-lang-only="zh" style="display:none">{primaryResearch.data.titleZh}</span>
+                  </span>
+                  <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M6 3.5L10.5 8L6 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="reveal-panel">
+                  <div class="reveal-panel-inner">
+                    <p class="minimal-row-desc">
+                      <span data-lang-only="en">{primaryResearch.data.summary}</span>
+                      <span data-lang-only="zh" style="display:none">{primaryResearch.data.summaryZh}</span>
+                    </p>
+                  </div>
+                </div>
               </a>
-            ))
+            )
           }
         </div>
-      </article>
+
+      </section>
+
+      <!-- Recent Writing -->
+      <section class="home-section" aria-labelledby="recent-writing-heading">
+        <div class="section-header">
+          <div class="reveal-item section-header-reveal">
+            <h2 id="recent-writing-heading" class="section-heading">
+              <button type="button" class="reveal-trigger reveal-trigger-inline" aria-expanded="false">
+                <span data-i18n="recent_writing_heading">Writing</span>
+                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </h2>
+            <div class="reveal-panel">
+              <div class="reveal-panel-inner">
+                <p class="section-sub" data-i18n="recent_writing_sub">
+                  Engineering notes, reflections, and poetry.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a href="/writing/" class="section-link">
+            <span data-i18n="recent_writing_all">View all</span>
+            <span class="fas fa-arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="minimal-list">
+          {
+            recentPosts.map((post) => {
+              const dateStr = post.data.displayDate ?? post.data.pubDate.toISOString().slice(0, 10);
+              const dateTimeAttr = post.data.displayDate
+                ? post.data.displayDate.replace(/\./g, '-')
+                : post.data.pubDate.toISOString();
+              const postLangAttr = post.data.lang === 'zh' ? 'zh-CN' : 'en';
+              return (
+                <a href={`/writing/${post.id}/`} class="minimal-row">
+                  <div class="minimal-row-head">
+                    <time class="minimal-row-date" datetime={dateTimeAttr}>
+                      {dateStr}
+                    </time>
+                    <span class="minimal-row-title" lang={postLangAttr}>{post.data.title}</span>
+                    {post.data.description && (
+                      <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M6 3.5L10.5 8L6 12.5"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </div>
+                  {post.data.description && (
+                    <div class="reveal-panel">
+                      <div class="reveal-panel-inner">
+                        <p class="minimal-row-desc" lang={postLangAttr}>{post.data.description}</p>
+                      </div>
+                    </div>
+                  )}
+                </a>
+              );
+            })
+          }
+        </div>
+      </section>
     </div>
+  </main>
 
-    <!-- Footer -->
-    <footer id="footer">
-      <p class="copyright" data-i18n="footer_motto">Per aspera ad astra.</p>
-    </footer>
-  </div>
-
-  <!-- Cosmos Background -->
-  <div id="bg">
-    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
-  </div>
+  <SiteFooter />
 
   <script>
-    import '../scripts/dimension-modal';
-    import '../scripts/cosmos-bg';
+    // Progressive-enhancement redirects for legacy #hash modal links
+    const hash = window.location.hash.toLowerCase();
+    if (hash === '#work') {
+      window.location.replace('/work/');
+    } else if (hash === '#intro' || hash === '#contact') {
+      window.location.replace('/about/');
+    }
+
+    // Toggle disclosure panels on click/tap for keyboard and touch users
+    document.querySelectorAll<HTMLButtonElement>('.reveal-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.reveal-item');
+        if (!item) return;
+        const open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
   </script>
 </BaseLayout>

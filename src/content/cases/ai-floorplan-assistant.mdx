@@ -1,0 +1,72 @@
+---
+title: "AI Floor Plan Assistant"
+titleZh: "AI 交互式平面助手"
+summary: "Constraint-guided interactive floor plan generation—translating complex Japanese building codes and spatial topology into controllable parameters steered by an LLM controller and frontend UI."
+summaryZh: "面向日本建筑法规与空间拓扑强约束场景，将规范转化为 Agent 可控约束条件，结合大模型控制器与前端交互，实现自然语言到空间平面方案的可控迭代。"
+period: "2026 – Present"
+periodZh: "2026 – 至今"
+domain: "Spatial AI · Interactive Design Tool"
+domainZh: "空间 AI · 交互式建筑设计助手"
+role: "Solution Design & Agent Workflow"
+roleZh: "方案设计、约束建模与 Agent 开发"
+stack: ["LLM Controller", "Agent Workflow", "Constraint Modeling", "Interactive UI"]
+diagramKey: "floorplan-agent"
+order: 1
+anonymized: true
+---
+
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+
+<ArchitectureDiagram diagramKey="floorplan-agent" />
+
+<div data-lang-only="en">
+  <h2>Problem Class</h2>
+  <p>
+    For a Japanese architectural firm, early-stage floor plan exploration must balance creative spatial intent against intricate regional building codes and adjacency requirements. Pure text-to-layout generation often yields plausible-looking yet unbuildable plans, while manual rule tuning feels slow and opaque to architects.
+  </p>
+
+  <h2>Core Engineering Challenges</h2>
+  <ul>
+    <li><strong>Formalizing tacit regulations</strong>: Complex Japanese building codes and spatial topology rules mix hard legal boundaries with soft design preferences that cannot simply be pasted into a single prompt.</li>
+    <li><strong>Steerability beyond chat</strong>: Architects do not want to roll the dice repeatedly with natural-language tweaks; they need direct ways to pin constraints, inspect trade-offs, and iterate locally without breaking valid rooms.</li>
+    <li><strong>Cross-cultural requirement framing</strong>: Delivering an AI assistant for an international design team required translating ambiguous studio habits into clear, verifiable system contracts between frontend interaction and backend reasoning.</li>
+  </ul>
+
+  <h2>Architecture &amp; Key Decisions</h2>
+  <ul>
+    <li><strong>LLM as controller, not geometry oracle</strong>: Instead of asking an LLM to emit final coordinates directly, the agent parses user intent into typed parameters and orchestrates structured constraint tools.</li>
+    <li><strong>Explicit code &amp; topology constraint layer</strong>: Modeled regulatory thresholds and room-adjacency graphs as deterministic checks so invalid layouts are filtered or surfaced with clear rationale rather than silently ignored.</li>
+    <li><strong>Closed-loop frontend interaction</strong>: Paired conversational intent with direct interactive controls, letting designers steer options through iterative revisions—directly extending the anti-"blind-box" interaction philosophy explored in my CMU thesis, <em>Shap-Explorer</em>.</li>
+  </ul>
+
+  <h2>Delivery &amp; Takeaways</h2>
+  <p>
+    This engagement sits squarely at the intersection of forward-deployed architecture and vertical AI systems: the hardest work is rarely calling a newer model, but translating a specialist's judgment and regulatory world into controllable interfaces that earn trust.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <h2>问题类型</h2>
+  <p>
+    面对某日本建筑事务所在方案前期的排布需求，设计师需要同时兼顾空间创意意图、复杂的日本建筑法规以及精细的房间邻接关系。纯粹的“文生平面图”往往外观看似合理却无法落地合规；而纯手工参数化配置对建筑师来说又过于繁琐不直观。
+  </p>
+
+  <h2>核心工程难点</h2>
+  <ul>
+    <li><strong>隐性法规与拓扑规则的形式化</strong>：建筑法规与空间逻辑同时包含刚性合规红线与柔性设计偏好，无法简单依赖单次 Prompt 塞入上下文解决。</li>
+    <li><strong>超越“对话框抽卡”的可控性</strong>：专业设计师需要锁定局部约束、理解方案取舍并进行局部微调，而不是每改一句话就推翻整张合理布局。</li>
+    <li><strong>跨语言、跨行业需求对齐</strong>：需要将国际设计团队相对感性的工作习惯，转化为前后端可验证的系统契约与交互协议。</li>
+  </ul>
+
+  <h2>架构设计与关键权衡</h2>
+  <ul>
+    <li><strong>让大模型担任控制器，而非几何预言机</strong>：不让 LLM 直接“盲画”最终坐标，而是由 Agent 将自然语言意图解析为结构化参数，再驱动底层工具与规则引擎完成求解。</li>
+    <li><strong>独立的法规与拓扑约束层</strong>：将法规阈值与邻接关系图沉淀为确定性约束条件，在生成环节进行硬/软校验并输出可追溯的约束依据。</li>
+    <li><strong>自然语言与前端画布的双向闭环</strong>：把对话意图与直接交互操作结合，让用户能够持续掌控迭代方向——这正是我硕士论文 <em>Shap-Explorer</em> 所探索的“打破盲盒式生成”范式在工业场景中的延续。</li>
+  </ul>
+
+  <h2>交付复盘与可迁移经验</h2>
+  <p>
+    这类项目的核心壁垒往往不在调用哪一个更新的模型，而在于如何把领域专家的隐性经验与法规体系，抽象为真正“控得住、改得了、敢交付”的人机协作系统。
+  </p>
+</div>

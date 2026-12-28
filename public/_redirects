@@ -5,3 +5,6 @@
 /pages/project-maze-game.html /projects/space-maze/ 301
 /pages/project-chair.html /projects/3d-printing-chair/ 301
 /pages/project-python-game.html /projects/doomsday-battle/ 301
+/blog /writing/ 301
+/blog/ /writing/ 301
+/blog/* /writing/:splat 301

@@ -1,0 +1,249 @@
+---
+import { Image } from 'astro:assets';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import { AUTHOR, SOCIAL_LINKS } from '../../config/site';
+import { DOCUMENTS } from '../../config/assets';
+import profileImg from '../../assets/images/figures/XH_profile04.jpg';
+---
+
+<DetailLayout
+  title="About — Xing (Zane) Hao"
+  description="Background, engineering trajectory, resume, and contact details for Xing (Zane) Hao."
+  activeNav="about"
+  pageTitleKey="about_title"
+  wide={true}
+>
+  <div class="site-container">
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div>
+        <h1 id="about-heading" class="page-title" data-i18n="about_heading">About</h1>
+        <p class="hero-role" style="margin-block-start: 0.55rem;" data-i18n="about_subtitle">
+          AI Solutions Architect · Product Engineer · Writer
+        </p>
+      </div>
+      <Image
+        src={profileImg}
+        alt="Xing (Zane) Hao portrait"
+        class="about-avatar"
+        loading="eager"
+      />
+    </section>
+
+    <section class="about-section" aria-labelledby="about-now-heading">
+      <h2 id="about-now-heading" data-i18n="about_now_heading">Now</h2>
+      <div class="about-prose">
+        <p data-i18n="about_now_p1">
+          I currently work as an Algorithm Engineer at Pinlan Technology in Shanghai, focusing on CAD automation architecture, multi-agent workflow design, project delivery, and patent writing across AEC, commercial interiors, and industrial engineering.
+        </p>
+        <p data-i18n="about_now_p2">
+          Across every stage of my career—from robotic fabrication kinematics to steerable Text-to-3D interfaces and constraint-grounded enterprise agents—my through-line has stayed consistent: translating messy, rule-heavy real-world problems into reliable, human-controllable systems.
+        </p>
+      </div>
+
+      <a class="intro-resume-card" href={DOCUMENTS.resumePage}>
+        <span class="intro-resume-icon" aria-hidden="true">
+          <span class="far fa-file-alt"></span>
+        </span>
+        <span class="intro-resume-copy">
+          <span class="intro-resume-title" data-i18n="intro_resume_title">Online Resume</span>
+          <span class="intro-resume-desc" data-i18n="intro_resume_desc">
+            Education, engineering experience, publications &amp; research
+          </span>
+        </span>
+        <span class="intro-resume-cta">
+          <span data-i18n="intro_resume_cta">View</span>
+          <span class="fas fa-arrow-right" aria-hidden="true"></span>
+        </span>
+      </a>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-trajectory-heading">
+      <h2 id="about-trajectory-heading" data-i18n="about_trajectory_heading">Trajectory</h2>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-period">2024.10 – Present</span>
+          <div class="timeline-body">
+            <h3>
+              <span data-lang-only="en">Algorithm Engineer</span>
+              <span data-lang-only="zh" style="display:none">算法工程师</span>
+            </h3>
+            <p class="timeline-org">
+              <span data-lang-only="en">Pinlan Technology · Shanghai</span>
+              <span data-lang-only="zh" style="display:none">品览（杭州）科技有限公司 · 上海</span>
+            </p>
+            <p class="timeline-desc">
+              <span data-lang-only="en">
+                CAD automation systems, multi-agent workflow design and delivery (MEP drawing pipelines, code-constrained floor plan agent, 100k-word industrial feasibility reports), project management, and patent writing.
+              </span>
+              <span data-lang-only="zh" style="display:none">
+                CAD 自动化系统架构与核心算法开发，多 Agent 工作流设计与落地（MEP 自动出图、法规约束平面设计助手、十万字级工业可研报告），项目管理与专利撰写。
+              </span>
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-period">2022.08 – 2024.05</span>
+          <div class="timeline-body">
+            <h3>
+              <span data-lang-only="en">M.S. in Computational Design</span>
+              <span data-lang-only="zh" style="display:none">计算设计硕士 (MSCD)</span>
+            </h3>
+            <p class="timeline-org">
+              <span data-lang-only="en">Carnegie Mellon University · Pittsburgh</span>
+              <span data-lang-only="zh" style="display:none">卡内基梅隆大学 · 匹兹堡</span>
+            </p>
+            <p class="timeline-desc">
+              <span data-lang-only="en">
+                Master's thesis Shap-Explorer: human-controllable Text-to-3D generation interfaces moving beyond blind-box prompting.
+              </span>
+              <span data-lang-only="zh" style="display:none">
+                硕士论文 Shap-Explorer：研究打破“盲盒式生成”的可控 Text-to-3D 人机交互界面与参数调控机制。
+              </span>
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-period">2020.11 – 2022.06</span>
+          <div class="timeline-body">
+            <h3>
+              <span data-lang-only="en">R&amp;D Engineer</span>
+              <span data-lang-only="zh" style="display:none">研发工程师</span>
+            </h3>
+            <p class="timeline-org">
+              <span data-lang-only="en">Fab-Union · Shanghai</span>
+              <span data-lang-only="zh" style="display:none">上海一造科技有限公司 Fab-Union · 上海</span>
+            </p>
+            <p class="timeline-desc">
+              <span data-lang-only="en">
+                Robotic construction craft R&amp;D (3D printing, parametric brick-laying, carbon fiber winding), ABB RAPID kinematics programming, and granted patent CN112746386B.
+              </span>
+              <span data-lang-only="zh" style="display:none">
+                建筑机器人工艺研发（3D 打印、参数化砌砖、碳纤维编织）、ABB RAPID 空间运动控制编程，已获授权专利 CN112746386B。
+              </span>
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-period">2015.09 – 2020.06</span>
+          <div class="timeline-body">
+            <h3>
+              <span data-lang-only="en">Bachelor of Architecture</span>
+              <span data-lang-only="zh" style="display:none">建筑学学士</span>
+            </h3>
+            <p class="timeline-org">
+              <span data-lang-only="en">Tongji University · Shanghai</span>
+              <span data-lang-only="zh" style="display:none">同济大学 · 上海</span>
+            </p>
+            <p class="timeline-desc">
+              <span data-lang-only="en">
+                Groundwork in spatial geometry, structural reasoning, parametric design, and digital fabrication; Golden Prize, Chinese Environmental Design Award (2020).
+              </span>
+              <span data-lang-only="zh" style="display:none">
+                空间几何、结构逻辑、参数化设计与数字建造训练；获第六届中国人居环境设计学年奖金奖（2020）。
+              </span>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-beyond-heading">
+      <h2 id="about-beyond-heading" data-i18n="about_beyond_heading">Beyond Engineering</h2>
+      <div class="about-prose">
+        <p data-i18n="about_beyond_p">
+          Outside system architecture, I write to think—covering engineering practice, observations on how AI reshapes work and society, and occasional poems. I also keep a quiet photography archive on 500px.
+        </p>
+      </div>
+      <div class="tier-action-row">
+        <a
+          href={DOCUMENTS.portfolioPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <span class="far fa-file-pdf" aria-hidden="true"></span>
+          <span data-i18n="contact_portfolio_download">Digital Fabrication Portfolio (PDF)</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-contact-heading">
+      <h2 id="about-contact-heading" data-i18n="about_contact_heading">Connect</h2>
+      <div class="contact-row">
+        <span class="email-display">{AUTHOR.emailDisplay}</span>
+        <button
+          type="button"
+          id="copy-email-btn"
+          class="btn btn-secondary"
+          data-user={AUTHOR.emailUser}
+          data-domain={AUTHOR.emailDomain}
+          data-i18n="about_copy_email"
+        >
+          Copy email
+        </button>
+        <span id="copy-email-status" class="copy-status" aria-live="polite"></span>
+      </div>
+
+      <ul class="social-links">
+        {
+          SOCIAL_LINKS.map((link) => (
+            <li
+              data-lang-only={link.langOnly}
+              style={link.langOnly === 'zh' ? 'display:none' : undefined}
+            >
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link-item"
+              >
+                <span class={link.iconClass} aria-hidden="true" />
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    import { getTranslation } from '../../scripts/i18n';
+
+    const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('copy-email-status');
+
+    if (copyBtn && statusEl) {
+      let timer: number | undefined;
+      copyBtn.addEventListener('click', async () => {
+        const user = copyBtn.dataset.user || '';
+        const domain = copyBtn.dataset.domain || '';
+        const address = `${user}@${domain}`;
+        const t = getTranslation();
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(address);
+          } else {
+            const input = document.createElement('input');
+            input.value = address;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+          }
+          statusEl.textContent = t.about_email_copied;
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            statusEl.textContent = '';
+          }, 3000);
+        } catch {
+          statusEl.textContent = address;
+        }
+      });
+    }
+  </script>
+</DetailLayout>

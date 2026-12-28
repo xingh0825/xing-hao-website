@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+
+export async function getStaticPaths() {
+  const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+  return cases.map((item, idx) => ({
+    params: { slug: item.id },
+    props: {
+      item,
+      prevCase: cases[idx - 1] ?? null,
+      nextCase: cases[idx + 1] ?? null,
+    },
+  }));
+}
+
+const { item, prevCase, nextCase } = Astro.props;
+const { Content } = await render(item);
+const { title, titleZh, summary, period, periodZh, domain, domainZh, role, roleZh, stack, anonymized } = item.data;
+---
+
+<DetailLayout
+  title={`${title} — Work`}
+  description={summary}
+  activeNav="work"
+  backHref="/work/"
+  backLabelKey="work_back"
+  backFallback="Back to Work"
+  ogType="article"
+>
+  <div class="detail-container" style="margin-block-start: 0.5rem;">
+    <article class="detail-surface">
+      <header class="detail-header">
+        {
+          anonymized && (
+            <div style="margin-block-end: 0.85rem;">
+              <span class="badge-anonymized" data-i18n="work_case_badge">
+                Industry Case · Anonymized
+              </span>
+            </div>
+          )
+        }
+        <h1>
+          <span data-lang-only="en">{title}</span>
+          <span data-lang-only="zh" style="display:none">{titleZh}</span>
+        </h1>
+      </header>
+
+      <dl class="case-meta-grid">
+        <div class="case-meta-item">
+          <dt data-i18n="case_period">Period</dt>
+          <dd>
+            <span data-lang-only="en">{period}</span>
+            <span data-lang-only="zh" style="display:none">{periodZh}</span>
+          </dd>
+        </div>
+        <div class="case-meta-item">
+          <dt data-i18n="case_domain">Domain</dt>
+          <dd>
+            <span data-lang-only="en">{domain}</span>
+            <span data-lang-only="zh" style="display:none">{domainZh}</span>
+          </dd>
+        </div>
+        <div class="case-meta-item">
+          <dt data-i18n="case_role">Role</dt>
+          <dd>
+            <span data-lang-only="en">{role}</span>
+            <span data-lang-only="zh" style="display:none">{roleZh}</span>
+          </dd>
+        </div>
+        <div class="case-meta-item">
+          <dt data-i18n="case_stack">Core Stack</dt>
+          <dd>{stack.join(' · ')}</dd>
+        </div>
+      </dl>
+
+      {
+        anonymized && (
+          <p class="notice-box" data-i18n="case_anonymized_note">
+            This retrospective is intentionally anonymized to respect client confidentiality. It documents general system architecture patterns, engineering trade-offs, and transferable methodologies rather than proprietary data or visual deliverables.
+          </p>
+        )
+      }
+
+      <div class="detail-body">
+        <Content />
+      </div>
+
+      {
+        (prevCase || nextCase) && (
+          <nav class="post-nav" aria-label="Case study navigation">
+            {prevCase && (
+              <a href={`/work/${prevCase.id}/`}>
+                <span class="post-nav-label" data-i18n="case_prev">Previous Case</span>
+                <span class="post-nav-title">
+                  <span data-lang-only="en">{prevCase.data.title}</span>
+                  <span data-lang-only="zh" style="display:none">{prevCase.data.titleZh}</span>
+                </span>
+              </a>
+            )}
+            {nextCase && (
+              <a href={`/work/${nextCase.id}/`}>
+                <span class="post-nav-label" data-i18n="case_next">Next Case</span>
+                <span class="post-nav-title">
+                  <span data-lang-only="en">{nextCase.data.title}</span>
+                  <span data-lang-only="zh" style="display:none">{nextCase.data.titleZh}</span>
+                </span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+  </div>
+</DetailLayout>
