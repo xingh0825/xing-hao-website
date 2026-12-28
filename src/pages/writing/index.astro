@@ -68,7 +68,11 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
         {
           posts.map((post) => {
             const minutes = estimateReadMinutes(post.body);
-            const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+            const dateStr = post.data.displayDate ?? post.data.pubDate.toISOString().slice(0, 10);
+            const dateTimeAttr = post.data.displayDate
+              ? post.data.displayDate.replace(/\./g, '-')
+              : post.data.pubDate.toISOString();
+            const postLangAttr = post.data.lang === 'zh' ? 'zh-CN' : 'en';
             const label = catLabels[post.data.category];
             return (
               <a
@@ -78,7 +82,7 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
                 data-lang={post.data.lang}
               >
                 <div class="writing-item-header">
-                  <time class="writing-preview-date" datetime={post.data.pubDate.toISOString()}>
+                  <time class="writing-preview-date" datetime={dateTimeAttr}>
                     {dateStr}
                   </time>
                   <span class="cat-badge" data-cat={post.data.category}>
@@ -92,8 +96,8 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
                     </span>
                   )}
                 </div>
-                <h2>{post.data.title}</h2>
-                {post.data.description && <p>{post.data.description}</p>}
+                <h2 lang={postLangAttr}>{post.data.title}</h2>
+                {post.data.description && <p lang={postLangAttr}>{post.data.description}</p>}
               </a>
             );
           })
@@ -144,7 +148,8 @@ const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }>
         const cat = item.dataset.category || '';
         const lang = item.dataset.lang || '';
         const matchCat = activeCat === 'all' || cat === activeCat;
-        const matchLang = activeLang === 'all' || lang === activeLang;
+        const matchLang =
+          activeLang === 'all' || lang === activeLang || (activeLang === 'en' && cat === 'poetry');
         const show = matchCat && matchLang;
         item.hidden = !show;
         if (show) visible++;

@@ -173,11 +173,6 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
           }
         </div>
 
-        <div class="channel-buttons-bar">
-          <a href="/work/#cases" class="tag-pill" data-i18n="work_cat_systems">AI Systems</a>
-          <a href="/work/#research" class="tag-pill" data-i18n="work_cat_research">Research</a>
-          <a href="/work/#foundations" class="tag-pill" data-i18n="work_cat_foundations">Foundations</a>
-        </div>
       </section>
 
       <!-- Recent Writing -->
@@ -215,28 +210,34 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
         <div class="minimal-list">
           {
             recentPosts.map((post) => {
-              const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+              const dateStr = post.data.displayDate ?? post.data.pubDate.toISOString().slice(0, 10);
+              const dateTimeAttr = post.data.displayDate
+                ? post.data.displayDate.replace(/\./g, '-')
+                : post.data.pubDate.toISOString();
+              const postLangAttr = post.data.lang === 'zh' ? 'zh-CN' : 'en';
               return (
                 <a href={`/writing/${post.id}/`} class="minimal-row">
                   <div class="minimal-row-head">
-                    <time class="minimal-row-date" datetime={post.data.pubDate.toISOString()}>
+                    <time class="minimal-row-date" datetime={dateTimeAttr}>
                       {dateStr}
                     </time>
-                    <span class="minimal-row-title">{post.data.title}</span>
-                    <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M6 3.5L10.5 8L6 12.5"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
+                    <span class="minimal-row-title" lang={postLangAttr}>{post.data.title}</span>
+                    {post.data.description && (
+                      <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M6 3.5L10.5 8L6 12.5"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
                   </div>
                   {post.data.description && (
                     <div class="reveal-panel">
                       <div class="reveal-panel-inner">
-                        <p class="minimal-row-desc">{post.data.description}</p>
+                        <p class="minimal-row-desc" lang={postLangAttr}>{post.data.description}</p>
                       </div>
                     </div>
                   )}
@@ -244,12 +245,6 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
               );
             })
           }
-        </div>
-
-        <div class="channel-buttons-bar">
-          <a href="/writing/?cat=tech" class="tag-pill" data-i18n="writing_cat_tech">Tech</a>
-          <a href="/writing/?cat=essay" class="tag-pill" data-i18n="writing_cat_essay">Essays</a>
-          <a href="/writing/?cat=poetry" class="tag-pill" data-i18n="writing_cat_poetry">Poetry</a>
         </div>
       </section>
     </div>

@@ -52,6 +52,7 @@ const writing = defineCollection({
       description: z.string().default(''),
       category: z.enum(['tech', 'essay', 'poetry']),
       pubDate: z.coerce.date(),
+      displayDate: z.string().optional(),
       updatedDate: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]),
       lang: z.enum(['en', 'zh']).default('zh'),

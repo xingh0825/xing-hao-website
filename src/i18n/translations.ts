@@ -34,9 +34,6 @@ export interface TranslationDict {
   work_research_heading: string;
   work_foundations_heading: string;
   work_foundations_sub: string;
-  work_cat_systems: string;
-  work_cat_research: string;
-  work_cat_foundations: string;
   work_portfolio_link: string;
   work_back: string;
   case_period: string;
@@ -135,9 +132,6 @@ export const translations: Record<Lang, TranslationDict> = {
     work_research_heading: 'Research',
     work_foundations_heading: 'Foundations',
     work_foundations_sub: 'Computational design & robotic fabrication (2018 – 2022).',
-    work_cat_systems: 'AI Systems',
-    work_cat_research: 'Research',
-    work_cat_foundations: 'Foundations',
     work_portfolio_link: 'Digital Fabrication Portfolio (PDF)',
     work_back: 'Back to Work',
     case_period: 'Period',
@@ -240,9 +234,6 @@ export const translations: Record<Lang, TranslationDict> = {
     work_research_heading: '研究',
     work_foundations_heading: '早期基础',
     work_foundations_sub: '计算设计与机械臂智能建造（2018 – 2022）。',
-    work_cat_systems: 'AI 系统',
-    work_cat_research: '研究',
-    work_cat_foundations: '早期',
     work_portfolio_link: '数字建造作品集（PDF）',
     work_back: '返回实践',
     case_period: '周期',

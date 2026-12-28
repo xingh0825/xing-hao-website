@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, category, pubDate, updatedDate, tags, lang, location, cover } = post.data;
+const { title, description, category, pubDate, displayDate, updatedDate, tags, lang, location, cover } = post.data;
 const ogCover = cover ? await getImage({ src: cover, width: 1200, format: 'jpeg' }) : undefined;
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
@@ -31,7 +31,8 @@ const words = (post.body || '').trim().split(/\s+/).length;
 const chars = (post.body || '').replace(/\s+/g, '').length;
 const minutes = Math.max(1, Math.round(Math.max(words / 200, chars / 400)));
 
-const dateStr = pubDate.toISOString().slice(0, 10);
+const dateStr = displayDate ?? pubDate.toISOString().slice(0, 10);
+const dateTimeAttr = displayDate ? displayDate.replace(/\./g, '-') : pubDate.toISOString();
 const catLabels: Record<'tech' | 'essay' | 'poetry', { en: string; zh: string }> = {
   tech: { en: 'Tech', zh: '技术' },
   essay: { en: 'Essays', zh: '思考' },
@@ -70,7 +71,7 @@ const bodyClass = isPoetry
           </span>
           {!isPoetry && (
             <>
-              <time datetime={pubDate.toISOString()}>{dateStr}</time>
+              <time datetime={dateTimeAttr}>{dateStr}</time>
               {updatedDate && (
                 <span>Updated: {updatedDate.toISOString().slice(0, 10)}</span>
               )}
@@ -114,7 +115,7 @@ const bodyClass = isPoetry
       {
         isPoetry && (
           <footer class="poetry-colophon">
-            <time datetime={pubDate.toISOString()}>{dateStr}</time>
+            <time datetime={dateTimeAttr}>{dateStr}</time>
             {location && <span>{location}</span>}
           </footer>
         )
