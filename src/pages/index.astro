@@ -51,12 +51,11 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
 
               <div class="reveal-panel">
                 <div class="reveal-panel-inner">
-                  <p class="eyebrow" data-i18n="hero_eyebrow">Shanghai · Bilingual (EN / ZH)</p>
                   <p class="hero-bio" data-i18n="hero_bio">
-                    Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.
+                    For high-complexity, rule-bound domains, I pair LLM orchestration with deterministic engineering interfaces—moving beyond blind-box generation to deliver reliable, human-controllable AI systems and automation workflows end to end.
                   </p>
                   <p class="trajectory-strip" data-i18n="hero_trajectory">
-                    Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems
+                    Tongji B.Arch → Robotic Fabrication → CMU Computational Design → Industrial AI Systems
                   </p>
                 </div>
               </div>
@@ -71,86 +70,6 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
               loading="eager"
               fetchpriority="high"
             />
-          </div>
-        </div>
-      </section>
-
-      <!-- Core Focus -->
-      <section class="home-section" aria-label="Core Focus">
-        <div class="focus-grid">
-          <div class="focus-card reveal-item">
-            <span class="focus-index">01</span>
-            <h3>
-              <button type="button" class="reveal-trigger" aria-expanded="false">
-                <span data-i18n="focus_1_title">Problem Framing &amp; End-to-End Delivery</span>
-                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M6 3.5L10.5 8L6 12.5"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </h3>
-            <div class="reveal-panel">
-              <div class="reveal-panel-inner">
-                <p data-i18n="focus_1_desc">
-                  Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="focus-card reveal-item">
-            <span class="focus-index">02</span>
-            <h3>
-              <button type="button" class="reveal-trigger" aria-expanded="false">
-                <span data-i18n="focus_2_title">Constraint-Grounded AI &amp; Multi-Agent Systems</span>
-                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M6 3.5L10.5 8L6 12.5"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </h3>
-            <div class="reveal-panel">
-              <div class="reveal-panel-inner">
-                <p data-i18n="focus_2_desc">
-                  Pairing probabilistic LLM orchestration with deterministic engineering interfaces, building codes, spatial topology, and stateful validation gates.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="focus-card reveal-item">
-            <span class="focus-index">03</span>
-            <h3>
-              <button type="button" class="reveal-trigger" aria-expanded="false">
-                <span data-i18n="focus_3_title">Controllable Human-AI Interaction</span>
-                <svg class="reveal-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M6 3.5L10.5 8L6 12.5"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </h3>
-            <div class="reveal-panel">
-              <div class="reveal-panel-inner">
-                <p data-i18n="focus_3_desc">
-                  Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -176,13 +95,13 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
             <div class="reveal-panel">
               <div class="reveal-panel-inner">
                 <p class="section-sub" data-i18n="selected_work_sub">
-                  Anonymized industrial AI architectures and controllable design research.
+                  Industrial AI architectures and controllable design research.
                 </p>
               </div>
             </div>
           </div>
           <a href="/work/" class="section-link">
-            <span data-i18n="selected_work_all">Explore all work &amp; foundations</span>
+            <span data-i18n="selected_work_all">View all</span>
             <span class="fas fa-arrow-right" aria-hidden="true"></span>
           </a>
         </div>
@@ -282,13 +201,13 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
             <div class="reveal-panel">
               <div class="reveal-panel-inner">
                 <p class="section-sub" data-i18n="recent_writing_sub">
-                  Technical notes, reflections on technology and society, and occasional poetry.
+                  Engineering notes, reflections, and poetry.
                 </p>
               </div>
             </div>
           </div>
           <a href="/writing/" class="section-link">
-            <span data-i18n="recent_writing_all">Browse all writing</span>
+            <span data-i18n="recent_writing_all">View all</span>
             <span class="fas fa-arrow-right" aria-hidden="true"></span>
           </a>
         </div>

@@ -12,18 +12,10 @@ export interface TranslationDict {
   nav_about: string;
   nav_resume: string;
 
-  hero_eyebrow: string;
   hero_name: string;
   hero_role: string;
   hero_bio: string;
   hero_trajectory: string;
-
-  focus_1_title: string;
-  focus_1_desc: string;
-  focus_2_title: string;
-  focus_2_desc: string;
-  focus_3_title: string;
-  focus_3_desc: string;
 
   selected_work_heading: string;
   selected_work_sub: string;
@@ -117,31 +109,20 @@ export const translations: Record<Lang, TranslationDict> = {
     nav_about: 'About',
     nav_resume: 'Resume',
 
-    hero_eyebrow: 'Shanghai · Bilingual (EN / ZH)',
     hero_name: 'Xing (Zane) Hao',
     hero_role: 'AI Solutions Architect & Product Engineer',
     hero_bio:
-      'Translating high-complexity, rule-bound domain problems into reliable, human-controllable AI systems and engineering automation workflows.',
+      'For high-complexity, rule-bound domains, I pair LLM orchestration with deterministic engineering interfaces—moving beyond blind-box generation to deliver reliable, human-controllable AI systems and automation workflows end to end.',
     hero_trajectory:
-      'Tongji B.Arch → Fab-Union Robotics → CMU Computational Design → Industrial AI Systems',
-
-    focus_1_title: 'Problem Framing & End-to-End Delivery',
-    focus_1_desc:
-      'Turning ambiguous enterprise needs into structured architectures—bridging domain experts, product logic, and production rollout across industries.',
-    focus_2_title: 'Constraint-Grounded AI & Multi-Agent Systems',
-    focus_2_desc:
-      'Pairing probabilistic LLM orchestration with deterministic engineering interfaces, building codes, spatial topology, and stateful validation gates.',
-    focus_3_title: 'Controllable Human-AI Interaction',
-    focus_3_desc:
-      'Moving beyond blind-box prompting toward steerable interfaces where domain specialists can inspect, constrain, and refine AI outputs.',
+      'Tongji B.Arch → Robotic Fabrication → CMU Computational Design → Industrial AI Systems',
 
     selected_work_heading: 'Work',
-    selected_work_sub: 'Anonymized industrial AI architectures and controllable design research.',
-    selected_work_all: 'Explore all work & foundations',
+    selected_work_sub: 'Industrial AI architectures and controllable design research.',
+    selected_work_all: 'View all',
 
     recent_writing_heading: 'Writing',
-    recent_writing_sub: 'Technical notes, reflections on technology and society, and occasional poetry.',
-    recent_writing_all: 'Browse all writing',
+    recent_writing_sub: 'Engineering notes, reflections, and poetry.',
+    recent_writing_all: 'View all',
 
     work_title: 'Work — Xing (Zane) Hao',
     work_heading: 'Work',
@@ -151,8 +132,8 @@ export const translations: Record<Lang, TranslationDict> = {
     work_cases_sub:
       'Anonymized architecture retrospectives from enterprise delivery (2024 – Present). No client names, proprietary data, or internal screenshots are disclosed.',
     work_case_badge: 'Industry Case · Anonymized',
-    work_research_heading: 'Research Anchor',
-    work_foundations_heading: 'Earlier Foundations',
+    work_research_heading: 'Research',
+    work_foundations_heading: 'Foundations',
     work_foundations_sub: 'Computational design & robotic fabrication (2018 – 2022).',
     work_cat_systems: 'AI Systems',
     work_cat_research: 'Research',
@@ -233,31 +214,20 @@ export const translations: Record<Lang, TranslationDict> = {
     nav_about: '关于',
     nav_resume: '简历',
 
-    hero_eyebrow: '上海 · 中英双语',
     hero_name: '郝行',
     hero_role: 'AI 解决方案架构师 · 产品工程师',
     hero_bio:
-      '将高复杂度、强约束的专业领域问题，转化为可靠、人机可控的 AI 系统与工程自动化工作流。',
+      '面向高复杂度、强约束的行业场景，将大模型编排与确定性工程接口结合，跨越“盲盒生成”，主导从需求定义到生产落地的可靠、人机可控 AI 系统与自动化工作流。',
     hero_trajectory:
-      '同济建筑学 → 一造科技机械臂建造 → CMU 计算设计 → 工业级 AI 系统',
-
-    focus_1_title: '问题定义与端到端交付',
-    focus_1_desc:
-      '面对模糊复杂的企业业务需求，连接行业专家、产品逻辑与工程架构，主导从原型验证到跨行业生产落地的全链路交付。',
-    focus_2_title: '强约束 AI 与多 Agent 系统',
-    focus_2_desc:
-      '将概率性大模型编排与确定性工程接口（CAD、建筑法规、空间拓扑与状态机校验网关）结合，攻克高专业门槛场景的可靠性难题。',
-    focus_3_title: '人机可控交互范式',
-    focus_3_desc:
-      '超越对话框与“盲盒生成”，为专业领域用户设计可约束、可干预、可精细迭代的智能工具与协作体验。',
+      '同济建筑学 → 机械臂建造 → CMU 计算设计 → 工业级 AI 系统',
 
     selected_work_heading: '实践',
-    selected_work_sub: '脱敏后的工业级 AI 架构复盘与可控 AI 交互研究。',
-    selected_work_all: '查看全部实践与早期基础',
+    selected_work_sub: '工业级 AI 架构实践与可控交互研究。',
+    selected_work_all: '查看全部',
 
     recent_writing_heading: '写作',
-    recent_writing_sub: '记录技术实践、社会思考与日常诗歌。',
-    recent_writing_all: '浏览全部写作',
+    recent_writing_sub: '技术笔记、社会思考与诗歌。',
+    recent_writing_all: '查看全部',
 
     work_title: '实践 — 郝行',
     work_heading: '实践',
@@ -267,14 +237,14 @@ export const translations: Record<Lang, TranslationDict> = {
     work_cases_sub:
       '2024 至今的企业交付架构复盘（已严格脱敏）。不涉及任何客户名称、真实业务数据或内部界面截图。',
     work_case_badge: '工业实践 · 脱敏',
-    work_research_heading: '研究锚点',
-    work_foundations_heading: '早期基石',
+    work_research_heading: '研究',
+    work_foundations_heading: '早期基础',
     work_foundations_sub: '计算设计与机械臂智能建造（2018 – 2022）。',
-    work_cat_systems: '工业 AI 架构',
-    work_cat_research: '研究锚点',
-    work_cat_foundations: '早期基石',
+    work_cat_systems: 'AI 系统',
+    work_cat_research: '研究',
+    work_cat_foundations: '早期',
     work_portfolio_link: '数字建造作品集（PDF）',
-    work_back: '返回实践列表',
+    work_back: '返回实践',
     case_period: '周期',
     case_domain: '领域',
     case_role: '角色',
@@ -295,7 +265,7 @@ export const translations: Record<Lang, TranslationDict> = {
     writing_cat_tech: '技术',
     writing_cat_essay: '思考',
     writing_cat_poetry: '诗歌',
-    writing_back: '返回写作列表',
+    writing_back: '返回写作',
     writing_toc: '目录',
     writing_prev: '上一篇',
     writing_next: '下一篇',

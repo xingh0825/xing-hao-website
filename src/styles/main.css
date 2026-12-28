@@ -378,14 +378,7 @@ html:lang(zh-CN) .site-footer-motto {
   opacity: 1;
 }
 
-/* Subtle Eyebrow & Buttons */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+/* Buttons */
 
 .btn {
   display: inline-flex;
@@ -466,7 +459,7 @@ html:lang(zh-CN) .site-footer-motto {
 
 /* Homepage Hero */
 .hero {
-  padding-block: clamp(3.5rem, 9vw, 6.75rem) clamp(2.75rem, 6vw, 4.5rem);
+  padding-block: clamp(3.25rem, 8vw, 5.5rem) clamp(2.5rem, 5vw, 3.75rem);
 }
 
 .hero-layout {
@@ -482,7 +475,7 @@ html:lang(zh-CN) .site-footer-motto {
 }
 
 .hero-name {
-  margin-block-start: 0.65rem;
+  margin-block-start: 0;
   font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -519,14 +512,6 @@ html:lang(zh-CN) .hero-name {
   line-height: 1.6;
   color: var(--text-muted);
   overflow-wrap: break-word;
-}
-
-.hero-actions {
-  margin-block-start: 1.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem 0.9rem;
 }
 
 .hero-avatar-wrap {
@@ -588,64 +573,6 @@ html:lang(zh-CN) .section-heading {
   font-size: 0.95rem;
   color: var(--text-secondary);
   max-inline-size: 58ch;
-}
-
-/* Core Focus Grid */
-.focus-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  align-items: start;
-}
-
-@media (max-width: 880px) {
-  .focus-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.focus-card {
-  padding: 1.35rem 1.45rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-@media (min-width: 881px) {
-  .focus-card {
-    min-block-size: 8rem;
-  }
-}
-
-.focus-card:hover,
-.focus-card:focus-within,
-.focus-card.is-open {
-  border-color: var(--border-strong);
-  background: var(--bg-card-hover);
-}
-
-.focus-index {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.focus-card h3 {
-  font-size: 1.06rem;
-  font-weight: 600;
-  line-height: 1.38;
-}
-
-.focus-card p {
-  font-size: 0.92rem;
-  line-height: 1.68;
-  color: var(--text-secondary);
 }
 
 /* Work / Case Cards Grid */
@@ -747,54 +674,12 @@ html:lang(zh-CN) .section-heading {
   border: 1px solid var(--border-subtle);
 }
 
-/* Writing Preview List (Homepage) */
-.writing-preview-list {
-  display: flex;
-  flex-direction: column;
-  border-block-start: 1px solid var(--border-subtle);
-}
-
-.writing-preview-row {
-  display: grid;
-  grid-template-columns: 7rem auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.35rem 1.1rem;
-  padding-block: 1.1rem;
-  border-block-end: 1px solid var(--border-subtle);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-  transition: background-color 0.18s ease, padding-inline 0.18s ease;
-}
-
-.writing-preview-row:hover {
-  background: rgba(255, 255, 255, 0.03);
-  padding-inline: 0.6rem;
-}
-
+/* Writing Preview Date (used on /writing/) */
 .writing-preview-date {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-}
-
-.writing-preview-title {
-  font-size: 1.02rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.writing-channels-bar {
-  margin-block-start: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-@media (max-width: 640px) {
-  .writing-preview-row {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
 }
 
 /* /work/ Page Tiers */
@@ -1291,7 +1176,7 @@ html:lang(zh-CN) .page-title {
 
 .minimal-row-head {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 8.25rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.35rem 1.25rem;
 }
@@ -1311,7 +1196,7 @@ html:lang(zh-CN) .page-title {
 }
 
 .minimal-row-desc {
-  padding-inline-start: 8.75rem;
+  padding-inline-start: 9.5rem;
   padding-inline-end: 1.5rem;
   font-size: 0.92rem;
   line-height: 1.65;
