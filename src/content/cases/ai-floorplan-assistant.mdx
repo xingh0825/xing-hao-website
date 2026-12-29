@@ -1,15 +1,15 @@
 ---
-title: "AI Floor Plan Assistant"
-titleZh: "AI 交互式平面助手"
-summary: "Constraint-guided interactive floor plan generation—translating complex Japanese building codes and spatial topology into controllable parameters steered by an LLM controller and frontend UI."
-summaryZh: "面向日本建筑法规与空间拓扑强约束场景，将规范转化为 Agent 可控约束条件，结合大模型控制器与前端交互，实现自然语言到空间平面方案的可控迭代。"
+title: "Constrained Spatial Engine"
+titleZh: "空间排布与改图引擎"
+summary: "Constrained residential layout generation and interactive revision—pairing deterministic solving, declarative state rewrites, and validation gates for controllable floor-plan iteration."
+summaryZh: "面向强法规与模数约束的住宅平面设计，结合确定性求解、声明式改写与校验网关，实现多方案冷启动与可控精修。"
 period: "2026 – Present"
 periodZh: "2026 – 至今"
-domain: "Spatial AI · Interactive Design Tool"
-domainZh: "空间 AI · 交互式建筑设计助手"
-role: "Solution Design & Agent Workflow"
-roleZh: "方案设计、约束建模与 Agent 开发"
-stack: ["LLM Controller", "Agent Workflow", "Constraint Modeling", "Interactive UI"]
+domain: "Spatial Computing · CAD"
+domainZh: "空间计算与辅助设计"
+role: "Solution Design & Spatial Engine"
+roleZh: "方案设计、约束建模与引擎开发"
+stack: ["Python", "FastAPI", "MCP", "CAD API", "Constraint Modeling"]
 diagramKey: "floorplan-agent"
 order: 1
 anonymized: true
@@ -22,51 +22,51 @@ import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 <div data-lang-only="en">
   <h2>Problem Class</h2>
   <p>
-    For a Japanese architectural firm, early-stage floor plan exploration must balance creative spatial intent against intricate regional building codes and adjacency requirements. Pure text-to-layout generation often yields plausible-looking yet unbuildable plans, while manual rule tuning feels slow and opaque to architects.
+    Residential floor plans must satisfy setback envelopes, modular grids, vertical alignment, and circulation connectivity simultaneously. Single-shot LLM generation easily produces invalid geometry, while hard-coded scripts struggle with multi-turn conversational edits, leaving initial generation and interactive refinement disconnected.
   </p>
 
   <h2>Core Engineering Challenges</h2>
   <ul>
-    <li><strong>Formalizing tacit regulations</strong>: Complex Japanese building codes and spatial topology rules mix hard legal boundaries with soft design preferences that cannot simply be pasted into a single prompt.</li>
-    <li><strong>Steerability beyond chat</strong>: Architects do not want to roll the dice repeatedly with natural-language tweaks; they need direct ways to pin constraints, inspect trade-offs, and iterate locally without breaking valid rooms.</li>
-    <li><strong>Cross-cultural requirement framing</strong>: Delivering an AI assistant for an international design team required translating ambiguous studio habits into clear, verifiable system contracts between frontend interaction and backend reasoning.</li>
+    <li><strong>Multi-constraint coupling</strong>: Small local tweaks can trigger cascading overlaps, floating spaces, or broken circulation.</li>
+    <li><strong>State drift between intent and geometry</strong>: Letting probabilistic models edit coordinates directly causes geometric drift and out-of-sync dialogue feedback.</li>
+    <li><strong>Dual-state consistency</strong>: Asynchronous sync between local version history and a remote canvas requires reliable state reconciliation across frequent edits and undo/redo.</li>
   </ul>
 
   <h2>Architecture &amp; Key Decisions</h2>
   <ul>
-    <li><strong>LLM as controller, not geometry oracle</strong>: Instead of asking an LLM to emit final coordinates directly, the agent parses user intent into typed parameters and orchestrates structured constraint tools.</li>
-    <li><strong>Explicit code &amp; topology constraint layer</strong>: Modeled regulatory thresholds and room-adjacency graphs as deterministic checks so invalid layouts are filtered or surfaced with clear rationale rather than silently ignored.</li>
-    <li><strong>Closed-loop frontend interaction</strong>: Paired conversational intent with direct interactive controls, letting designers steer options through iterative revisions—directly extending the anti-"blind-box" interaction philosophy explored in my CMU thesis, <em>Shap-Explorer</em>.</li>
+    <li><strong>Clear LLM vs. rule boundary</strong>: The LLM produces only high-level layout intent and atomic edit commands; constraint solving, rigid-body preservation, and multi-stage geometric repair run deterministically in code.</li>
+    <li><strong>Declarative state across generation and editing</strong>: A single declarative layout model unifies cold-start generation and multi-turn edits, with staged validation gates separating draft tolerances from publishable output.</li>
+    <li><strong>Local source of truth with reliable rollback</strong>: Local version storage governs state via deduplication, optimistic locking, and bi-directional rollback to the remote canvas, keeping responses aligned with actual geometry.</li>
   </ul>
 
   <h2>Delivery &amp; Takeaways</h2>
   <p>
-    This engagement sits squarely at the intersection of forward-deployed architecture and vertical AI systems: the hardest work is rarely calling a newer model, but translating a specialist's judgment and regulatory world into controllable interfaces that earn trust.
+    In rule-heavy design domains, use LLMs for intent parsing and exploration while relying on declarative state, deterministic repair, and hard validation gates to guarantee geometric correctness.
   </p>
 </div>
 
 <div data-lang-only="zh" style="display:none">
-  <h2>问题类型</h2>
+  <h2>问题定义</h2>
   <p>
-    面对某日本建筑事务所在方案前期的排布需求，设计师需要同时兼顾空间创意意图、复杂的日本建筑法规以及精细的房间邻接关系。纯粹的“文生平面图”往往外观看似合理却无法落地合规；而纯手工参数化配置对建筑师来说又过于繁琐不直观。
+    建筑平面需同时满足退界包络、模数对齐、垂直嵌套与动线连通等硬约束，单次 LLM 生成极易产生几何幻觉。硬编码脚本又难以承接多轮口语化修改，冷启动生成与交互编辑容易断层。
   </p>
 
   <h2>核心工程难点</h2>
   <ul>
-    <li><strong>隐性法规与拓扑规则的形式化</strong>：建筑法规与空间逻辑同时包含刚性合规红线与柔性设计偏好，无法简单依赖单次 Prompt 塞入上下文解决。</li>
-    <li><strong>超越“对话框抽卡”的可控性</strong>：专业设计师需要锁定局部约束、理解方案取舍并进行局部微调，而不是每改一句话就推翻整张合理布局。</li>
-    <li><strong>跨语言、跨行业需求对齐</strong>：需要将国际设计团队相对感性的工作习惯，转化为前后端可验证的系统契约与交互协议。</li>
+    <li><strong>多约束耦合</strong>：局部微调易引发重叠、悬空与动线断裂等连锁破损。</li>
+    <li><strong>意图与几何状态漂移</strong>：概率性意图直接修改连续几何容易发生漂移，对话层易出现与实际画面不符的伪同步。</li>
+    <li><strong>双层状态一致性</strong>：本地版本沙箱与远端画布异步耦合，高频撤回与重做须保证双层状态一致。</li>
   </ul>
 
-  <h2>架构设计与关键权衡</h2>
+  <h2>架构与关键决策</h2>
   <ul>
-    <li><strong>让大模型担任控制器，而非几何预言机</strong>：不让 LLM 直接“盲画”最终坐标，而是由 Agent 将自然语言意图解析为结构化参数，再驱动底层工具与规则引擎完成求解。</li>
-    <li><strong>独立的法规与拓扑约束层</strong>：将法规阈值与邻接关系图沉淀为确定性约束条件，在生成环节进行硬/软校验并输出可追溯的约束依据。</li>
-    <li><strong>自然语言与前端画布的双向闭环</strong>：把对话意图与直接交互操作结合，让用户能够持续掌控迭代方向——这正是我硕士论文 <em>Shap-Explorer</em> 所探索的“打破盲盒式生成”范式在工业场景中的延续。</li>
+    <li><strong>划清模型与规则边界</strong>：LLM 仅产出构思原语与原子指令，求解、刚体保护与多阶段自愈均由确定性规则执行。</li>
+    <li><strong>统一生成与编辑的声明式状态</strong>：用声明式布局状态串联冷启动与多轮改图，经分级校验网关区分草稿容差并阻断违规上屏。</li>
+    <li><strong>本地状态主权与双向回滚</strong>：以本地版本库为准，结合指纹防重、乐观锁与双向回滚机制，确保回复内容与真实几何一致。</li>
   </ul>
 
-  <h2>交付复盘与可迁移经验</h2>
+  <h2>交付沉淀</h2>
   <p>
-    这类项目的核心壁垒往往不在调用哪一个更新的模型，而在于如何把领域专家的隐性经验与法规体系，抽象为真正“控得住、改得了、敢交付”的人机协作系统。
+    强约束专业场景应让 LLM 负责意图解析与启发探索，靠声明式状态、确定性自愈与硬校验网关守住正确性下限。
   </p>
 </div>

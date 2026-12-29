@@ -1216,7 +1216,7 @@ html:lang(zh-CN) .page-title {
 
 .minimal-row-head {
   display: grid;
-  grid-template-columns: 8.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.35rem 1.25rem;
 }
@@ -1236,7 +1236,7 @@ html:lang(zh-CN) .page-title {
 }
 
 .minimal-row-desc {
-  padding-inline-start: 9.5rem;
+  padding-inline-start: 10.75rem;
   padding-inline-end: 1.5rem;
   font-size: 0.92rem;
   line-height: 1.65;
