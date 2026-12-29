@@ -1,15 +1,15 @@
 ---
-title: "Feasibility Report Multi-Agent System"
-titleZh: "可研报告多 Agent 协同系统"
-summary: "LangGraph and Dify multi-agent workflows engineered for stateful orchestration and 100k-word precision across domain-intensive industrial feasibility reports."
-summaryZh: "面向十万字级工业环保可研报告，基于 LangGraph 与 Dify 构建多 Agent 协同工作流，攻克复杂业务逻辑下的状态流转与高精度长文本生成难题。"
-period: "2025 – 2026"
-periodZh: "2025 – 2026"
-domain: "Enterprise Multi-Agent · Long-Form Docs"
-domainZh: "企业级多 Agent · 工业长文档工程"
-role: "Workflow Architecture & Project Delivery"
-roleZh: "工作流架构设计、开发与项目统筹"
-stack: ["Python", "LangGraph", "Dify", "Stateful Orchestration"]
+title: "Engineering Doc Agent"
+titleZh: "工程文档智能编审"
+summary: "Stateful document pipeline for regulated engineering reports—decoupling extraction and generation with human review gates, template rendering, rule checks, and source traceability."
+summaryZh: "面向强规范工程报告，以状态图解耦抽取与生成，结合模板渲染、规则校验与原文溯源，解决长文编审失真与难控问题。"
+period: "2026.05 – 2026.12"
+periodZh: "2026.05 – 2026.12"
+domain: "Environmental & Municipal Engineering"
+domainZh: "环保与市政工程"
+role: "Architecture, Core Development & Delivery"
+roleZh: "架构设计、核心开发与交付"
+stack: ["Python", "LangGraph", "Jinja2", "FastAPI", "RAG"]
 diagramKey: "feasibility-multi-agent"
 order: 2
 anonymized: true
@@ -22,51 +22,51 @@ import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 <div data-lang-only="en">
   <h2>Problem Class</h2>
   <p>
-    For an environmental engineering group, industrial feasibility reports routinely reach the 100k-word scale—weaving together technical processes, regulatory standards, risk assessments, structured tables, and executive summaries. Single-pass prompting collapses under context drift, terminology inconsistencies, and fragile orchestration.
+    Engineering design reports must comply with mandatory codes, cross-chapter numerical consistency, and strict document formatting—any data drift or outdated citation causes rework. Single-pass prompting hallucinates and resists correction, while static scripts cannot adapt to diverse source files and varying chapter structures.
   </p>
 
   <h2>Core Engineering Challenges</h2>
   <ul>
-    <li><strong>Complex stateful business logic</strong>: Downstream chapters depend strictly on upstream engineering assumptions and baseline parameters; changing one early assumption invalidates sections dozens of pages later.</li>
-    <li><strong>High-precision long-form stability</strong>: At 100k words, minor formatting errors, broken references, or tone drift compound rapidly unless each node operates against typed state and explicit schemas.</li>
-    <li><strong>Pragmatic delivery &amp; human review</strong>: Enterprise teams must inspect, revise, and approve sections incrementally rather than regenerating an entire report from scratch when a single parameter shifts.</li>
+    <li><strong>Verifiable extraction</strong>: Multi-source extraction must retain original sentence citations and mark missing inputs explicitly instead of fabricating values.</li>
+    <li><strong>Dynamic chapters and template safety</strong>: Pluggable sections and external templates introduce risks of cyclic dependencies, broken numbering, and unsafe template execution.</li>
+    <li><strong>Noise reduction with layout fidelity</strong>: Long-form review and regulatory updates must filter irrelevant context while preserving document layout and template syntax.</li>
   </ul>
 
   <h2>Architecture &amp; Key Decisions</h2>
   <ul>
-    <li><strong>Dependency-graph orchestration</strong>: Modeled report generation as an explicit directed state graph using LangGraph alongside Dify workflows, isolating specialist agents (technical process, compliance, synthesis) with scoped context and clear contracts.</li>
-    <li><strong>Shared state &amp; selective retry</strong>: Persisted key parameters and terminology inside shared graph state so consistency failures trigger targeted node repair rather than costly full-document regeneration.</li>
-    <li><strong>Cross-section validation gateways</strong>: Inserted verification gates between parallel generation branches and final export to catch parameter mismatches, structural gaps, and terminology drift before human review.</li>
+    <li><strong>Two-stage decoupling with a human gate</strong>: Separated extraction and generation in a state graph, placing a manual review gate between them to lock core parameters before drafting.</li>
+    <li><strong>Strict code vs. LLM boundary</strong>: Calculations, template rendering, renumbering, and rule checks are deterministic code; LLMs are restricted to structured extraction and scoped prose generation.</li>
+    <li><strong>Fault isolation and graceful fallback</strong>: Combined dependency topology checks, sandboxed template execution, per-section error isolation, multi-level fallbacks, and source tracing to keep delivery reliable.</li>
   </ul>
 
   <h2>Delivery &amp; Takeaways</h2>
   <p>
-    Scaling agent workflows from impressive demos to 100k-word industrial artifacts is fundamentally a software engineering and project management discipline: explicit state transitions, narrow agent responsibilities, inspectable checkpoints, and tight alignment with how domain reviewers actually work.
+    Reliability in high-compliance documentation comes not from expanding model freedom, but from state decoupling and deterministic guardrails that keep outputs auditable, steerable, and degradable.
   </p>
 </div>
 
 <div data-lang-only="zh" style="display:none">
-  <h2>问题类型</h2>
+  <h2>问题定义</h2>
   <p>
-    在某环境工程集团的实际业务中，一份工业级可行性研究报告往往达到十万字量级，横跨工艺方案、法规标准引用、风险评估、结构化表格与综合摘要等多个强耦合板块。单次长文本 Prompt 极易出现上下文漂移、前后参数矛盾以及流程不可控等问题。
+    工程设计报告受强制规范、跨章一致与严格版式约束，数值漂移或标准过期即引发返工。单次提示词易产生幻觉且难以纠偏，硬编码脚本又难以适配多源来文与差异化章节结构。
   </p>
 
   <h2>核心工程难点</h2>
   <ul>
-    <li><strong>复杂业务逻辑下的状态流转</strong>：后序章节强依赖于前序工程假设与基准指标；一旦前置条件变化，后续数十页内容都必须保持逻辑联动。</li>
-    <li><strong>超长文本的高精度与一致性</strong>：在十万字尺度上，术语偏移、结构缺失和格式崩坏会被成倍放大，必须依靠显式 Schema 和分层校验来约束。</li>
-    <li><strong>可审校、可局部返工的企业交付</strong>：现实中的工程团队不可能因为一个局部指标修改就重新跑完整篇报告，系统必须支持分节点审校与定向重生成。</li>
+    <li><strong>可溯源的多源抽取</strong>：须保留原句引用，缺失项显式占位而不编造。</li>
+    <li><strong>动态章节与模板安全</strong>：可插拔章节与外部模板并存，易导致依赖成环、断号与执行越权。</li>
+    <li><strong>长文降噪与排版保真</strong>：审校与法规更新须过滤无关上下文，同时防止破坏版式与模板语法。</li>
   </ul>
 
-  <h2>架构设计与关键权衡</h2>
+  <h2>架构与关键决策</h2>
   <ul>
-    <li><strong>基于依赖图的多 Agent 编排</strong>：结合 LangGraph 与 Dify 将生成流程拆解为显式状态图，让专业技术、规范合规与汇总校验等角色各司其职、拥有清晰且受控的上下文边界。</li>
-    <li><strong>共享状态存储与局部回滚</strong>：将核心工程参数与术语约束沉淀在共享状态中，校验未通过时仅触发受影响节点的定向修复与重试，显著提升整体稳定性。</li>
-    <li><strong>跨章节一致性校验网关</strong>：在并行分支汇合与最终导出之间设置校验门，提前拦截跨章参数冲突与结构遗漏，将高质量初稿交接给人类专家终审。</li>
+    <li><strong>两阶段解耦与人工门禁</strong>：以状态图拆分抽取与生成，在两者之间设置人工审阅门禁以锁定核心参数。</li>
+    <li><strong>明确代码与模型边界</strong>：计算、模板渲染、编号重排与规则校验全由代码固化，仅抽取与局部语义生成调用模型。</li>
+    <li><strong>容错隔离与降级溯源</strong>：结合拓扑校验、模板沙箱、章节异常隔离、多级降级与原句溯源保障稳定交付。</li>
   </ul>
 
-  <h2>交付复盘与可迁移经验</h2>
+  <h2>交付沉淀</h2>
   <p>
-    把 Agent 工作流从“演示 Demo”推进到十万字级工业交付，本质上是一场软件工程与项目管理的实践：显式的状态机设计、克制的 Agent 职责划分、可观测的检查点，以及对行业真实审校习惯的尊重，往往比追求复杂的自主提示词更决定成败。
+    高合规系统不靠放大模型自由度，而靠状态解耦与确定性护栏收窄概率边界，令产出可审计、可干预、可降级。
   </p>
 </div>

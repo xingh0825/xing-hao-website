@@ -1,0 +1,72 @@
+---
+title: "CAD Agent Platform"
+titleZh: "工业装配改制智能体"
+summary: "Controlled host orchestrating native 3D CAD assembly modifications—addressing irreversible long-running writes and verification drift under strict geometric constraints."
+summaryZh: "面向强几何约束的三维装配改制，以受控宿主协同原生 CAD 执行，解决长周期写入不可逆与核验失真。"
+period: "2026.10 – Present"
+periodZh: "2026.10 – 至今"
+domain: "Industrial CAD Automation"
+domainZh: "工业 CAD 自动化"
+role: "Architecture & Core Algorithms"
+roleZh: "架构设计、核心算法"
+stack: ["TypeScript", "C#", "CAD API", "SQLite", "Constraint Modeling"]
+diagramKey: "cad-agent-platform"
+order: 1
+anonymized: true
+---
+
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+
+<ArchitectureDiagram diagramKey="cad-agent-platform" />
+
+<div data-lang-only="en">
+  <h2>Problem Class</h2>
+  <p>
+    Industrial assembly rework couples cross-part sketches, mates, and clearance checks. Single-shot prompting cannot inspect real geometry or guarantee feasibility, while hard-coded scripts struggle with structural variants and open-ended diagnostics. Because write operations are slow and costly to revert, modifications must run inside a verifiable loop.
+  </p>
+
+  <h2>Core Engineering Challenges</h2>
+  <ul>
+    <li><strong>Linked geometric risk</strong>: Local edits can trigger interferences, broken mates, and datum shifts, requiring live geometric read-backs to assess downstream impact.</li>
+    <li><strong>Fragile native writes</strong>: Native CAD drivers can time out or disconnect mid-operation; non-idempotent retries risk corrupting the assembly when post-failure state is unknown.</li>
+    <li><strong>Verification and trust drift</strong>: Models may report success from text alone, and untrusted instructions or stale viewport captures can distort both authorization and visual review.</li>
+  </ul>
+
+  <h2>Architecture &amp; Key Decisions</h2>
+  <ul>
+    <li><strong>Reasoning vs. deterministic boundary</strong>: The model handles evidence gathering and orchestration; permissions, parameter sealing, interference/geometry checks, and final acceptance run in deterministic host code.</li>
+    <li><strong>Copy isolation and checkpoint recovery</strong>: Source assemblies stay read-only with hash verification while writes target isolated copies. Each save persists a checkpoint with cooperative cancellation; unknown states are reconciled rather than replayed.</li>
+    <li><strong>Trusted evidence and human oversight</strong>: The host injects provenance-tagged confirmation records and issues image-hash-bound visual receipts on model responses, routing out-of-bounds changes to human confirmation cards.</li>
+  </ul>
+
+  <h2>Delivery &amp; Takeaways</h2>
+  <p>
+    High-risk industrial agents succeed not by chasing single-shot accuracy, but by enclosing probabilistic reasoning within a trusted host boundary that keeps every step rollback-safe and verifiable.
+  </p>
+</div>
+
+<div data-lang-only="zh" style="display:none">
+  <h2>问题定义</h2>
+  <p>
+    装配改制牵动跨零件草图、配合与干涉，单次提示词难感知真实几何并保证可行；硬编码脚本又难覆盖结构变体与开放诊断。任务改写代价高、耗时久，必须进入可验证闭环。
+  </p>
+
+  <h2>核心工程难点</h2>
+  <ul>
+    <li><strong>局部改动连锁风险</strong>：易引发干涉、配合断裂与基准偏移，须靠实时几何回读判断联动。</li>
+    <li><strong>非幂等写入与失联恢复</strong>：原生驱动易超时中断，失联后状态未知，盲目重试会破坏模型。</li>
+    <li><strong>核验与授权失真</strong>：模型易凭文本误报成功，非可信指令或旧图混入会干扰审图与授权。</li>
+  </ul>
+
+  <h2>架构与关键决策</h2>
+  <ul>
+    <li><strong>推理与确定性分离</strong>：模型负责取证推导与编排；权限、参数封存、几何/干涉校验及验收由确定性代码执行。</li>
+    <li><strong>副本隔离与断点恢复</strong>：源件只读并校验哈希，写入仅落副本；保存即落盘检查点并支持协作取消，未知状态只核对、禁重放。</li>
+    <li><strong>可信证据与人机可控</strong>：宿主注入带来源的确认记录，绑定图像摘要签发视觉回执；越界变更经确认卡交人工裁决。</li>
+  </ul>
+
+  <h2>交付沉淀</h2>
+  <p>
+    高风险工业智能体的关键不是追求单次生成准确率，而是用可信宿主边界将概率推理收敛在可回滚、可核验的工程闭环内。
+  </p>
+</div>

@@ -533,8 +533,8 @@ html:lang(zh-CN) .hero-name {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
+  background: transparent;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 760px) {
@@ -851,6 +851,7 @@ html:lang(zh-CN) .page-title {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
+  background: transparent;
   border: 1px solid var(--border-strong);
 }
 
@@ -1215,7 +1216,7 @@ html:lang(zh-CN) .page-title {
 
 .minimal-row-head {
   display: grid;
-  grid-template-columns: 8.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.35rem 1.25rem;
 }
@@ -1235,7 +1236,7 @@ html:lang(zh-CN) .page-title {
 }
 
 .minimal-row-desc {
-  padding-inline-start: 9.5rem;
+  padding-inline-start: 10.75rem;
   padding-inline-end: 1.5rem;
   font-size: 0.92rem;
   line-height: 1.65;

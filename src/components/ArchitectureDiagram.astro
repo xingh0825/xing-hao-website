@@ -1,222 +1,224 @@
 ---
 interface Props {
-  diagramKey: 'mep-pipeline' | 'floorplan-agent' | 'feasibility-multi-agent';
+  diagramKey: 'cad-agent-platform' | 'mep-pipeline' | 'floorplan-agent' | 'feasibility-multi-agent';
 }
 
 const { diagramKey } = Astro.props;
 ---
 
 <figure class="arch-diagram-figure">
+  {diagramKey === 'cad-agent-platform' && (
+    <>
+      <div data-lang-only="en">
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="cap-en-title">
+          <title id="cap-en-title">Abstract architecture diagram of the CAD Agent Platform pipeline</title>
+          <defs>
+            <marker id="arr-cap-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-cap-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · INTENT</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Trusted Input</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Signed confirm</text>
+
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · HOST</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Session Agent</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Isolated control</text>
+
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · INSPECT</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Read &amp; Lock</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Hash &amp; params</text>
+
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · EXECUTE</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Copy &amp; Save</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Checkpoint gate</text>
+
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · VERIFY</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Reopen &amp; QA</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Visual receipt</text>
+
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-cap-en-muted)" />
+          <rect x="525" y="199" width="180" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Reconcile / retry loop</text>
+        </svg>
+        <figcaption>Fig. 1 — Trusted-host 3D CAD agent pipeline with isolated copy execution, checkpoint gates, and reopen verification.</figcaption>
+      </div>
+
+      <div data-lang-only="zh" style="display:none">
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="cap-zh-title">
+          <title id="cap-zh-title">工业装配改制智能体抽象架构图</title>
+          <defs>
+            <marker id="arr-cap-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-cap-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · 意图</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">可信确认</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">来源与授权</text>
+
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · 宿主</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">隔离编排</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">受控会话</text>
+
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · 取证</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">只读封存</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">哈希与参数</text>
+
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · 执行</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">副本写入</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">检查点网关</text>
+
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · 核验</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">重开交付</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">视觉回执</text>
+
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-cap-zh-muted)" />
+          <rect x="550" y="199" width="130" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">失败核对回环</text>
+        </svg>
+        <figcaption>图 1 — 以受控宿主隔离副本执行、检查点网关与重开核验构成的工业 CAD 智能体闭环。</figcaption>
+      </div>
+    </>
+  )}
+
   {diagramKey === 'mep-pipeline' && (
     <>
       <div data-lang-only="en">
-        <svg viewBox="0 0 880 260" role="img" aria-labelledby="mep-en-title">
-          <title id="mep-en-title">Abstract architecture diagram of the automated MEP CAD engineering drawing pipeline</title>
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="mep-en-title">
+          <title id="mep-en-title">Abstract architecture diagram of the Hospitality Auto-Layout pipeline</title>
           <defs>
             <marker id="arr-mep-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
             </marker>
             <marker id="arr-mep-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.45)" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
             </marker>
           </defs>
 
-          <rect x="20" y="64" width="180" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="36" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · INPUT LAYER</text>
-          <text x="36" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Space &amp; Brand Data</text>
-          <text x="36" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Floor geometry, room tags,</text>
-          <text x="36" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">standardized MEP specs</text>
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · INPUT</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Model &amp; Config</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Geometry, specs</text>
 
-          <line x1="200" y1="117" x2="236" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-en)" />
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-en)" />
 
-          <rect x="240" y="64" width="185" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="256" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · ABSTRACTION</text>
-          <text x="256" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Topology &amp; Rules</text>
-          <text x="256" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Parametric routing rules,</text>
-          <text x="256" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">fixture placement logic</text>
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · NORMALIZE</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Topology</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Rebuild &amp; clean</text>
 
-          <line x1="425" y1="117" x2="461" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-en)" />
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-en)" />
 
-          <rect x="465" y="64" width="185" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="481" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">03 · CAD BRIDGE</text>
-          <text x="481" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Deterministic Engine</text>
-          <text x="481" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Layer / block mapping,</text>
-          <text x="481" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">CAD automation API</text>
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · SOLVE</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Route &amp; Layout</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">CP-SAT / Graph</text>
 
-          <line x1="650" y1="117" x2="686" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-en)" />
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-en)" />
 
-          <rect x="690" y="64" width="170" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="706" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">04 · OUTPUT &amp; QA</text>
-          <text x="706" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Deliverable Sheets</text>
-          <text x="706" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Automated MEP drawings,</text>
-          <text x="706" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">rule compliance checks</text>
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · VERIFY</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">QA &amp; Fallback</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Clash checks</text>
 
-          <path d="M 775 170 L 775 214 L 332 214 L 332 174" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-mep-en-muted)" />
-          <rect x="448" y="200" width="212" height="24" rx="4" fill="#000000" />
-          <text x="554" y="216" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10.5">Conflict &amp; edge-case feedback</text>
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-en)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · SYNC</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Diff &amp; Views</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Incremental patch</text>
+
+          <path d="M 615 162 L 615 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-mep-en-muted)" />
+          <rect x="442" y="199" width="172" height="22" rx="4" fill="#000000" />
+          <text x="528" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Fallback &amp; re-layout</text>
         </svg>
-        <figcaption>Fig. 1 — Abstracted four-stage pipeline bridging structured space data with deterministic CAD drawing interfaces.</figcaption>
+        <figcaption>Fig. 1 — Deterministic five-stage auto-layout pipeline with fallback re-layout and incremental diff sync.</figcaption>
       </div>
 
       <div data-lang-only="zh" style="display:none">
-        <svg viewBox="0 0 880 260" role="img" aria-labelledby="mep-zh-title">
-          <title id="mep-zh-title">MEP 水暖电图纸自动化生成系统抽象架构图</title>
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="mep-zh-title">
+          <title id="mep-zh-title">酒店装饰与机电排布抽象架构图</title>
           <defs>
             <marker id="arr-mep-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
             </marker>
             <marker id="arr-mep-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.45)" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
             </marker>
           </defs>
 
-          <rect x="20" y="64" width="180" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="36" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · 数据输入层</text>
-          <text x="36" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">空间与标准数据</text>
-          <text x="36" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">建筑几何、功能分区标签、</text>
-          <text x="36" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">标准化水暖电工艺规范</text>
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · 输入</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">模型与配置</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">底图与规范</text>
 
-          <line x1="200" y1="117" x2="236" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-zh)" />
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-zh)" />
 
-          <rect x="240" y="64" width="185" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="256" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · 规则抽象层</text>
-          <text x="256" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">拓扑与设计逻辑</text>
-          <text x="256" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">参数化管线排布规则、</text>
-          <text x="256" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">末端点位与依赖关系求解</text>
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · 归一化</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">拓扑重建</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">容差与清洗</text>
 
-          <line x1="425" y1="117" x2="461" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-zh)" />
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-zh)" />
 
-          <rect x="465" y="64" width="185" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="481" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">03 · 工程接口层</text>
-          <text x="481" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">确定性 CAD 引擎</text>
-          <text x="481" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">图层与图块语义映射、</text>
-          <text x="481" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">自动化出图指令封装</text>
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · 求解</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">求解与路由</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">CP-SAT / 图论</text>
 
-          <line x1="650" y1="117" x2="686" y2="117" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-mep-zh)" />
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-zh)" />
 
-          <rect x="690" y="64" width="170" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="706" y="90" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">04 · 输出与校验</text>
-          <text x="706" y="116" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">交付图纸集</text>
-          <text x="706" y="138" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">多专业协同自动出图、</text>
-          <text x="706" y="155" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">规范一致性自动检测</text>
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · 校验</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">冲突与降级</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">规则检测</text>
 
-          <path d="M 775 170 L 775 214 L 332 214 L 332 174" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-mep-zh-muted)" />
-          <rect x="462" y="200" width="184" height="24" rx="4" fill="#000000" />
-          <text x="554" y="216" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10.5">异常与边界条件回溯校验</text>
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-mep-zh)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · 同步</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">差分与视图</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">增量回写</text>
+
+          <path d="M 615 162 L 615 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-mep-zh-muted)" />
+          <rect x="462" y="199" width="132" height="22" rx="4" fill="#000000" />
+          <text x="528" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">降级重排回环</text>
         </svg>
-        <figcaption>图 1 — 将结构化空间数据与确定性 CAD 工程接口打通的四阶段抽象管线。</figcaption>
-      </div>
-    </>
-  )}
-
-  {diagramKey === 'floorplan-agent' && (
-    <>
-      <div data-lang-only="en">
-        <svg viewBox="0 0 880 280" role="img" aria-labelledby="fp-en-title">
-          <title id="fp-en-title">Abstract architecture diagram of the constraint-guided interactive AI floor plan assistant</title>
-          <defs>
-            <marker id="arr-fp-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
-            </marker>
-            <marker id="arr-fp-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.5)" />
-            </marker>
-          </defs>
-
-          <rect x="20" y="54" width="186" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="36" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · INTERACTION</text>
-          <text x="36" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Architect &amp; Canvas</text>
-          <text x="36" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Natural language intent,</text>
-          <text x="36" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">direct canvas adjustments</text>
-          <text x="36" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">&amp; pinned constraints</text>
-
-          <line x1="206" y1="104" x2="246" y2="104" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-en)" />
-          <line x1="250" y1="130" x2="210" y2="130" stroke="rgba(232,238,245,0.5)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arr-fp-en-muted)" />
-
-          <rect x="250" y="54" width="188" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="266" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · LLM CONTROLLER</text>
-          <text x="266" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Agent Orchestrator</text>
-          <text x="266" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Intent parsing into typed</text>
-          <text x="266" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">parameters, tool routing</text>
-          <text x="266" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">&amp; iterative dialogue state</text>
-
-          <line x1="438" y1="115" x2="478" y2="115" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-en)" />
-
-          <rect x="482" y="54" width="188" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="498" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">03 · CONSTRAINTS</text>
-          <text x="498" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Code &amp; Topology Layer</text>
-          <text x="498" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Regional building codes,</text>
-          <text x="498" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">adjacency graph &amp; spatial</text>
-          <text x="498" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">hard/soft rule validation</text>
-
-          <line x1="670" y1="115" x2="706" y2="115" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-en)" />
-
-          <rect x="710" y="54" width="150" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="726" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">04 · OUTPUT</text>
-          <text x="726" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Layout Options</text>
-          <text x="726" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">Structured plans,</text>
-          <text x="726" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">diffable revisions &amp;</text>
-          <text x="726" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">traceable rationale</text>
-
-          <path d="M 785 176 L 785 232 L 113 232 L 113 180" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fp-en-muted)" />
-          <rect x="315" y="219" width="265" height="24" rx="4" fill="#000000" />
-          <text x="447" y="235" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10.5">Human-in-the-loop iterative refinement</text>
-        </svg>
-        <figcaption>Fig. 1 — Separating LLM intent orchestration from deterministic building-code and spatial-topology constraints.</figcaption>
-      </div>
-
-      <div data-lang-only="zh" style="display:none">
-        <svg viewBox="0 0 880 280" role="img" aria-labelledby="fp-zh-title">
-          <title id="fp-zh-title">法规与空间拓扑约束下的 AI 交互式平面设计助手抽象架构图</title>
-          <defs>
-            <marker id="arr-fp-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
-            </marker>
-            <marker id="arr-fp-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.5)" />
-            </marker>
-          </defs>
-
-          <rect x="20" y="54" width="186" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="36" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · 前端交互层</text>
-          <text x="36" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">设计师与画布</text>
-          <text x="36" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">自然语言意图表达、</text>
-          <text x="36" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">画布直接编辑与锁定约束</text>
-          <text x="36" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">参数化偏好调节</text>
-
-          <line x1="206" y1="104" x2="246" y2="104" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-zh)" />
-          <line x1="250" y1="130" x2="210" y2="130" stroke="rgba(232,238,245,0.5)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arr-fp-zh-muted)" />
-
-          <rect x="250" y="54" width="188" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="266" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · LLM 控制器</text>
-          <text x="266" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">Agent 编排中枢</text>
-          <text x="266" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">意图解析为结构化参数、</text>
-          <text x="266" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">工具调用路由与多轮</text>
-          <text x="266" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">设计对话状态维护</text>
-
-          <line x1="438" y1="115" x2="478" y2="115" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-zh)" />
-
-          <rect x="482" y="54" width="188" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="498" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">03 · 可控约束层</text>
-          <text x="498" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">法规与空间拓扑</text>
-          <text x="498" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">当地建筑法规形式化、</text>
-          <text x="498" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">邻接拓扑图与硬/软约束</text>
-          <text x="498" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">确定性校验机制</text>
-
-          <line x1="670" y1="115" x2="706" y2="115" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fp-zh)" />
-
-          <rect x="710" y="54" width="150" height="122" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="726" y="80" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">04 · 方案产出</text>
-          <text x="726" y="106" fill="#f1f4f8" font-family="sans-serif" font-size="14" font-weight="600">可比选布局</text>
-          <text x="726" y="130" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">结构化空间布局、</text>
-          <text x="726" y="147" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">可差分迭代版本与</text>
-          <text x="726" y="164" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11.5">可追溯约束说明</text>
-
-          <path d="M 785 176 L 785 232 L 113 232 L 113 180" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fp-zh-muted)" />
-          <rect x="332" y="219" width="230" height="24" rx="4" fill="#000000" />
-          <text x="447" y="235" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10.5">人机协同 · 局部修正闭环</text>
-        </svg>
-        <figcaption>图 1 — 将大模型意图编排与确定性建筑法规、空间拓扑约束解耦的闭环架构。</figcaption>
+        <figcaption>图 1 — 含降级重排回环与增量差分回写的五阶段确定性排布管线。</figcaption>
       </div>
     </>
   )}
@@ -224,137 +226,225 @@ const { diagramKey } = Astro.props;
   {diagramKey === 'feasibility-multi-agent' && (
     <>
       <div data-lang-only="en">
-        <svg viewBox="0 0 880 300" role="img" aria-labelledby="fr-en-title">
-          <title id="fr-en-title">Abstract architecture diagram of the 100k-word industrial feasibility report multi-agent workflow</title>
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="fr-en-title">
+          <title id="fr-en-title">Abstract architecture diagram of the Engineering Doc Agent pipeline</title>
           <defs>
             <marker id="arr-fr-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
             </marker>
             <marker id="arr-fr-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.5)" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
             </marker>
           </defs>
 
-          <rect x="20" y="92" width="150" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="34" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · INPUTS</text>
-          <text x="34" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13.5" font-weight="600">Dossiers &amp; Params</text>
-          <text x="34" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">Domain materials &amp;</text>
-          <text x="34" y="181" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">key engineering specs</text>
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · EXTRACT</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Parse &amp; Trace</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Source citations</text>
 
-          <line x1="170" y1="145" x2="202" y2="145" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fr-en)" />
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
 
-          <rect x="206" y="92" width="158" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="220" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · PLANNER</text>
-          <text x="220" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13.5" font-weight="600">Dependency Graph</text>
-          <text x="220" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">Outline schema &amp; shared</text>
-          <text x="220" y="181" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">state store (LangGraph)</text>
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · GATE</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Human Review</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Lock core params</text>
 
-          <line x1="364" y1="115" x2="404" y2="66" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
-          <line x1="364" y1="145" x2="404" y2="145" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
-          <line x1="364" y1="175" x2="404" y2="220" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
 
-          <rect x="408" y="32" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="59" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">Process Agent</text>
-          <text x="486" y="78" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">Technical chapters</text>
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · ROUTE</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Context &amp; RAG</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Section graph</text>
 
-          <rect x="408" y="114" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="141" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">Compliance Agent</text>
-          <text x="486" y="160" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">Standards &amp; risks</text>
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
 
-          <rect x="408" y="196" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="223" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">Synthesis Agent</text>
-          <text x="486" y="242" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">Tables &amp; summaries</text>
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · COMPOSE</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Draft &amp; Calc</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Template / LLM</text>
 
-          <line x1="564" y1="63" x2="604" y2="122" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
-          <line x1="564" y1="145" x2="604" y2="145" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
-          <line x1="564" y1="227" x2="604" y2="168" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-en)" />
 
-          <rect x="608" y="92" width="124" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
-          <text x="620" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.5">03 · GATE</text>
-          <text x="620" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13" font-weight="600">Cross-Check</text>
-          <text x="620" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">Consistency &amp;</text>
-          <text x="620" y="180" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">terminology QA</text>
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · DELIVER</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">QA &amp; Export</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Audit checks</text>
 
-          <line x1="732" y1="145" x2="758" y2="145" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fr-en)" />
-
-          <rect x="762" y="92" width="102" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="774" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.5">04 · DOC</text>
-          <text x="774" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13" font-weight="600">Review</text>
-          <text x="774" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">100k-word</text>
-          <text x="774" y="180" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">export</text>
-
-          <path d="M 670 198 L 670 278 L 285 278 L 285 202" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fr-en-muted)" />
-          <rect x="382" y="265" width="192" height="22" rx="4" fill="#000000" />
-          <text x="478" y="280" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10">Selective state retry / repair</text>
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fr-en-muted)" />
+          <rect x="540" y="199" width="150" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Review feedback</text>
         </svg>
-        <figcaption>Fig. 1 — Stateful multi-agent graph for long-form technical feasibility reports with cross-section validation gates.</figcaption>
+        <figcaption>Fig. 1 — Two-stage stateful document workflow with a human review gate, deterministic rendering, and review feedback loop.</figcaption>
       </div>
 
       <div data-lang-only="zh" style="display:none">
-        <svg viewBox="0 0 880 300" role="img" aria-labelledby="fr-zh-title">
-          <title id="fr-zh-title">十万字级工业可研报告多 Agent 协同工作流抽象架构图</title>
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="fr-zh-title">
+          <title id="fr-zh-title">工程文档智能编审抽象架构图</title>
           <defs>
             <marker id="arr-fr-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
             </marker>
             <marker id="arr-fr-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(232,238,245,0.5)" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
             </marker>
           </defs>
 
-          <rect x="20" y="92" width="150" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="34" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">01 · 输入层</text>
-          <text x="34" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13.5" font-weight="600">资料与核心参数</text>
-          <text x="34" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">行业背景资料与</text>
-          <text x="34" y="181" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">关键工程指标基准</text>
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · 解析</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">抽取与溯源</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">保留原句引用</text>
 
-          <line x1="170" y1="145" x2="202" y2="145" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fr-zh)" />
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
 
-          <rect x="206" y="92" width="158" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.48)" />
-          <text x="220" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11">02 · 编排中枢</text>
-          <text x="220" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13.5" font-weight="600">大纲依赖图</text>
-          <text x="220" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">章节状态机与共享上下文</text>
-          <text x="220" y="181" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="11">(LangGraph + Dify)</text>
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · 门禁</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">人工审阅</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">锁定核心参数</text>
 
-          <line x1="364" y1="115" x2="404" y2="66" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
-          <line x1="364" y1="145" x2="404" y2="145" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
-          <line x1="364" y1="175" x2="404" y2="220" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
 
-          <rect x="408" y="32" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="59" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">专业技术 Agent</text>
-          <text x="486" y="78" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">工艺与方案章节</text>
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · 路由</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">路由与检索</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">章节依赖图</text>
 
-          <rect x="408" y="114" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="141" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">规范与合规 Agent</text>
-          <text x="486" y="160" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">标准引用与风险</text>
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
 
-          <rect x="408" y="196" width="156" height="62" rx="7" fill="#050505" stroke="rgba(255,255,255,0.42)" />
-          <text x="486" y="223" text-anchor="middle" fill="#f1f4f8" font-family="sans-serif" font-size="12.5" font-weight="600">汇总校验 Agent</text>
-          <text x="486" y="242" text-anchor="middle" fill="rgba(232,238,245,0.62)" font-family="ui-monospace, monospace" font-size="10.5">摘要与结构化表格</text>
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · 生成</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">编排与渲染</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">模板 / 计算 / 模型</text>
 
-          <line x1="564" y1="63" x2="604" y2="122" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
-          <line x1="564" y1="145" x2="604" y2="145" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
-          <line x1="564" y1="227" x2="604" y2="168" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fr-zh)" />
 
-          <rect x="608" y="92" width="124" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
-          <text x="620" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.5">03 · 校验门</text>
-          <text x="620" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13" font-weight="600">跨章一致性</text>
-          <text x="620" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">术语、逻辑与</text>
-          <text x="620" y="180" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">参数冲突检查</text>
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · 交付</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">校验与导出</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">规则审计</text>
 
-          <line x1="732" y1="145" x2="758" y2="145" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arr-fr-zh)" />
-
-          <rect x="762" y="92" width="102" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.18)" />
-          <text x="774" y="118" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.5">04 · 交付</text>
-          <text x="774" y="144" fill="#f1f4f8" font-family="sans-serif" font-size="13" font-weight="600">审校导出</text>
-          <text x="774" y="165" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">十万字级文档</text>
-          <text x="774" y="180" fill="rgba(232,238,245,0.68)" font-family="sans-serif" font-size="10.5">人工终审流</text>
-
-          <path d="M 670 198 L 670 278 L 285 278 L 285 202" fill="none" stroke="rgba(232,238,245,0.42)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fr-zh-muted)" />
-          <rect x="382" y="265" width="192" height="22" rx="4" fill="#000000" />
-          <text x="478" y="280" text-anchor="middle" fill="rgba(232,238,245,0.68)" font-family="ui-monospace, monospace" font-size="10">局部状态回滚与定向重生成</text>
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fr-zh-muted)" />
+          <rect x="558" y="199" width="114" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">审核回流</text>
         </svg>
-        <figcaption>图 1 — 面向十万字级专业可研报告的状态机编排与跨章校验闭环。</figcaption>
+        <figcaption>图 1 — 中置人工审阅门禁的两阶段状态图与审核回流链路。</figcaption>
+      </div>
+    </>
+  )}
+
+  {diagramKey === 'floorplan-agent' && (
+    <>
+      <div data-lang-only="en">
+        <svg viewBox="0 0 880 264" role="img" aria-labelledby="fp-en-title">
+          <title id="fp-en-title">Abstract architecture diagram of the Constrained Spatial Engine</title>
+          <defs>
+            <marker id="arr-fp-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-fp-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · INTENT</text>
+          <text x="90" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Concept &amp; Ops</text>
+          <text x="90" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Atomic commands</text>
+
+          <line x1="164" y1="111" x2="188" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-en)" />
+
+          <rect x="191" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="265" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · KERNEL</text>
+          <text x="265" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Solve &amp; Rewrite</text>
+          <text x="265" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Deterministic core</text>
+
+          <line x1="339" y1="111" x2="363" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-en)" />
+
+          <rect x="366" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="440" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · GATE</text>
+          <text x="440" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Repair &amp; Check</text>
+          <text x="440" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Staged validation</text>
+
+          <line x1="514" y1="111" x2="538" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-en)" />
+
+          <rect x="541" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="615" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · STORE</text>
+          <text x="615" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Version Sandbox</text>
+          <text x="615" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Local source</text>
+
+          <line x1="689" y1="100" x2="713" y2="100" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-en)" />
+          <line x1="716" y1="122" x2="692" y2="122" stroke="rgba(255,255,255,0.5)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arr-fp-en-muted)" />
+
+          <rect x="716" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · CANVAS</text>
+          <text x="790" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">3D View</text>
+          <text x="790" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Remote viewport</text>
+
+          <path d="M 440 164 L 440 218 L 265 218 L 265 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fp-en-muted)" />
+          <rect x="275" y="207" width="155" height="22" rx="4" fill="#000000" />
+          <text x="352.5" y="222" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Diagnostic loop</text>
+
+          <path d="M 615 168 L 615 218 L 790 218 L 790 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-start="url(#arr-fp-en-muted)" marker-end="url(#arr-fp-en-muted)" />
+          <rect x="626" y="207" width="153" height="22" rx="4" fill="#000000" />
+          <text x="702.5" y="222" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Bi-dir rollback</text>
+        </svg>
+        <figcaption>Fig. 1 — Declarative spatial engine uniting cold-start solving and editing with diagnostic repair and bi-directional rollback.</figcaption>
+      </div>
+
+      <div data-lang-only="zh" style="display:none">
+        <svg viewBox="0 0 880 264" role="img" aria-labelledby="fp-zh-title">
+          <title id="fp-zh-title">空间排布与改图引擎抽象架构图</title>
+          <defs>
+            <marker id="arr-fp-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-fp-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · 构思</text>
+          <text x="90" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">意图与指令</text>
+          <text x="90" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">构思原语</text>
+
+          <line x1="164" y1="111" x2="188" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-zh)" />
+
+          <rect x="191" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="265" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · 内核</text>
+          <text x="265" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">求解与改写</text>
+          <text x="265" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">确定性规则</text>
+
+          <line x1="339" y1="111" x2="363" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-zh)" />
+
+          <rect x="366" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" />
+          <text x="440" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · 网关</text>
+          <text x="440" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">自愈与校验</text>
+          <text x="440" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">分级校验网关</text>
+
+          <line x1="514" y1="111" x2="538" y2="111" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-zh)" />
+
+          <rect x="541" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="615" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · 版本库</text>
+          <text x="615" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">本地版本沙箱</text>
+          <text x="615" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">主权状态层</text>
+
+          <line x1="689" y1="100" x2="713" y2="100" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-fp-zh)" />
+          <line x1="716" y1="122" x2="692" y2="122" stroke="rgba(255,255,255,0.5)" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arr-fp-zh-muted)" />
+
+          <rect x="716" y="58" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="86" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · 画布</text>
+          <text x="790" y="116" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">三维画布</text>
+          <text x="790" y="139" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">远端视图</text>
+
+          <path d="M 440 164 L 440 218 L 265 218 L 265 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-fp-zh-muted)" />
+          <rect x="288" y="207" width="129" height="22" rx="4" fill="#000000" />
+          <text x="352.5" y="222" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">未过诊断回环</text>
+
+          <path d="M 615 168 L 615 218 L 790 218 L 790 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-start="url(#arr-fp-zh-muted)" marker-end="url(#arr-fp-zh-muted)" />
+          <rect x="633" y="207" width="139" height="22" rx="4" fill="#000000" />
+          <text x="702.5" y="222" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">双向同步与回滚</text>
+        </svg>
+        <figcaption>图 1 — 统一冷启动与多轮改图的声明式空间引擎，含诊断回环与双向回滚机制。</figcaption>
       </div>
     </>
   )}

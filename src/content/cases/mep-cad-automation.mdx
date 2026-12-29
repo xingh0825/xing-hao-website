@@ -1,17 +1,17 @@
 ---
-title: "Automated Drawing System"
-titleZh: "自动化图纸系统"
-summary: "Automated MEP drawing pipeline for multi-site commercial spaces—bridging structured spatial data and deterministic CAD engineering interfaces for standardized construction sets."
-summaryZh: "面向大型连锁商业空间水暖电（MEP）图纸自动化生成，负责系统架构设计与核心算法，打通结构化空间数据与确定性 CAD 工程接口。"
-period: "2024 – 2025"
-periodZh: "2024 – 2025"
-domain: "CAD Automation · Hospitality MEP"
-domainZh: "CAD 自动化 · 商业空间水暖电"
+title: "Hospitality Auto-Layout"
+titleZh: "酒店装饰与机电排布"
+summary: "Deterministic interior and MEP auto-layout for standardized hospitality spaces—combining constraint programming, graph routing, and incremental diff sync with manual takeover."
+summaryZh: "面向强规范酒店场景，结合约束规划与图算法，实现装饰与水暖电自动排布及增量同步。"
+period: "2024.10 – 2025.11"
+periodZh: "2024.10 – 2025.11"
+domain: "AEC Automation (BIM / CAD)"
+domainZh: "智能建筑设计（BIM / CAD）"
 role: "Architecture & Core Algorithms"
-roleZh: "系统架构设计与核心算法"
-stack: ["Python", "CAD API", "Rule Engine", "Spatial Topology"]
+roleZh: "系统架构与核心算法"
+stack: ["Python", "OR-Tools", "NetworkX", "Shapely"]
 diagramKey: "mep-pipeline"
-order: 3
+order: 4
 anonymized: true
 ---
 
@@ -22,51 +22,51 @@ import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 <div data-lang-only="en">
   <h2>Problem Class</h2>
   <p>
-    Multi-site hospitality rollouts require producing consistent Mechanical, Electrical, and Plumbing (MEP) construction drawings across hundreds of spaces that share brand standards yet differ in exact floor geometry. Manual drafting repeats predictable engineering logic while leaving room for costly cross-sheet discrepancies.
+    Hotel guestrooms and corridors are bound by hard clearance, shaft, and cross-discipline clash constraints where a single local edit causes cascading conflicts. Probabilistic models cannot guarantee geometric accuracy or feasibility, while brittle scripts break on irregular floor plates and coupled MEP rules.
   </p>
 
   <h2>Core Engineering Challenges</h2>
   <ul>
-    <li><strong>Bridging messy input geometry and strict standards</strong>: Real-world architectural layouts rarely conform to idealized templates; room boundaries, shafts, and structural constraints carry edge cases that break brittle rule scripts.</li>
-    <li><strong>Zero tolerance for hallucination</strong>: Engineering deliverables demand deterministic placement, standard layer naming, and compliant annotations—making unconstrained generative outputs unsuitable for direct drawing production.</li>
-    <li><strong>Maintainability across evolving specs</strong>: When brand or regional engineering standards change, updating hard-coded CAD macros across multiple disciplines quickly becomes unmanageable.</li>
+    <li><strong>Cross-discipline clash avoidance</strong>: Fixtures, risers, and MEP mains/branches must share narrow corridors while satisfying clearances and slope requirements.</li>
+    <li><strong>Irregular geometry and human edits</strong>: Real site plans include angled walls, columns, and modeling tolerances, requiring topology reconstruction alongside compatibility with manual edits.</li>
+    <li><strong>Floor-wide fault tolerance</strong>: When laying out an entire floor continuously, an infeasible room or local edge case must not block global layout or downstream networks.</li>
   </ul>
 
   <h2>Architecture &amp; Key Decisions</h2>
   <ul>
-    <li><strong>Data-to-rule decoupling</strong>: Separated raw floor geometry and room metadata into an intermediate spatial abstraction layer before applying discipline-specific MEP logic, keeping routing and fixture algorithms cleanly testable.</li>
-    <li><strong>Deterministic CAD bridge</strong>: Encapsulated layer semantics, block definitions, and drawing primitives behind a stable automation interface so core engineering algorithms remain independent of low-level CAD command quirks.</li>
-    <li><strong>Built-in validation loop</strong>: Surfaced conflict and boundary-case flags before finalizing sheets, shifting engineer effort from repetitive drafting toward reviewing genuine spatial exceptions.</li>
+    <li><strong>Fully deterministic production pipeline</strong>: Excluded probabilistic LLMs from production layout, solving hard spatial constraints via CP-SAT and graph-based routing for reproducible outputs.</li>
+    <li><strong>Staged modular decomposition</strong>: Split the workflow into independent stages—fixtures &amp; floor plan, trunk routing, and detailing/circuits—coordinated across disciplines through spatial indexing.</li>
+    <li><strong>Idempotency and manual takeover</strong>: Tagged algorithmic vs. manual elements so re-runs clear only generated objects, writing updates back as incremental diff patches while allowing seamless manual override.</li>
   </ul>
 
   <h2>Delivery &amp; Takeaways</h2>
   <p>
-    Working through production delivery reinforced a foundational principle I carry into AI systems: automate every deterministic invariant in code first, formalize domain rules cleanly, and reserve probabilistic models strictly for ambiguity resolution and intent translation.
+    Automating hard-constrained engineering tasks is less about end-to-end generation and more about packaging geometric normalization, exact solving, and human takeover contracts into an idempotent pipeline.
   </p>
 </div>
 
 <div data-lang-only="zh" style="display:none">
-  <h2>问题类型</h2>
+  <h2>问题定义</h2>
   <p>
-    大型连锁酒店等商业空间在标准化扩张中，需要针对大量平面几何各异、但工艺与品牌规范高度统一的项目，持续产出水暖电（MEP）施工图。人工绘图重复度极高，且在多专业协同过程中容易引入跨图纸不一致的风险。
+    酒店客房与公区受净距、管井及多专业避障等硬约束制约，单点改动易引发连锁冲突。单次 Prompt 无法保证几何精度与可满足性，硬编码脚本又难以适配异形户型与专业耦合。
   </p>
 
   <h2>核心工程难点</h2>
   <ul>
-    <li><strong>非理想输入几何与强规范之间的鸿沟</strong>：真实建筑底图往往包含异形边界、管井遮挡与各类局部例外，简单的硬编码脚本极易在边界场景下失效。</li>
-    <li><strong>零容错的工程交付要求</strong>：施工图纸要求精确的定位、统一的图层命名与规范标注，无法容忍纯概率式生成带来的不确定性。</li>
-    <li><strong>规范演进带来的维护成本</strong>：当企业或地区工程标准调整时，耦合在底层 CAD 宏里的零散逻辑难以扩展和复用。</li>
+    <li><strong>多专业避障</strong>：家具、立管与水暖电干支管须在受限走廊内分道排布，兼顾净距与坡度。</li>
+    <li><strong>异形与人工兼容</strong>：现场轮廓含斜墙、柱位与翻模偏差，须重建拓扑并兼容人工修改。</li>
+    <li><strong>整层容错</strong>：连续排布时，单间无解或异常不得阻塞全局与下游管网。</li>
   </ul>
 
-  <h2>架构设计与关键权衡</h2>
+  <h2>架构与关键决策</h2>
   <ul>
-    <li><strong>数据层与规则层解耦</strong>：在进入水暖电专业排布逻辑之前，先将建筑几何与功能标签抽象为统一的空间中间表示，使管线路由与末端点位算法可以独立演进和测试。</li>
-    <li><strong>确定性 CAD 工程接口封装</strong>：将图层语义、图块映射与出图原语收口到稳定的自动化接口层，让核心算法不再直接耦合于底层 CAD 操作细节。</li>
-    <li><strong>前置冲突与边界回溯</strong>：在出图前自动暴露无法通过常规规则消解的冲突点位，让专业工程师的精力从机械重复绘图中释放出来，聚焦于真正需要人工判断的例外场景。</li>
+    <li><strong>确定性边界</strong>：生产链路不引入概率性 LLM，硬约束收敛至 CP-SAT 求解与图论路由，保证可复现。</li>
+    <li><strong>分阶段解耦</strong>：拆分为“点位与平面 → 骨架干线 → 深化与回路”独立模块，经空间索引衔接多专业。</li>
+    <li><strong>可控与幂等</strong>：区分算法与人工标记，重跑仅清理算法产出；以差分补丁回写并支持手动接管。</li>
   </ul>
 
-  <h2>交付复盘与可迁移经验</h2>
+  <h2>交付沉淀</h2>
   <p>
-    这一生产级交付经历确立了我后来构建 AI 系统的基本原则：先把所有可确定的工程不变量固化在代码与接口层，把专业规范形式化；把概率性推理严格限定在语义理解与模糊意图处理的边界之内。
+    强约束场景自动化的关键不是端到端生成，而是将几何归一化、精确求解与人工接管契约固化为幂等管线。
   </p>
 </div>
