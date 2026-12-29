@@ -145,7 +145,7 @@ const recentPosts = (await getCollection('writing', ({ data }) => !data.draft))
             primaryResearch && (
               <a href={`/projects/${primaryResearch.id}/`} class="minimal-row">
                 <div class="minimal-row-head">
-                  <span class="minimal-row-date">{primaryResearch.data.year}</span>
+                  <span class="minimal-row-date">{primaryResearch.data.displayDate ?? primaryResearch.data.year}</span>
                   <span class="minimal-row-title">
                     <span data-lang-only="en">{primaryResearch.data.title}</span>
                     <span data-lang-only="zh" style="display:none">{primaryResearch.data.titleZh}</span>

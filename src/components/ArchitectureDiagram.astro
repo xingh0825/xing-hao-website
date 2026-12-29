@@ -1,12 +1,120 @@
 ---
 interface Props {
-  diagramKey: 'mep-pipeline' | 'floorplan-agent' | 'feasibility-multi-agent';
+  diagramKey: 'cad-agent-platform' | 'mep-pipeline' | 'floorplan-agent' | 'feasibility-multi-agent';
 }
 
 const { diagramKey } = Astro.props;
 ---
 
 <figure class="arch-diagram-figure">
+  {diagramKey === 'cad-agent-platform' && (
+    <>
+      <div data-lang-only="en">
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="cap-en-title">
+          <title id="cap-en-title">Abstract architecture diagram of the CAD Agent Platform pipeline</title>
+          <defs>
+            <marker id="arr-cap-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-cap-en-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · INTENT</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Trusted Input</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Signed confirm</text>
+
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · HOST</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Session Agent</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Isolated control</text>
+
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · INSPECT</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Read &amp; Lock</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Hash &amp; params</text>
+
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · EXECUTE</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Copy &amp; Save</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Checkpoint gate</text>
+
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-en)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · VERIFY</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">Reopen &amp; QA</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">Visual receipt</text>
+
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-cap-en-muted)" />
+          <rect x="525" y="199" width="180" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10">Reconcile / retry loop</text>
+        </svg>
+        <figcaption>Fig. 1 — Trusted-host 3D CAD agent pipeline with isolated copy execution, checkpoint gates, and reopen verification.</figcaption>
+      </div>
+
+      <div data-lang-only="zh" style="display:none">
+        <svg viewBox="0 0 880 250" role="img" aria-labelledby="cap-zh-title">
+          <title id="cap-zh-title">工业装配改制智能体抽象架构图</title>
+          <defs>
+            <marker id="arr-cap-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+            <marker id="arr-cap-zh-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="rgba(255,255,255,0.5)" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="90" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">01 · 意图</text>
+          <text x="90" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">可信确认</text>
+          <text x="90" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">来源与授权</text>
+
+          <line x1="164" y1="109" x2="188" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="191" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="265" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">02 · 宿主</text>
+          <text x="265" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">隔离编排</text>
+          <text x="265" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">受控会话</text>
+
+          <line x1="339" y1="109" x2="363" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="366" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.42)" />
+          <text x="440" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">03 · 取证</text>
+          <text x="440" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">只读封存</text>
+          <text x="440" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">哈希与参数</text>
+
+          <line x1="514" y1="109" x2="538" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="541" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.52)" stroke-dasharray="4 3" />
+          <text x="615" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">04 · 执行</text>
+          <text x="615" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">副本写入</text>
+          <text x="615" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">检查点网关</text>
+
+          <line x1="689" y1="109" x2="713" y2="109" stroke="#ffffff" stroke-width="1.4" marker-end="url(#arr-cap-zh)" />
+
+          <rect x="716" y="56" width="148" height="106" rx="8" fill="#050505" stroke="rgba(255,255,255,0.22)" />
+          <text x="790" y="84" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="ui-monospace, monospace" font-size="10.5">05 · 核验</text>
+          <text x="790" y="114" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="600">重开交付</text>
+          <text x="790" y="137" text-anchor="middle" fill="rgba(255,255,255,0.64)" font-family="sans-serif" font-size="11">视觉回执</text>
+
+          <path d="M 790 162 L 790 210 L 440 210 L 440 166" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.25" stroke-dasharray="5 5" marker-end="url(#arr-cap-zh-muted)" />
+          <rect x="550" y="199" width="130" height="22" rx="4" fill="#000000" />
+          <text x="615" y="214" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="ui-monospace, monospace" font-size="10.5">失败核对回环</text>
+        </svg>
+        <figcaption>图 1 — 以受控宿主隔离副本执行、检查点网关与重开核验构成的工业 CAD 智能体闭环。</figcaption>
+      </div>
+    </>
+  )}
+
   {diagramKey === 'mep-pipeline' && (
     <>
       <div data-lang-only="en">
